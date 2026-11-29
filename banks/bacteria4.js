@@ -12,7 +12,8 @@
    qualifiers, no "all/none of the above", and a teaching rationale
    on every item.
 
-   POOL DEPTH (bank-expansion pass, IDs BAC4-049 through BAC4-087):
+   POOL DEPTH (bank-expansion pass, IDs BAC4-049 through BAC4-087;
+   BAC4-088 through BAC4-090 added after the question review):
    every `area` tag was originally covered by only 1-2 POOL
    questions, which meant MODULE_QUIZ_SIZE (8) equaled or nearly
    equaled each module's entire pool — every quiz retake showed the
@@ -55,13 +56,13 @@ var CHECKPOINTS = {
   },
   c1b: {
     options: [
-      'Neither Gram-positive nor Gram-negative',
-      'Gram-positive only',
-      'Gram-negative only',
-      'Gram-variable, depending on growth phase'
+      'Its waxy, lipid-rich wall takes up the Gram stain poorly',
+      'It lacks peptidoglycan entirely',
+      'It is too small to see by light microscopy',
+      'It is an obligate intracellular organism'
     ],
     answer: 0,
-    why: 'The mycolic-acid wall does not take up the Gram stain in either direction, so Mycobacterium is classified outside the Gram system entirely and identified by acid-fast staining instead.'
+    why: 'The waxy, mycolic-acid-rich wall takes up crystal violet poorly, so Gram stain results are weak and unreliable. Mycobacteria do have peptidoglycan, are visible by light microscopy, and grow outside host cells; the acid-fast stain is used because it exploits the lipid wall directly.'
   },
   c1c: {
     options: [
@@ -90,20 +91,20 @@ var CHECKPOINTS = {
       'The patient does not transmit the organism to others',
       'The patient is immediately started on four-drug therapy',
       'The patient\'s sputum smear is acid-fast positive',
-      'The infection can never reactivate later in life'
+      'It reactivates in most patients within a year'
     ],
     answer: 0,
     why: 'A patient with latent TB infection is asymptomatic and non-infectious. Reactivation later in life is exactly the risk that latency carries, which is why some patients are offered preventive therapy rather than the full four-drug active-disease regimen.'
   },
   c2c: {
     options: [
-      'Waning immune control over time',
-      'Recently completing the BCG vaccine series',
-      'A doubling time shorter than 20 minutes',
-      'Acquisition of a resistance plasmid'
+      'Weakening of immune control',
+      'Recent BCG vaccination',
+      'Completing treatment for latent infection',
+      'A negative IGRA result'
     ],
     answer: 0,
-    why: 'Reactivation happens when the immune system\'s hold on the granuloma weakens — from aging, immunosuppression, or illness — letting bacilli that were contained resume active growth. M. tuberculosis has no plasmids and a doubling time of about 18 hours, not minutes.'
+    why: 'Reactivation happens when the immune system\'s hold on the granuloma weakens, from aging, immunosuppression, or illness, letting contained bacilli resume active growth. BCG vaccination and completing latent-infection treatment lower the risk, and a negative IGRA argues against infection in the first place.'
   },
 
   /* m1s3 — why four drugs */
@@ -179,7 +180,7 @@ var CHECKPOINTS = {
       'Nocardia asteroides'
     ],
     answer: 0,
-    why: 'MAC is the most common atypical mycobacterial infection and primarily affects severely immunocompromised patients (CD4 counts under 200 cells/µL), producing TB-like pulmonary disease that is highly resistant to standard anti-tuberculosis drugs.'
+    why: 'MAC is the most common atypical mycobacterial infection and mainly affects severely immunocompromised patients (CD4 counts under 50 cells/µL), producing TB-like disease that is highly resistant to standard anti-tuberculosis drugs. Non-branching rods rule out Nocardia, which forms branching filaments.'
   },
   c5b: {
     options: [
@@ -260,7 +261,7 @@ var CHECKPOINTS = {
       'Immunocompromised patients',
       'Patients with recent dental work',
       'Patients with tick exposure',
-      'Neonates only'
+      'Otherwise healthy young adults'
     ],
     answer: 0,
     why: 'Nocardiosis disproportionately affects immunocompromised patients, in contrast to actinomycosis, which can occur in otherwise healthy people after mucosal trauma.'
@@ -275,7 +276,7 @@ var CHECKPOINTS = {
       'Teichoic acid'
     ],
     answer: 0,
-    why: 'Mycoplasma pneumoniae is the only clinically important bacterium whose membrane incorporates cholesterol — a lipid otherwise associated with eukaryotic membranes.'
+    why: 'Mycoplasma takes up cholesterol and builds it into its membrane, which helps stabilize a membrane that has no cell wall supporting it. Ergosterol is the fungal sterol, and lipopolysaccharide and teichoic acid are cell-wall components that Mycoplasma lacks.'
   },
   c8b: {
     options: [
@@ -289,13 +290,13 @@ var CHECKPOINTS = {
   },
   c8c: {
     options: [
-      'It cannot be routinely isolated by standard culture, and its pneumonia does not resemble pneumococcal pneumonia',
-      'It lacks any cell membrane at all',
-      'It is not actually a bacterium',
-      'It produces no clinical disease'
+      'It does not grow on routine culture media',
+      'It lacks a cell membrane',
+      'It is an obligate intracellular organism',
+      'It causes a lobar pneumonia with pus'
     ],
     answer: 0,
-    why: '"Atypical" describes both the organism\'s poor recovery on standard culture media and the clinical picture — a gradual, "walking pneumonia" course rather than the abrupt, lobar picture typical of Streptococcus pneumoniae.'
+    why: '"Atypical" refers mainly to the organism\'s failure to grow on routine culture media, which goes with its gradual "walking pneumonia" course rather than the abrupt lobar pneumonia of Streptococcus pneumoniae. Mycoplasma does have a cell membrane and grows outside host cells.'
   },
 
   /* m2s4 — walking pneumonia case */
@@ -471,13 +472,13 @@ var CHECKPOINTS = {
   },
   c14b: {
     options: [
-      '24 to 72 hours afterward',
+      'Within the first 24 hours',
       'Within minutes of the first dose',
-      'Not until the full course is finished',
-      'Weeks after the antibiotic is stopped'
+      '3 to 5 days afterward',
+      '2 to 3 weeks afterward'
     ],
     answer: 0,
-    why: 'The Jarisch-Herxheimer reaction typically begins 24 to 72 hours after the first antibiotic dose — a timing pattern distinct from the near-immediate onset of anaphylaxis.'
+    why: 'The Jarisch-Herxheimer reaction begins within the first 24 hours, usually within a few hours of the first dose, and settles within about a day. Anaphylaxis, by contrast, begins within minutes.'
   },
   c14c: {
     options: [
@@ -621,10 +622,10 @@ var CHECKPOINTS = {
   /* m4s5 — C. trachomatis clinical challenge */
   c19: {
     options: [
-      'Asymptomatic carriers are an important reservoir for ongoing transmission',
-      'Asymptomatic infection always progresses to infertility within weeks',
-      'Untreated infection causes immediate systemic sepsis',
-      'Asymptomatic patients cannot transmit the organism'
+      'Untreated carriers keep transmitting the infection',
+      'Untreated infection progresses to sepsis',
+      'Infection without symptoms is not transmissible',
+      'Treatment prevents reinfection after future exposure'
     ],
     answer: 0,
     why: 'Because C. trachomatis so often causes no symptoms, untreated asymptomatic carriers can unknowingly keep transmitting the infection — which is exactly why screening and treatment don\'t wait for symptoms.'
@@ -642,12 +643,12 @@ var CHECKPOINTS = {
   c19c: {
     options: [
       'Doxycycline 100 mg twice daily for 7 days',
-      'Azithromycin 1 g as a single dose, used first-line in every patient',
-      'Penicillin G',
-      'Trimethoprim-sulfamethoxazole for 7 days'
+      'Azithromycin 1 g as a single dose',
+      'Ceftriaxone 500 mg IM as a single dose',
+      'Amoxicillin 500 mg three times daily for 7 days'
     ],
     answer: 0,
-    why: 'Current CDC guidance places doxycycline 100 mg BID for 7 days as first-line for nonpregnant patients; single-dose azithromycin is reserved specifically for pregnancy or adherence concerns, not used as the default choice.'
+    why: 'Current CDC guidance makes doxycycline 100 mg twice daily for 7 days first-line for nonpregnant adults. Single-dose azithromycin is the recommended regimen in pregnancy and an alternative when adherence is a concern, and amoxicillin is a pregnancy alternative. Ceftriaxone treats gonorrhea, not chlamydia.'
   },
 
   /* m5s1 — from endothelium to rash */
@@ -685,33 +686,33 @@ var CHECKPOINTS = {
   /* m5s2 — RMSF clinical clock */
   c21: {
     options: [
-      'Clinical suspicion and exposure history, without waiting for the rash',
-      'Confirmed rash only',
-      'Positive serologic testing only',
-      'Only after symptoms have persisted more than a week'
+      'Clinical suspicion and exposure history',
+      'Appearance of the typical rash',
+      'A positive serologic test',
+      'Fever lasting more than a week'
     ],
     answer: 0,
     why: 'Waiting for the rash or lab confirmation can delay treatment dangerously. Doxycycline is started empirically based on clinical suspicion and exposure history alone.'
   },
   c21b: {
     options: [
-      '2 to 6 days',
-      'Immediately, within hours',
-      '3 to 4 weeks',
-      'It never appears in confirmed cases'
+      '2 to 4 days',
+      'Within the first few hours',
+      '2 to 3 weeks',
+      '1 to 2 months'
     ],
     answer: 0,
-    why: 'The rash of RMSF classically follows fever onset by 2 to 6 days — by which point treatment, ideally, should already be underway.'
+    why: 'The RMSF rash typically appears 2 to 4 days after fever begins, by which point treatment should ideally already be underway. Some patients never develop a rash, so its absence does not rule out RMSF.'
   },
   c21c: {
     options: [
-      'CNS changes, disseminated intravascular coagulation, and circulatory collapse',
-      'Joint arthritis only',
-      'A painless chancre',
-      'Psittacosis'
+      'Disseminated intravascular coagulation',
+      'Chronic destructive arthritis',
+      'Culture-negative endocarditis',
+      'Lobar pneumonia with empyema'
     ],
     answer: 0,
-    why: 'Untreated RMSF can progress to severe, life-threatening disease, including CNS changes, DIC, and circulatory collapse — all downstream consequences of ongoing, unchecked vascular injury.'
+    why: 'Untreated RMSF can progress to life-threatening disease, including disseminated intravascular coagulation, CNS changes, and circulatory collapse, all consequences of ongoing vascular injury. Culture-negative endocarditis is a feature of chronic Q fever, and chronic arthritis of late Lyme disease.'
   },
 
   /* m5s3 — vector match */
@@ -743,7 +744,7 @@ var CHECKPOINTS = {
       'Anaplasma phagocytophilum'
     ],
     answer: 0,
-    why: 'Coxiella burnetii is the outlier of this group: it is acquired from livestock-associated aerosols or unpasteurized dairy, not from any tick.'
+    why: 'Coxiella burnetii is acquired mainly by inhaling aerosols from infected livestock, especially birth products, or from unpasteurized dairy. The other three are tick-borne.'
   },
 
   /* m5s4 — find the outlier */
@@ -797,17 +798,17 @@ var CHECKPOINTS = {
       'Actinomycosis'
     ],
     answer: 0,
-    why: 'Since anaplasmosis shares Lyme disease\'s tick vector, it is the coinfection to consider in a patient whose symptoms don\'t fully resolve with Lyme-directed treatment.'
+    why: 'One Ixodes bite can transmit both Borrelia burgdorferi and Anaplasma phagocytophilum, so consider anaplasmosis whenever fever is prominent.'
   },
   c24c: {
     options: [
-      'Coxiella burnetii',
-      'Ehrlichia chaffeensis',
-      'Rickettsia rickettsii',
-      'Anaplasma phagocytophilum'
+      'Doxycycline',
+      'Amoxicillin',
+      'Cefuroxime',
+      'Azithromycin'
     ],
     answer: 0,
-    why: 'Coxiella burnetii is the one organism in this module transmitted by a completely different route — livestock-associated aerosols or unpasteurized dairy — rather than any tick bite at all.'
+    why: 'Doxycycline treats both Lyme disease and anaplasmosis, so it covers both infections a single Ixodes bite can transmit. Amoxicillin and cefuroxime treat Lyme disease but not Anaplasma, and azithromycin is a weaker Lyme alternative that does not reliably treat anaplasmosis.'
   },
 
   /* m6s1 — what doesn't fit? */
@@ -883,7 +884,7 @@ var CHECKPOINTS = {
       'Fluoroquinolones'
     ],
     answer: 0,
-    why: 'Beta-lactams work exclusively by disrupting peptidoglycan cross-linking. An organism with no cell wall at all has nothing for this drug class to target.'
+    why: 'Beta-lactams work by disrupting peptidoglycan cross-linking. An organism with no cell wall has nothing for this drug class to target.'
   },
   c27b: {
     options: [
@@ -893,7 +894,7 @@ var CHECKPOINTS = {
       'Borrelia burgdorferi'
     ],
     answer: 0,
-    why: 'Chlamydia trachomatis is obligately intracellular and cannot be grown on standard culture media, unlike the other three organisms listed, which can be cultured by conventional means.'
+    why: 'Chlamydia trachomatis is obligately intracellular and needs living host cells to grow. The other three can be grown outside cells, although some only on special media or over several weeks.'
   },
   c27c: {
     options: [
@@ -1023,7 +1024,7 @@ var CARDS = [
   { id:'BAC4-CARD-43', t:'Why Chlamydia can\u2019t be cultured like typical bacteria', d:'As obligate intracellular organisms, Chlamydia depend on the host cell for energy production, so diagnosis relies on inclusion staining, serology, or nucleic acid amplification rather than standard culture.', area:'Treatment constraints from biology' },
 
   { id:'BAC4-CARD-44', t:'Rickettsia rickettsii', d:'Causes Rocky Mountain spotted fever. Invades endothelial cells, causing vasculitis and increased capillary permeability. Transmitted by Dermacentor ticks. Treated with doxycycline.', area:'Rickettsial pathogenesis' },
-  { id:'BAC4-CARD-45', t:'RMSF rash timing', d:'Fever, headache, and myalgia typically precede the rash by 2-6 days. Treatment should start on clinical suspicion, without waiting for the rash to appear.', area:'RMSF clinical timing' },
+  { id:'BAC4-CARD-45', t:'RMSF rash timing', d:'Fever, headache, and myalgia typically precede the rash by 2-4 days. Treatment should start on clinical suspicion, without waiting for the rash to appear.', area:'RMSF clinical timing' },
   { id:'BAC4-CARD-46', t:'Ehrlichia chaffeensis', d:'Causes human monocytropic ehrlichiosis. Vector: lone star tick (Amblyomma americanum). Treated with doxycycline.', flip:true, area:'Vector-organism matching' },
   { id:'BAC4-CARD-47', t:'Anaplasma phagocytophilum', d:'Causes human granulocytic anaplasmosis. Vector: blacklegged tick (Ixodes scapularis) — the same tick that transmits Lyme disease. Treated with doxycycline.', area:'Shared tick exposures' },
   { id:'BAC4-CARD-48', t:'Coxiella burnetii', d:'Causes Q fever. Not tick-borne in humans — acquired from aerosols of infected livestock birth products or unpasteurized dairy. Acute treatment: doxycycline. Chronic (endocarditis): hydroxychloroquine plus doxycycline for ~18 months.', area:'Coxiella and Wolbachia outliers' },
@@ -1051,10 +1052,10 @@ var CARDS = [
 var POOL = [
   {
     id: 'BAC4-001', m: 'm1', area: 'Acid-fast cell wall', level: 'concept',
-    stem: 'The "acid-fast" property of Mycobacterium tuberculosis refers to its ability to retain carbol fuchsin stain despite washing with which agent?',
-    options: ['Acid-alcohol', 'Saline', 'Potassium hydroxide', 'Crystal violet'],
+    stem: 'During Ziehl-Neelsen staining, mycobacteria hold onto carbol fuchsin through which decolorizing step?',
+    options: ['Acid-alcohol', 'Acetone-alcohol', '95% ethanol', 'Water rinse'],
     answer: 0,
-    why: 'Acid-fast staining specifically tests whether a lipid-rich cell wall can hold onto carbol fuchsin through an acid-alcohol decolorizing step — the step most bacteria fail, but mycobacteria pass.'
+    why: 'The acid-fast stain tests whether a lipid-rich wall can hold carbol fuchsin through an acid-alcohol wash, the step most bacteria fail and mycobacteria pass. Acetone-alcohol and 95% ethanol are the milder decolorizers used in the Gram stain, and a water rinse does not decolorize at all.'
   },
   {
     id: 'BAC4-002', m: 'm1', area: 'TB disease progression', level: 'concept',
@@ -1064,7 +1065,7 @@ var POOL = [
     why: 'Only about 10% of latent infections progress to active TB — most remain contained indefinitely, which is why testing and treating latent infection is a major prevention strategy.'
   },
   {
-    id: 'BAC4-003', m: 'm1', area: 'TB drug regimen', level: 'application',
+    id: 'BAC4-003', m: 'm1', area: 'TB drug regimen', level: 'concept',
     stem: 'A patient begins the standard initial-phase regimen of isoniazid, rifampin, pyrazinamide, and ethambutol. Which of these four drugs inhibits arabinogalactan synthesis?',
     options: ['Ethambutol', 'Isoniazid', 'Rifampin', 'Pyrazinamide'],
     answer: 0,
@@ -1072,15 +1073,10 @@ var POOL = [
   },
   {
     id: 'BAC4-004', m: 'm1', area: 'TB drug regimen', level: 'application',
-    stem: 'A pharmacist reviewing a TB regimen notices the patient is also prescribed a beta-lactam for an unrelated infection. What should the pharmacist recognize about this combination?',
-    options: [
-      'The beta-lactam will have little activity against M. tuberculosis, since the organism produces its own beta-lactamase',
-      'The beta-lactam will cure the TB infection on its own',
-      'The combination will cause treatment failure of all four first-line TB drugs',
-      'Beta-lactams are the preferred first-line agents for M. tuberculosis'
-    ],
+    stem: 'A patient on four-drug TB therapy is also prescribed amoxicillin for an unrelated infection. Why will amoxicillin add little activity against M. tuberculosis?',
+    options: ['The organism makes its own beta-lactamase', 'The organism has no cell wall', 'The organism lacks penicillin-binding proteins', 'Rifampin inactivates amoxicillin'],
     answer: 0,
-    why: 'M. tuberculosis synthesizes beta-lactamase, so standard beta-lactams contribute little against the TB infection itself — the beta-lactam is treating the unrelated infection, not the TB.'
+    why: 'M. tuberculosis makes its own beta-lactamase, so a standard beta-lactam such as amoxicillin contributes little against the TB itself; it is treating the unrelated infection. The organism does have a cell wall and penicillin-binding proteins, and rifampin does not inactivate amoxicillin.'
   },
   {
     id: 'BAC4-005', m: 'm1', area: 'TB drug resistance', level: 'application',
@@ -1090,26 +1086,21 @@ var POOL = [
     why: 'Resistance to isoniazid and rifampin together is the definition of MDR-TB. XDR-TB requires that MDR profile plus resistance to a fluoroquinolone and at least one Group A drug — which this isolate does not have.'
   },
   {
-    id: 'BAC4-006', m: 'm1', area: 'TB vs MAC vs leprosy', level: 'integration',
-    stem: 'An immunocompromised patient develops pulmonary disease that resembles tuberculosis clinically, but the isolate proves highly resistant to standard anti-tuberculosis drugs. Which organism best fits this picture?',
+    id: 'BAC4-006', m: 'm1', area: 'TB vs MAC vs leprosy', level: 'application',
+    stem: 'An immunocompromised patient develops pulmonary disease that resembles tuberculosis clinically. Sputum smear shows strongly acid-fast, non-branching rods, and the isolate proves highly resistant to standard anti-tuberculosis drugs. Which organism best fits this picture?',
     options: ['Mycobacterium avium-intracellulare complex', 'Mycobacterium tuberculosis', 'Mycobacterium leprae', 'Nocardia asteroides'],
     answer: 0,
-    why: 'MAC characteristically causes TB-like pulmonary disease in severely immunocompromised patients and is highly resistant to the standard anti-tuberculosis regimen — the resistance pattern is the key distinguishing clue here.'
+    why: 'MAC causes TB-like pulmonary disease in severely immunocompromised patients and is highly resistant to the standard anti-tuberculosis regimen, so the resistance pattern separates it from M. tuberculosis. Strongly acid-fast, non-branching rods rule out Nocardia, which forms branching filaments and is only weakly acid-fast.'
   },
   {
-    id: 'BAC4-007', m: 'm1', area: 'TB disease progression', level: 'integration',
+    id: 'BAC4-007', m: 'm1', area: 'TB disease progression', level: 'application',
     stem: 'A patient with a positive PPD skin test, no symptoms, and a normal chest x-ray asks whether they are contagious. Which statement should guide the pharmacist\'s counseling?',
-    options: [
-      'Their infection is not currently transmissible, but could reactivate later if immune control weakens',
-      'Their infection is active and immediately transmissible to others',
-      'No treatment is ever indicated for this diagnosis',
-      'Their sputum will test acid-fast positive'
-    ],
+    options: ['They are not contagious now but could reactivate later', 'They are contagious and should isolate now', 'Treatment is not indicated for this diagnosis', 'Their sputum smear will be acid-fast positive'],
     answer: 0,
     why: 'A positive PPD with no symptoms and a normal chest x-ray describes latent TB infection — non-transmissible now, but carrying a lifetime risk of reactivation, which is why preventive treatment is often offered.'
   },
   {
-    id: 'BAC4-008', m: 'm1', area: 'TB drug resistance', level: 'integration',
+    id: 'BAC4-008', m: 'm1', area: 'TB drug resistance', level: 'application',
     stem: 'A patient\'s isolate carries a mutation in the gene required to convert isoniazid into its active form. Which enzyme does this mutation most likely affect?',
     options: ['Catalase-peroxidase (KatG)', 'RNA polymerase', 'Arabinosyltransferase', 'Beta-lactamase'],
     answer: 0,
@@ -1120,14 +1111,14 @@ var POOL = [
   {
     id: 'BAC4-049', m: 'm1', area: 'Acid-fast cell wall', level: 'concept',
     stem: 'Which best explains why mycobacteria resist destaining by acid-alcohol during acid-fast staining?',
-    options: ['High lipid content in the cell wall binds the dye tightly', 'A thick peptidoglycan layer traps the dye', 'A capsule prevents the decolorizer from penetrating', 'The cell wall is impermeable to all chemicals'],
+    options: ['High mycolic-acid lipid content binds the dye tightly', 'A thick peptidoglycan layer traps the dye', 'A capsule blocks the decolorizer', 'An LPS outer membrane repels the decolorizer'],
     answer: 0,
     why: 'The lipid-rich, mycolic-acid wall binds carbol fuchsin tightly enough that the acid-alcohol decolorizing step can\'t strip it back out — the defining basis of the acid-fast stain.'
   },
   {
     id: 'BAC4-050', m: 'm1', area: 'Acid-fast cell wall', level: 'application',
     stem: 'A student examines two bacterial smears: one treated with standard Gram stain reagents, one with acid-fast stain reagents. Mycobacterium tuberculosis is visible only on the acid-fast smear. What does this indicate about the organism\'s cell envelope?',
-    options: ['Its high lipid content prevents reliable Gram staining but retains acid-fast dye', 'Its cell wall is identical to a typical Gram-positive organism', 'It has no cell envelope at all', 'Its envelope is too thin to retain any stain'],
+    options: ['A lipid-rich wall that resists crystal violet but holds carbol fuchsin', 'A thick peptidoglycan wall like typical Gram-positive bacteria', 'A thin wall with an outer LPS membrane like Gram-negative bacteria', 'No cell wall, like Mycoplasma'],
     answer: 0,
     why: 'The lipid-rich wall doesn\'t reliably take up crystal violet (poor Gram stain) but does retain carbol fuchsin through the acid-alcohol wash (positive acid-fast stain) — the same structural feature explains both results.'
   },
@@ -1146,7 +1137,7 @@ var POOL = [
     why: 'The continuation phase narrows to isoniazid and rifampin alone for an additional 4 months, after pyrazinamide and ethambutol are dropped at the end of the initial phase.'
   },
   {
-    id: 'BAC4-053', m: 'm1', area: 'TB drug resistance', level: 'integration',
+    id: 'BAC4-053', m: 'm1', area: 'TB drug resistance', level: 'application',
     stem: 'A patient\'s M. tuberculosis isolate shows resistance to isoniazid, rifampin, a fluoroquinolone, and linezolid. Which classification applies to this isolate?',
     options: ['Extensively drug-resistant (XDR) TB', 'Multidrug-resistant (MDR) TB only', 'Pan-susceptible TB', 'Latent TB infection'],
     answer: 0,
@@ -1154,17 +1145,17 @@ var POOL = [
   },
   {
     id: 'BAC4-054', m: 'm1', area: 'TB vs MAC vs leprosy', level: 'application',
-    stem: 'A patient with no known immunocompromising conditions develops a productive cough and is found to have cavitary lesions on chest imaging, with acid-fast bacilli on sputum smear and growth recovered on standard mycobacterial culture within a few weeks. Which organism is most likely responsible?',
+    stem: 'A patient with no immune-compromising conditions develops a productive cough and cavitary lung lesions, with acid-fast bacilli on sputum smear. Which organism is most likely?',
     options: ['Mycobacterium tuberculosis', 'MAC (M. avium-intracellulare complex)', 'Mycobacterium leprae', 'Nocardia asteroides'],
     answer: 0,
-    why: 'A relatively prompt culture result, cavitary disease, and an immunocompetent host all point to typical M. tuberculosis rather than the much slower-growing, immunosuppression-associated MAC or M. leprae.'
+    why: 'Cavitary disease in an otherwise healthy host is the classic picture of M. tuberculosis. MAC lung disease is mostly seen in severely immunocompromised patients or those with underlying lung disease, M. leprae cannot be grown in culture at all and affects skin and nerves, and Nocardia is only weakly acid-fast.'
   },
   {
-    id: 'BAC4-055', m: 'm1', area: 'TB vs MAC vs leprosy', level: 'integration',
-    stem: 'A 68-year-old patient on long-term immunosuppressive therapy for a solid organ transplant develops a chronic cough and low-grade fevers. Mycobacterial culture eventually grows an organism highly resistant to several standard first-line anti-tuberculosis drugs. Which organism and host factor pairing best explains this picture?',
-    options: ['MAC, favored by chronic immunosuppression', 'Mycobacterium tuberculosis, favored by chronic immunosuppression', 'Mycobacterium leprae, favored by chronic immunosuppression', 'Nocardia asteroides, favored by chronic immunosuppression'],
+    id: 'BAC4-055', m: 'm1', area: 'TB vs MAC vs leprosy', level: 'application',
+    stem: 'A 68-year-old patient on long-term immunosuppressive therapy for a solid organ transplant develops a chronic cough and low-grade fevers. Sputum smear shows strongly acid-fast, non-branching rods, and mycobacterial culture eventually grows an organism highly resistant to several standard first-line anti-tuberculosis drugs. Which organism best explains this picture?',
+    options: ['MAC (M. avium-intracellulare complex)', 'Mycobacterium tuberculosis', 'Mycobacterium leprae', 'Nocardia asteroides'],
     answer: 0,
-    why: 'MAC specifically favors severely immunocompromised hosts and is characteristically resistant to standard anti-tuberculosis therapy — the same pattern classically described with HIV/AIDS-associated MAC, just from a different cause of immunosuppression.'
+    why: 'MAC favors severely immunocompromised hosts and is characteristically resistant to standard anti-tuberculosis therapy, the same pattern seen in HIV-associated MAC, here from a different cause of immunosuppression. M. leprae cannot be cultured, and strongly acid-fast, non-branching rods rule out Nocardia.'
   },
 
   {
@@ -1197,13 +1188,13 @@ var POOL = [
   },
   {
     id: 'BAC4-013', m: 'm2', area: 'No cell wall organisms', level: 'application',
-    stem: 'A pharmacist reviewing empiric therapy for suspected M. pneumoniae infection should recognize that which drug class would provide no benefit?',
+    stem: 'A pharmacist is reviewing empiric therapy for suspected M. pneumoniae infection. Which drug class has no target in this organism?',
     options: ['Beta-lactams', 'Macrolides', 'Tetracyclines', 'Fluoroquinolones'],
     answer: 0,
     why: 'With no peptidoglycan wall to target, M. pneumoniae is inherently resistant to every beta-lactam. Macrolides, tetracyclines, and fluoroquinolones all remain effective options because they act elsewhere.'
   },
   {
-    id: 'BAC4-014', m: 'm2', area: 'Walking pneumonia identification', level: 'integration',
+    id: 'BAC4-014', m: 'm2', area: 'Walking pneumonia identification', level: 'application',
     stem: 'A college student presents with several days of headache and dry cough. Chest imaging shows infiltrates that appear more severe than the patient\'s clinical exam suggests, and routine sputum culture is negative. Which organism is most consistent with this picture?',
     options: ['Mycoplasma pneumoniae', 'Streptococcus pneumoniae', 'Staphylococcus aureus', 'Klebsiella pneumoniae'],
     answer: 0,
@@ -1211,27 +1202,17 @@ var POOL = [
   },
   {
     id: 'BAC4-015', m: 'm2', area: 'Infection pathway', level: 'integration',
-    stem: 'Which feature most reliably distinguishes the route of infection of Nocardia from that of Actinomyces?',
-    options: [
-      'Nocardia is acquired by inhalation from the environment, while Actinomyces arises from disruption of the patient\'s own normal flora',
-      'Nocardia is acquired sexually, while Actinomyces is airborne',
-      'Both are acquired by the same route but differ only in treatment',
-      'Nocardia requires an insect vector, while Actinomyces does not'
-    ],
+    stem: 'A patient on long-term corticosteroids develops a lung nodule and then a brain abscess caused by a branching, filamentous organism. She has had no recent dental work or oral trauma. What does this suggest about where the organism came from?',
+    options: ['The environment, most likely by inhalation', 'Her own oral flora', 'Her own skin flora, through a wound', 'A person with active pulmonary TB'],
     answer: 0,
-    why: 'The two organisms look similar microscopically, but their source is opposite: Nocardia comes from the environment via inhalation, while Actinomyces is already present in the patient as normal flora before trauma lets it invade.'
+    why: 'A lung-then-brain infection with a branching organism in an immunosuppressed patient, without oral trauma, fits Nocardia, which is inhaled from soil and dust and can spread to the brain. Actinomyces, by contrast, comes from the patient\'s own oral flora after dental or mucosal trauma. Neither organism is spread from person to person.'
   },
   {
-    id: 'BAC4-016', m: 'm2', area: 'Walking pneumonia identification', level: 'integration',
+    id: 'BAC4-016', m: 'm2', area: 'No cell wall organisms', level: 'concept',
     stem: 'Why does a Gram stain typically fail to identify Mycoplasma pneumoniae from a clinical specimen?',
-    options: [
-      'The organism has no cell wall for the stain to detect',
-      'The organism is too large to be seen microscopically',
-      'The organism only grows inside host cells',
-      'The stain destroys the organism before it can be visualized'
-    ],
+    options: ['The organism has no cell wall for the stain to detect', 'It is acid-fast and resists the decolorizer', 'It is an obligate intracellular organism', 'The stain destroys the organism before it can be visualized'],
     answer: 0,
-    why: 'The Gram stain depends entirely on peptidoglycan structure. Since Mycoplasma has no cell wall at all, it simply gives no reliable Gram stain result — a direct consequence of the same structural gap that makes beta-lactams useless against it.'
+    why: 'The Gram stain depends on peptidoglycan structure. Because Mycoplasma has no cell wall, it gives no reliable Gram stain result, a direct consequence of the same structural gap that makes beta-lactams useless against it. It is not acid-fast and it grows outside host cells.'
   },
 
   {
@@ -1242,14 +1223,9 @@ var POOL = [
     why: 'Aerobic growth plus weak acid-fastness is characteristic of Nocardia, distinguishing it from the anaerobic, non-acid-fast Actinomyces, despite their similar branching appearance.'
   },
   {
-    id: 'BAC4-057', m: 'm2', area: 'Infection pathway', level: 'integration',
+    id: 'BAC4-057', m: 'm2', area: 'Infection pathway', level: 'application',
     stem: 'Two patients develop infections with branching, filamentous organisms. One had a dental abscess after a root canal; the other inhaled dust while gardening and later developed a brain abscess. Which organism-route pairing is correct?',
-    options: [
-      'Actinomyces from the dental abscess; Nocardia from the inhaled dust',
-      'Nocardia from the dental abscess; Actinomyces from the inhaled dust',
-      'Both patients have Actinomyces, regardless of exposure',
-      'Both patients have Nocardia, regardless of exposure'
-    ],
+    options: ['Actinomyces from the dental abscess; Nocardia from the inhaled dust', 'Nocardia from the dental abscess; Actinomyces from the inhaled dust', 'Both patients have Actinomyces, regardless of exposure', 'Both patients have Nocardia, regardless of exposure'],
     answer: 0,
     why: 'Dental and mucosal trauma activates Actinomyces, already present as normal flora, while inhaled environmental dust is the acquisition route for Nocardia, which can disseminate to the brain.'
   },
@@ -1261,7 +1237,7 @@ var POOL = [
     why: 'Amoxicillin, a beta-lactam, has no target in an organism with no cell wall — the lack of response plus an unrevealing Gram stain both point toward Mycoplasma pneumoniae.'
   },
   {
-    id: 'BAC4-059', m: 'm2', area: 'Walking pneumonia identification', level: 'concept',
+    id: 'BAC4-059', m: 'm2', area: 'No cell wall organisms', level: 'concept',
     stem: 'Which feature of Mycoplasma pneumoniae most directly explains why it is susceptible to macrolides but not penicillins?',
     options: ['It has ribosomes but no peptidoglycan wall', 'It has a peptidoglycan wall but no ribosomes', 'It has neither ribosomes nor a cell membrane', 'It has a cell wall identical to typical Gram-positive bacteria'],
     answer: 0,
@@ -1291,13 +1267,13 @@ var POOL = [
   },
   {
     id: 'BAC4-020', m: 'm3', area: 'Lyme staging', level: 'application',
-    stem: 'A patient treated promptly with doxycycline for an erythema migrans rash is unlikely to progress to which later finding?',
-    options: ['Meningitis from stage 2 disease', 'A second tick bite', 'A drug allergy', 'An unrelated viral illness'],
+    stem: 'Six weeks after an untreated tick bite, a patient develops facial palsy and a new heart block. Which stage of Lyme disease is this?',
+    options: ['Stage 2 (early disseminated)', 'Stage 1 (early localized)', 'Stage 3 (late)', 'Post-treatment Lyme disease syndrome'],
     answer: 0,
-    why: 'Prompt treatment at stage 1 is what keeps Lyme disease from ever advancing to the neurologic and cardiac findings of stage 2 — the entire point of catching erythema migrans early.'
+    why: 'Facial palsy and heart block weeks after an untreated bite are signs of early disseminated (stage 2) Lyme disease, when the organism has spread beyond the skin. Stage 1 is the erythema migrans rash at the bite site; stage 3 appears months later, chiefly as arthritis. Post-treatment syndrome requires prior treatment.'
   },
   {
-    id: 'BAC4-021', m: 'm3', area: 'Lyme staging', level: 'concept',
+    id: 'BAC4-021', m: 'm3', area: 'Spirochete structure', level: 'concept',
     stem: 'Which pair of Borrelia burgdorferi surface proteins are established virulence factors?',
     options: ['OspA and OspC', 'PBP2a and mecA', 'ESAT-6 and CFP-10', 'Protein A and coagulase'],
     answer: 0,
@@ -1317,22 +1293,17 @@ var POOL = [
   },
   {
     id: 'BAC4-023', m: 'm3', area: 'Jarisch-Herxheimer reaction', level: 'application',
-    stem: 'A patient treated for secondary syphilis develops fever, chills, and a transient worsening of their rash about 48 hours after the first penicillin dose. What is the most appropriate next step?',
+    stem: 'A patient treated for secondary syphilis develops fever, chills, and a transient worsening of their rash about 6 hours after the first penicillin dose. What is the most appropriate next step?',
     options: ['Continue the antibiotic and provide supportive care', 'Discontinue the antibiotic immediately and switch drug classes', 'Administer epinephrine', 'Assume treatment failure and increase the dose'],
     answer: 0,
     why: 'This timing and symptom pattern is a Jarisch-Herxheimer reaction, not an allergy or treatment failure — the correct response is to continue the antibiotic while managing symptoms supportively.'
   },
   {
-    id: 'BAC4-024', m: 'm3', area: 'Jarisch-Herxheimer reaction', level: 'integration',
+    id: 'BAC4-024', m: 'm3', area: 'Jarisch-Herxheimer reaction', level: 'application',
     stem: 'Which feature best distinguishes the Jarisch-Herxheimer reaction from a true penicillin allergy?',
-    options: [
-      'Its timing 24 to 72 hours after the first dose and its link to high-spirochete-burden infections',
-      'Its immediate onset within seconds of drug exposure',
-      'Its requirement for prior sensitization to the drug',
-      'Its response to antihistamines alone'
-    ],
+    options: ['It is triggered by products released from dying spirochetes', 'It begins within seconds to minutes of the dose', 'It requires prior sensitization to the drug', 'It is mediated by drug-specific IgE'],
     answer: 0,
-    why: 'A true IgE-mediated allergy requires prior sensitization and typically acts fast; the Jarisch-Herxheimer reaction instead has a distinctive 24-to-72-hour delay and occurs specifically when a high burden of spirochetes is being killed off.'
+    why: 'The Jarisch-Herxheimer reaction comes from products released as large numbers of spirochetes are killed, not from an immune response to the drug itself. A true IgE-mediated allergy requires prior sensitization and can begin within minutes; the Jarisch-Herxheimer reaction begins within the first 24 hours, usually within a few hours, and settles within about a day.'
   },
 
   {
@@ -1349,39 +1320,24 @@ var POOL = [
   },
   {
     id: 'BAC4-061', m: 'm3', area: 'Spirochete structure', level: 'application',
-    stem: 'A microbiology student examines a dark-field microscopy slide and observes thin, tightly coiled, motile organisms. Which structural feature explains why these organisms are not reliably seen with standard light microscopy and Gram stain?',
-    options: [
-      'Their small diameter falls below the resolution typically achieved with a standard light microscope and Gram stain',
-      'Their branching filamentous structure',
-      'Their intracellular inclusion bodies',
-      'Their acid-fast cell wall'
-    ],
+    stem: 'A microbiology student examines a dark-field microscopy slide and observes thin, tightly coiled, motile organisms. Which feature explains why these organisms are viewed by dark-field microscopy rather than Gram stain?',
+    options: ['A diameter too thin to resolve by light microscopy', 'Branching, filamentous growth', 'Growth inside host-cell inclusions', 'A lipid-rich, acid-fast wall'],
     answer: 0,
     why: 'Spirochetes are so thin that they fall below the practical resolution of a standard light microscope with Gram stain, which is why dark-field microscopy — relying on light scatter rather than stain uptake — is used to visualize them directly.'
   },
   {
-    id: 'BAC4-062', m: 'm3', area: 'Syphilis staging', level: 'integration',
-    stem: 'A patient was treated for a genital ulcer several years ago but never followed up. They now present with new neurologic symptoms and are found to have cardiovascular involvement on further workup. Which stage of untreated syphilis does this represent, and what does it imply about the intervening years?',
-    options: [
-      'Tertiary syphilis, following an asymptomatic latent period',
-      'Primary syphilis, with no time having passed since the chancre',
-      'Secondary syphilis, with symptoms appearing shortly after the chancre',
-      'Congenital syphilis, acquired from a parent'
-    ],
+    id: 'BAC4-062', m: 'm3', area: 'Syphilis staging', level: 'application',
+    stem: 'Several years ago a patient had a painless genital ulcer that healed without treatment. They now have new neurologic symptoms and involvement of the aorta. Which stage of syphilis is this?',
+    options: ['Tertiary syphilis', 'Secondary syphilis', 'Primary syphilis', 'Early latent syphilis'],
     answer: 0,
-    why: 'Late neurologic and cardiovascular findings years after an unresolved primary lesion describe tertiary syphilis, which follows a clinically silent latent period rather than a continuous progression of symptoms.'
+    why: 'Neurologic and cardiovascular disease years after an untreated chancre describe tertiary syphilis. The chancre healed on its own, and a clinically silent latent period followed before late disease appeared. Early latent syphilis has no symptoms, and secondary syphilis appears weeks, not years, after the chancre.'
   },
   {
     id: 'BAC4-063', m: 'm3', area: 'Lyme staging', level: 'application',
-    stem: 'A patient who was treated with doxycycline promptly after developing erythema migrans several months ago now returns with no new symptoms. Based on the expected course of appropriately treated stage 1 Lyme disease, what should you expect?',
-    options: [
-      'Resolution without progression to later stages',
-      'Inevitable progression to stage 2 despite treatment',
-      'A need for lifelong antibiotic therapy',
-      'Conversion of the infection into tertiary syphilis'
-    ],
+    stem: 'Months after an untreated tick bite, a patient has repeated episodes of swelling in one knee. Which stage of Lyme disease is this?',
+    options: ['Stage 3 (late)', 'Stage 1 (early localized)', 'Stage 2 (early disseminated)', 'Reinfection from a new tick bite'],
     answer: 0,
-    why: 'Prompt treatment at stage 1 is specifically what prevents the neurologic, cardiac, and joint complications of stages 2 and 3 — this patient\'s lack of new symptoms is the expected, successful outcome.'
+    why: 'Recurring arthritis of a large joint, especially the knee, months after an untreated bite is the hallmark of stage 3 (late) Lyme disease. Stage 1 is the rash at the bite site, and stage 2 brings neurologic and cardiac findings weeks after the bite.'
   },
   {
     id: 'BAC4-064', m: 'm3', area: 'Syphilis vs Lyme differential', level: 'application',
@@ -1396,28 +1352,18 @@ var POOL = [
     why: 'A painless genital chancre after new sexual exposure, with no tick history, points to primary syphilis, for which benzathine penicillin G remains first-line.'
   },
   {
-    id: 'BAC4-065', m: 'm3', area: 'Syphilis vs Lyme differential', level: 'integration',
+    id: 'BAC4-065', m: 'm3', area: 'Syphilis vs Lyme differential', level: 'application',
     stem: 'Which statement correctly contrasts the reservoirs of Treponema pallidum and Borrelia burgdorferi?',
-    options: [
-      'T. pallidum\'s only reservoir is humans, while B. burgdorferi is a zoonotic infection maintained in animal reservoirs',
-      'Both organisms are maintained exclusively in animal reservoirs',
-      'Both organisms infect only humans, with no animal reservoir for either',
-      'B. burgdorferi\'s only reservoir is humans, while T. pallidum is zoonotic'
-    ],
+    options: ['T. pallidum\'s only reservoir is humans, while B. burgdorferi is a zoonotic infection maintained in animal reservoirs', 'Both organisms are maintained exclusively in animal reservoirs', 'Both organisms infect only humans, with no animal reservoir for either', 'B. burgdorferi\'s only reservoir is humans, while T. pallidum is zoonotic'],
     answer: 0,
     why: 'T. pallidum spreads only between humans, while B. burgdorferi persists in animal reservoirs, such as mice and deer, and reaches humans only incidentally through a tick bite.'
   },
   {
     id: 'BAC4-066', m: 'm3', area: 'Jarisch-Herxheimer reaction', level: 'application',
-    stem: 'A patient being treated for Lyme disease develops transient fever and muscle aches about 30 hours after their first dose of doxycycline, with no rash or airway symptoms. Vital signs remain stable aside from the fever. What is the most appropriate management?',
-    options: [
-      'Continue doxycycline and manage symptoms supportively',
-      'Discontinue doxycycline immediately due to a presumed allergy',
-      'Switch to an alternative antibiotic class',
-      'Administer epinephrine as a precaution'
-    ],
+    stem: 'A patient being treated for Lyme disease develops transient fever and muscle aches about 8 hours after their first dose of doxycycline, with no rash or airway symptoms. Vital signs remain stable aside from the fever. What is the most appropriate management?',
+    options: ['Continue doxycycline and manage symptoms supportively', 'Discontinue doxycycline immediately due to a presumed allergy', 'Switch to an alternative antibiotic class', 'Administer epinephrine as a precaution'],
     answer: 0,
-    why: 'Stable vital signs, no rash or airway involvement, and onset around 24-72 hours after the first dose describe a Jarisch-Herxheimer reaction rather than an allergic reaction — supportive care while continuing the antibiotic is appropriate.'
+    why: 'Stable vital signs, no rash or airway involvement, and onset within the first 24 hours after the first dose describe a Jarisch-Herxheimer reaction rather than an allergic reaction. Supportive care while continuing the antibiotic is appropriate.'
   },
 
   {
@@ -1435,11 +1381,11 @@ var POOL = [
     why: 'The inclusion is the protected, membrane-bound compartment where EBs convert to RBs and replicate, shielded from the rest of the host cell.'
   },
   {
-    id: 'BAC4-027', m: 'm4', area: 'Chlamydial lifecycle', level: 'application',
+    id: 'BAC4-027', m: 'm4', area: 'Chlamydial lifecycle', level: 'concept',
     stem: 'Of the five steps in the chlamydial developmental cycle, which one occurs immediately before release?',
     options: ['Differentiation of RBs back into EBs', 'Attachment to the epithelial cell', 'Entry into the inclusion', 'RB replication'],
     answer: 0,
-    why: 'The cycle runs attachment \u2192 entry \u2192 replication \u2192 differentiation \u2192 release, so differentiation back into infectious EBs is the step that directly precedes release.'
+    why: 'The cycle runs attachment → entry → replication → differentiation → release, so differentiation back into infectious EBs is the step that directly precedes release.'
   },
   {
     id: 'BAC4-028', m: 'm4', area: 'Lifecycle disruption', level: 'application',
@@ -1451,9 +1397,9 @@ var POOL = [
   {
     id: 'BAC4-029', m: 'm4', area: 'Which Chlamydia species', level: 'concept',
     stem: 'Which Chlamydia species has birds as its natural host?',
-    options: ['Chlamydia psittaci', 'Chlamydia trachomatis', 'Chlamydia pneumoniae', 'Coxiella burnetii'],
+    options: ['Chlamydia psittaci', 'Chlamydia trachomatis', 'Chlamydia pneumoniae'],
     answer: 0,
-    why: 'C. psittaci is unique among the three species in using birds as its natural host, with human infection occurring from inhaling dried droppings or secretions.'
+    why: 'C. psittaci is the only one of the three Chlamydia species that uses birds as its natural host; humans are infected by inhaling dried droppings or secretions. C. trachomatis and C. pneumoniae spread from person to person.'
   },
   {
     id: 'BAC4-030', m: 'm4', area: 'Which Chlamydia species', level: 'application',
@@ -1463,18 +1409,18 @@ var POOL = [
     why: 'Bird exposure plus pneumonia is the classic setup for psittacosis, caused by C. psittaci — a reminder that occupational and exposure history can point straight to the organism.'
   },
   {
-    id: 'BAC4-031', m: 'm4', area: 'C. trachomatis clinical management', level: 'integration',
+    id: 'BAC4-031', m: 'm4', area: 'C. trachomatis clinical management', level: 'application',
     stem: 'A sexually active patient with no symptoms tests positive for Chlamydia trachomatis on routine screening. What is the most appropriate next step?',
     options: ['Treat with doxycycline despite the absence of symptoms', 'Defer treatment until symptoms develop', 'Repeat testing in one year with no treatment now', 'Treat only if the patient\'s partner also tests positive'],
     answer: 0,
     why: 'Asymptomatic carriers remain an important transmission reservoir, so a positive screening result is treated on its own — waiting for symptoms or a partner\'s result isn\'t appropriate here.'
   },
   {
-    id: 'BAC4-032', m: 'm4', area: 'C. trachomatis clinical management', level: 'integration',
-    stem: 'Given how often Chlamydia trachomatis and Neisseria gonorrhoeae coinfection occurs, what should guide empiric management of a patient with confirmed chlamydial urethritis?',
-    options: ['Considering empiric treatment for gonococcal coinfection as well', 'Withholding treatment until gonorrhea testing results return', 'Treating only for gonorrhea, since it is more clinically significant', 'Assuming coinfection is rare enough to ignore'],
+    id: 'BAC4-032', m: 'm4', area: 'C. trachomatis clinical management', level: 'application',
+    stem: 'A patient receives ceftriaxone for gonococcal urethritis. Chlamydia testing has not yet come back. What should be given along with the ceftriaxone?',
+    options: ['Doxycycline 100 mg twice daily for 7 days', 'Nothing further until chlamydia results return', 'A second dose of ceftriaxone in one week', 'Penicillin G'],
     answer: 0,
-    why: 'With coinfection occurring in roughly 10-30% of cases, many clinicians treat empirically for both organisms rather than waiting on a second confirmatory test.'
+    why: 'Current CDC guidance: when gonorrhea is treated and chlamydia has not been ruled out, treat chlamydia at the same time, with doxycycline 100 mg twice daily for 7 days in nonpregnant patients. Coinfection is common, and waiting for results risks leaving it untreated if the patient does not return.'
   },
 
   {
@@ -1499,50 +1445,30 @@ var POOL = [
   {
     id: 'BAC4-069', m: 'm4', area: 'Chlamydial lifecycle', level: 'application',
     stem: 'A new antimicrobial agent is found to specifically block the initial attachment step of the chlamydial developmental cycle. What would be the expected effect on cells already infected and past this stage?',
-    options: [
-      'No effect on cells already infected, since the drug only prevents new entry',
-      'Complete clearance of all existing intracellular organisms',
-      'Reversal of RB back into EB prematurely',
-      'Immediate lysis of already-infected cells'
-    ],
+    options: ['No effect, because these cells are past the attachment step', 'Clearance of the organisms already inside', 'Early conversion of RBs back into EBs', 'Lysis of the infected cells'],
     answer: 0,
     why: 'A drug that blocks attachment only prevents new cells from being infected — it would do nothing to organisms already established inside a cell past that step, since this is a sequential lifecycle, not a reversible one.'
   },
   {
     id: 'BAC4-070', m: 'm4', area: 'Lifecycle disruption', level: 'application',
-    stem: 'A hypothetical drug locks reticulate bodies in their replicating form, preventing differentiation back into elementary bodies. What would happen to bacterial load within a single infected cell, compared with the infection\'s ability to spread to other cells?',
-    options: [
-      'Bacterial load within the cell could still increase, but the infection could not spread to new cells',
-      'Both bacterial load and spread to new cells would stop immediately',
-      'Spread to new cells would continue normally, unaffected by the block',
-      'Bacterial load within the cell would immediately drop to zero'
-    ],
+    stem: 'A drug blocks the conversion of EBs into RBs right after entry into a host cell. What happens inside that cell?',
+    options: ['No replication occurs, because only RBs divide', 'RBs replicate but cannot leave the cell', 'EBs replicate in place of RBs', 'The cell releases a burst of new EBs'],
     answer: 0,
-    why: 'Blocking differentiation doesn\'t stop RB replication itself — the cell can still accumulate RBs — but without EBs, there is no infectious form available to escape and infect new cells.'
+    why: 'Only RBs divide. If EBs cannot convert into RBs after entry, the organism never reaches its replicating form, so no replication occurs and no new EBs are made to infect other cells.'
   },
   {
-    id: 'BAC4-071', m: 'm4', area: 'Lifecycle disruption', level: 'integration',
-    stem: 'Comparing a drug that blocks chlamydial attachment with one that blocks EB release, which statement correctly describes their different effects on an already-infected cell?',
-    options: [
-      'A release-blocking drug would still allow RB replication inside that cell, while an attachment-blocking drug would prevent the infection from ever starting there',
-      'Both drugs would have an identical effect on an already-infected cell',
-      'A release-blocking drug would prevent the infection from ever starting, while an attachment-blocking drug would allow replication to continue',
-      'Neither drug would have any meaningful effect at any stage'
-    ],
+    id: 'BAC4-071', m: 'm4', area: 'Lifecycle disruption', level: 'application',
+    stem: 'Drug X blocks chlamydial attachment; drug Y blocks release of new EBs. What does each drug do to a cell that is already infected?',
+    options: ['X has no effect on that cell; Y lets RBs keep replicating but traps the new EBs inside', 'X clears the infection from that cell; Y has no effect on it', 'Both drugs stop RB replication inside that cell', 'X traps new EBs inside the cell; Y has no effect on it'],
     answer: 0,
-    why: 'Attachment is the very first step, so blocking it only prevents infection in cells not yet infected. Blocking release, by contrast, still allows the full replication cycle to proceed inside an already-infected cell — it simply traps the resulting EBs there instead of letting them spread.'
+    why: 'Attachment is the first step, so an attachment blocker cannot affect a cell that is already infected; it only protects uninfected cells. A release blocker lets the cycle run inside the infected cell, with RBs replicating and turning into EBs, but traps the new EBs there so they cannot spread.'
   },
   {
     id: 'BAC4-072', m: 'm4', area: 'Which Chlamydia species', level: 'application',
-    stem: 'A veterinarian who routinely handles sick parrots develops fever and a dry cough. Chest imaging shows patchy infiltrates. Which organism should be high on the differential, and what exposure detail supports it?',
-    options: [
-      'Chlamydia psittaci, supported by occupational bird exposure',
-      'Chlamydia trachomatis, supported by occupational bird exposure',
-      'Chlamydia pneumoniae, supported by occupational bird exposure',
-      'Mycoplasma pneumoniae, supported by occupational bird exposure'
-    ],
+    stem: 'A college student develops a gradual, mild pneumonia with sore throat and hoarseness. Her roommate had a similar illness last month. She has no contact with birds and no sexual risk factors. Which Chlamydia species is most likely?',
+    options: ['Chlamydia pneumoniae', 'Chlamydia trachomatis', 'Chlamydia psittaci'],
     answer: 0,
-    why: 'Occupational exposure to birds is the signature risk factor for psittacosis, caused by Chlamydia psittaci — distinguishing it from the human-to-human-spread C. pneumoniae, which looks clinically similar.'
+    why: 'C. pneumoniae spreads from person to person by respiratory droplets and causes a mild, gradual pneumonia in young adults, so a roommate with the same illness fits. C. psittaci requires bird exposure, and C. trachomatis is spread sexually or from mother to infant.'
   },
   {
     id: 'BAC4-073', m: 'm4', area: 'C. trachomatis clinical management', level: 'application',
@@ -1569,7 +1495,7 @@ var POOL = [
     stem: 'A patient with recent tick exposure develops fever, severe headache, and myalgia but no rash. What is the most appropriate next step?',
     options: ['Begin doxycycline empirically without waiting for a rash', 'Wait for the rash before starting antibiotics', 'Order a chest x-ray to rule out atypical pneumonia', 'Reassure the patient and schedule a follow-up in two weeks'],
     answer: 0,
-    why: 'The rash of RMSF can lag fever onset by up to 6 days. Waiting for it before treating risks allowing the underlying vasculitis to progress unchecked.'
+    why: 'The rash of RMSF typically lags fever onset by 2 to 4 days, and some patients never develop one. Waiting for it before treating allows the underlying vasculitis to progress unchecked.'
   },
   {
     id: 'BAC4-035', m: 'm5', area: 'Vector-organism matching', level: 'concept',
@@ -1601,17 +1527,17 @@ var POOL = [
   },
   {
     id: 'BAC4-039', m: 'm5', area: 'Shared tick exposures', level: 'integration',
-    stem: 'A patient with a confirmed Ixodes scapularis bite is treated for Lyme disease but continues to have fever after several days. Which coinfection should be considered?',
-    options: ['Anaplasmosis', 'Q fever', 'Psittacosis', 'Nocardiosis'],
+    stem: 'A pregnant patient with a confirmed Ixodes scapularis bite is treated with amoxicillin for erythema migrans. Five days later she still has fever, and labs show low white cell and platelet counts. Which coinfection should be considered?',
+    options: ['Anaplasmosis', 'Q fever', 'Psittacosis', 'Ehrlichiosis'],
     answer: 0,
-    why: 'Because Anaplasma phagocytophilum shares the same Ixodes vector as Lyme disease, persistent fever despite Lyme-directed treatment should raise suspicion for anaplasmosis rather than treatment failure alone.'
+    why: 'Amoxicillin treats Lyme disease but has no activity against Anaplasma phagocytophilum, which shares the same Ixodes scapularis vector. Fever with low white cell and platelet counts points to anaplasmosis. Ehrlichiosis causes a similar picture but is carried mainly by the lone star tick, not Ixodes.'
   },
   {
-    id: 'BAC4-040', m: 'm5', area: 'Shared tick exposures', level: 'integration',
-    stem: 'Which of the following organisms covered in this module is transmitted by a route other than a tick bite?',
-    options: ['Coxiella burnetii', 'Rickettsia rickettsii', 'Ehrlichia chaffeensis', 'Anaplasma phagocytophilum'],
+    id: 'BAC4-040', m: 'm5', area: 'Shared tick exposures', level: 'application',
+    stem: 'A hiker in Wisconsin removes an engorged blacklegged tick (Ixodes scapularis). Which pair of infections could this single bite transmit?',
+    options: ['Lyme disease and anaplasmosis', 'RMSF and ehrlichiosis', 'Lyme disease and RMSF', 'Anaplasmosis and Q fever'],
     answer: 0,
-    why: 'Coxiella burnetii stands apart from the other three organisms in this module — all of which are tick-borne, just by different tick species — because it spreads through livestock-associated aerosols and unpasteurized dairy instead.'
+    why: 'The blacklegged tick carries both Borrelia burgdorferi and Anaplasma phagocytophilum, so one bite can transmit Lyme disease and anaplasmosis together. RMSF and ehrlichiosis are carried mainly by dog and lone star ticks, and Q fever is acquired mainly from livestock aerosols, not tick bites.'
   },
 
   {
@@ -1628,37 +1554,22 @@ var POOL = [
   },
   {
     id: 'BAC4-075', m: 'm5', area: 'Rickettsial pathogenesis', level: 'concept',
-    stem: 'Which best describes the overall pathogenic strategy of Rickettsia rickettsii compared with an organism that produces a classic, well-characterized secreted exotoxin?',
-    options: [
-      'It damages the host through direct cellular invasion and vascular injury, rather than one well-defined secreted toxin',
-      'It produces a single, well-characterized exotoxin responsible for all clinical findings',
-      'It damages the host exclusively through an immune-mediated allergic mechanism',
-      'It requires no interaction with host cells to cause disease'
-    ],
+    stem: 'Which best describes how Rickettsia rickettsii damages the host?',
+    options: ['Invasion and injury of endothelial cells', 'Release of one potent exotoxin', 'An IgE-mediated allergic response', 'Endotoxin release after antibiotic-induced lysis'],
     answer: 0,
-    why: 'Rickettsia\'s damage comes from invading and injuring endothelial cells directly — its pathogenicity is linked to cell-entry and phagosomal-escape factors rather than one classic, well-defined exotoxin.'
+    why: 'Rickettsia invades and injures the endothelial cells lining small blood vessels, producing vasculitis and leaky vessels. Its damage is not driven by one defining exotoxin, an allergic response, or antibiotic-induced lysis (the last describes the Jarisch-Herxheimer reaction).'
   },
   {
-    id: 'BAC4-076', m: 'm5', area: 'RMSF clinical timing', level: 'integration',
-    stem: 'Two patients present with fever and headache after recent outdoor activity in an endemic area. One has a rash; the other does not. Based on the typical timeline of Rocky Mountain spotted fever, how should the absence of a rash in the second patient affect management?',
-    options: [
-      'It should not delay starting doxycycline if RMSF is otherwise suspected, since the rash often lags fever by days',
-      'It should rule out RMSF entirely and prompt a search for another diagnosis',
-      'It indicates the infection is already resolving on its own',
-      'It means antibiotics are not indicated until a rash develops'
-    ],
+    id: 'BAC4-076', m: 'm5', area: 'RMSF clinical timing', level: 'application',
+    stem: 'On day 2 of fever, a patient with suspected RMSF asks where a rash would start if it appears. What should they be told?',
+    options: ['On the wrists and ankles, then spreading toward the trunk', 'On the trunk, then spreading to the limbs', 'As a single expanding ring at the bite site', 'On the genitals, then the palms'],
     answer: 0,
-    why: 'Because the rash can lag fever onset by up to 6 days, its absence early on doesn\'t rule out RMSF — treatment decisions should be based on clinical suspicion and exposure, not on waiting for a rash that may not have appeared yet.'
+    why: 'The RMSF rash classically starts on the wrists and ankles and then spreads toward the trunk, and it can later involve the palms and soles. A single expanding ring at the bite site describes the erythema migrans rash of Lyme disease.'
   },
   {
     id: 'BAC4-077', m: 'm5', area: 'RMSF clinical timing', level: 'application',
     stem: 'A patient treated promptly with doxycycline on the first day of fever and headache, before any rash developed, asks what to expect next. What should they be told?',
-    options: [
-      'Early treatment reduces the risk of progressing to the severe complications seen with delayed therapy',
-      'A rash will still definitely develop regardless of early treatment',
-      'Doxycycline is ineffective once started before a rash appears',
-      'They should expect no improvement for at least two weeks'
-    ],
+    options: ['Prompt treatment lowers the risk of severe complications', 'A rash will still appear on its usual schedule', 'Treatment must restart once a rash appears', 'Improvement takes about two weeks'],
     answer: 0,
     why: 'The severe complications of RMSF (DIC, CNS changes, circulatory collapse) result from ongoing, untreated vascular injury — treating early, before those complications develop, is exactly how empiric therapy improves outcomes.'
   },
@@ -1682,19 +1593,19 @@ var POOL = [
     why: 'Culture-negative endocarditis with a livestock exposure history is a classic presentation of chronic Q fever, since Coxiella burnetii does not grow well with standard blood culture techniques.'
   },
   {
-    id: 'BAC4-080', m: 'm5', area: 'Shared tick exposures', level: 'integration',
-    stem: 'A patient treated for Lyme disease with amoxicillin continues to have fever and new joint pains after a full course. Testing is being considered. Which organism, sharing the same tick vector as Borrelia burgdorferi, would be most important to test for?',
-    options: ['Anaplasma phagocytophilum', 'Rickettsia rickettsii', 'Ehrlichia chaffeensis', 'Coxiella burnetii'],
+    id: 'BAC4-080', m: 'm5', area: 'Shared tick exposures', level: 'application',
+    stem: 'Anaplasmosis is confirmed in a patient already being treated with amoxicillin for Lyme disease. Which single drug treats both infections?',
+    options: ['Doxycycline', 'Amoxicillin at a higher dose', 'Azithromycin', 'Trimethoprim-sulfamethoxazole'],
     answer: 0,
-    why: 'Persistent symptoms after appropriate Lyme treatment should raise suspicion for a coinfection sharing the same Ixodes scapularis vector — Anaplasma phagocytophilum is the organism in this course that fits that description.'
+    why: 'Doxycycline treats both Lyme disease and anaplasmosis, so one drug covers both infections from the same Ixodes bite. Amoxicillin and azithromycin do not reliably treat Anaplasma, and trimethoprim-sulfamethoxazole is not recommended for either infection.'
   },
 
   {
     id: 'BAC4-041', m: 'm6', area: 'Cross-organism outliers', level: 'integration',
-    stem: 'Which finding would be inconsistent with a diagnosis of Mycobacterium tuberculosis?',
-    options: ['Complete absence of a cell wall', 'Acid-fast staining', 'A doubling time of approximately 18 hours', 'Resistance to standard beta-lactams'],
+    stem: 'A lab report on a suspected Mycobacterium tuberculosis isolate lists four findings. Which finding points to a different organism?',
+    options: ['No cell wall', 'Acid-fast staining', 'A doubling time of about 18 hours', 'Beta-lactamase production'],
     answer: 0,
-    why: 'M. tuberculosis has an unusually lipid-rich cell wall, not no wall at all — that description belongs to Mycoplasma pneumoniae, an entirely different organism from a different module.'
+    why: 'M. tuberculosis has an unusually lipid-rich cell wall, not an absent one; having no cell wall describes Mycoplasma pneumoniae. Acid-fast staining, a doubling time of about 18 hours, and beta-lactamase production all fit M. tuberculosis.'
   },
   {
     id: 'BAC4-042', m: 'm6', area: 'Exposure-based identification', level: 'application',
@@ -1719,10 +1630,10 @@ var POOL = [
   },
   {
     id: 'BAC4-045', m: 'm6', area: 'Treatment constraints from biology', level: 'application',
-    stem: 'An organism is known to be an obligate intracellular pathogen that cannot be grown on standard culture media. Which diagnostic approach is most appropriate?',
-    options: ['Serology, inclusion staining, or nucleic acid amplification', 'Routine bacterial culture on blood agar', 'Acid-fast staining alone', 'Gram stain alone'],
+    stem: 'Which antibiotic best suits an obligate intracellular organism such as Rickettsia?',
+    options: ['Doxycycline', 'Penicillin G', 'Vancomycin', 'Gentamicin'],
     answer: 0,
-    why: 'Obligate intracellular organisms can\'t grow on standard media, so diagnosis has to lean on methods that don\'t require independent growth — the same logic that applies to Chlamydia and the rickettsial organisms throughout this companion.'
+    why: 'An obligate intracellular organism lives inside host cells, so the drug has to get there. Doxycycline reaches high concentrations inside host cells, while penicillin G, vancomycin, and gentamicin penetrate host cells poorly and cannot reach the organism.'
   },
   {
     id: 'BAC4-046', m: 'm6', area: 'Unknown patient reasoning', level: 'integration',
@@ -1738,15 +1649,10 @@ var POOL = [
   },
   {
     id: 'BAC4-047', m: 'm6', area: 'Unknown patient reasoning', level: 'integration',
-    stem: 'An immunocompromised patient with a low CD4 count develops pulmonary disease resembling tuberculosis, but the isolate is highly resistant to standard anti-tuberculosis drugs. Which organism and diagnostic clue best fit this presentation?',
-    options: [
-      'MAC, suggested by the resistance pattern in a severely immunocompromised host',
-      'Mycobacterium tuberculosis, suggested by a normal immune status',
-      'Nocardia asteroides, suggested by a history of dental trauma',
-      'Coxiella burnetii, suggested by livestock exposure'
-    ],
+    stem: 'A patient from a leprosy-endemic region has numb, pale skin patches. A biopsy shows acid-fast bacilli that will not grow on any culture medium. Which organism and treatment fit?',
+    options: ['M. leprae; rifampin, dapsone, and clofazimine', 'M. tuberculosis; four-drug therapy', 'MAC; macrolide-based therapy', 'Nocardia; trimethoprim-sulfamethoxazole'],
     answer: 0,
-    why: 'The combination of severe immunosuppression and resistance to standard anti-TB drugs is the signature clue for MAC, distinguishing it from M. tuberculosis itself.'
+    why: 'Numb, pale skin patches in a person from an endemic region, with acid-fast bacilli that cannot be cultured, describe leprosy (M. leprae), which is treated with multidrug therapy: rifampin, dapsone, and clofazimine. M. tuberculosis and MAC both grow in culture, and Nocardia is only weakly acid-fast.'
   },
   {
     id: 'BAC4-048', m: 'm6', area: 'Cumulative recap', level: 'concept',
@@ -1775,12 +1681,7 @@ var POOL = [
   {
     id: 'BAC4-082', m: 'm6', area: 'Cross-organism outliers', level: 'integration',
     stem: 'A finding list for an unnamed organism includes: obligate intracellular growth, an elementary body/reticulate body cycle, and transmission by tick bite. Which single item does not belong, and to which organism does it actually apply?',
-    options: [
-      'Transmission by tick bite; this applies to Rickettsia or Borrelia, not a Chlamydia species',
-      'The elementary body/reticulate body cycle; this applies to Rickettsia',
-      'Obligate intracellular growth; this applies only to viruses',
-      'All three items are consistent with a single real organism'
-    ],
+    options: ['Tick transmission; it belongs to Rickettsia, not Chlamydia', 'The EB/RB cycle; it belongs to Rickettsia', 'Obligate intracellular growth; it belongs to Mycoplasma', 'Obligate intracellular growth; it belongs to Borrelia'],
     answer: 0,
     why: 'Obligate intracellular growth and an EB/RB cycle both describe Chlamydia, but tick transmission does not — that belongs to the tick-borne organisms covered in Module 5, not to any Chlamydia species.'
   },
@@ -1794,24 +1695,14 @@ var POOL = [
   {
     id: 'BAC4-084', m: 'm6', area: 'Treatment constraints from biology', level: 'integration',
     stem: 'An organism is confirmed to produce its own beta-lactamase. A separate organism is confirmed to have no plasmids at all. Which statement correctly applies a treatment implication to each?',
-    options: [
-      'The beta-lactamase producer will degrade standard beta-lactams; the plasmid-free organism can only develop resistance through chromosomal mutation',
-      'The beta-lactamase producer cannot develop any resistance; the plasmid-free organism will degrade beta-lactams',
-      'Both organisms are equally susceptible to beta-lactams regardless of these features',
-      'Neither feature has any effect on antibiotic selection'
-    ],
+    options: ['The first degrades beta-lactams; the second gains resistance by chromosomal mutation', 'The first degrades beta-lactams; the second gains resistance by plasmid transfer', 'The first resists macrolides; the second gains resistance by chromosomal mutation', 'The first resists macrolides; the second gains resistance by plasmid transfer'],
     answer: 0,
     why: 'Beta-lactamase production (seen in M. tuberculosis) directly degrades beta-lactams, while having no plasmids (also true of M. tuberculosis) means any resistance that does develop must arise from chromosomal mutation rather than acquired resistance genes — two separate but related biological constraints.'
   },
   {
     id: 'BAC4-085', m: 'm6', area: 'Unknown patient reasoning', level: 'integration',
-    stem: 'A 30-year-old patient recently returned from a camping trip presents with fever, headache, and a rash on the wrists and ankles that appeared four days after the fever began. Which combination of organism and reasoning is most appropriate?',
-    options: [
-      'Rickettsia rickettsii, because the rash timing and distribution are classic for RMSF and treatment should not wait for confirmation',
-      'Borrelia burgdorferi, because any rash after outdoor exposure confirms Lyme disease',
-      'Ehrlichia chaffeensis, because fever after camping always indicates ehrlichiosis',
-      'Coxiella burnetii, because camping exposure always implies Q fever'
-    ],
+    stem: 'A 30-year-old patient recently returned from a camping trip presents with fever, headache, and a rash on the wrists and ankles that appeared four days after the fever began. Which organism, and which clue in this case, best fits?',
+    options: ['Rickettsia rickettsii: a wrist-and-ankle rash that started days after the fever', 'Borrelia burgdorferi: an expanding ring rash at the bite site', 'Ehrlichia chaffeensis: fever with a low white cell count', 'Treponema pallidum: a rash on the palms and soles'],
     answer: 0,
     why: 'A rash on the wrists and ankles appearing several days after fever onset is the classic distribution and timing for Rocky Mountain spotted fever — specific enough to justify starting doxycycline without waiting for lab confirmation.'
   },
@@ -1833,5 +1724,26 @@ var POOL = [
     ],
     answer: 0,
     why: 'Oxygen requirement is the clean distinguishing feature between the two nearly identical-looking branching organisms. The other three options each state something false about the named organism.'
+  },
+  {
+    id: 'BAC4-088', m: 'm2', area: 'Walking pneumonia identification', level: 'application',
+    stem: 'Several students in one dormitory have had two weeks of low-grade fever, headache, sore throat, and a dry cough, but all are still attending class. Which organism is most likely?',
+    options: ['Mycoplasma pneumoniae', 'Streptococcus pneumoniae', 'Chlamydia psittaci', 'Klebsiella pneumoniae'],
+    answer: 0,
+    why: 'A gradual illness with low-grade fever, headache, and a dry cough in young adults living in close quarters, who still feel well enough to attend class, is the classic "walking pneumonia" picture of M. pneumoniae. S. pneumoniae and Klebsiella cause abrupt, more severe lobar pneumonia, and C. psittaci requires bird exposure.'
+  },
+  {
+    id: 'BAC4-089', m: 'm2', area: 'Walking pneumonia identification', level: 'application',
+    stem: 'A 19-year-old military recruit has had a week of low-grade fever, sore throat, and a hacking dry cough. A sputum Gram stain shows white blood cells but no organisms, and routine sputum culture grows only normal flora. Which organism is most likely?',
+    options: ['Mycoplasma pneumoniae', 'Streptococcus pneumoniae', 'Haemophilus influenzae', 'Staphylococcus aureus'],
+    answer: 0,
+    why: 'No organisms on Gram stain and no growth on routine culture are what you would expect from an organism with no cell wall that does not grow on routine media. Together with the mild, gradual course in a young adult living in close quarters, this points to M. pneumoniae. The other three would appear on Gram stain and grow on routine culture.'
+  },
+  {
+    id: 'BAC4-090', m: 'm3', area: 'Lyme staging', level: 'application',
+    stem: 'Ten days after a camping trip in Connecticut, a patient notices an expanding red rash with central clearing around a tick bite, along with mild fatigue. There are no neurologic, cardiac, or joint findings. Which stage of Lyme disease is this?',
+    options: ['Stage 1 (early localized)', 'Stage 2 (early disseminated)', 'Stage 3 (late)', 'Post-treatment Lyme disease syndrome'],
+    answer: 0,
+    why: 'An expanding erythema migrans rash at the bite site within days to weeks of the bite, without signs of spread, is stage 1 (early localized) Lyme disease. Stage 2 brings neurologic or cardiac findings, stage 3 is months later with arthritis, and post-treatment syndrome requires prior treatment.'
   }
 ];
