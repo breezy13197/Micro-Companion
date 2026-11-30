@@ -5,6 +5,8 @@
   "scripts": {
     "install-browsers": "playwright install chromium firefox webkit",
     "test": "playwright test",
+    "check-banks": "node ../.claude/skills/new-companion/scripts/check-companion.js --all",
+    "test:unit": "node --test \"unit/*.test.js\"",
     "test:chromium": "playwright test --project=chromium",
     "test:firefox": "playwright test --project=firefox",
     "test:webkit": "playwright test --project=webkit",

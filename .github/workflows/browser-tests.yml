@@ -1,9 +1,14 @@
-# Runs the browser tests in browser-tests/ on every pull request, and again
-# whenever something is merged into main.
+# Runs on every pull request, and again whenever something is merged into main.
 #
-# All five browser projects must pass. Each one is its own check on the pull
-# request; make them required under Settings -> Branches so a red one blocks
-# the merge.
+# 1. "Question banks" (about 10 seconds) checks every question bank, manifest
+#    and page against each other, including the hub's own bank, and runs the
+#    quick Node tests in browser-tests/unit/. Problems in the questions show
+#    up as notes on the changed lines. Errors turn it red; warnings do not.
+# 2. The five browser checks only start once the banks pass, so a broken
+#    bank gives a fast, clear answer instead of five slow browser failures.
+#
+# All six checks must pass. Make them required under Settings -> Branches
+# (see browser-tests/README.md) so a red one blocks the merge.
 name: Browser tests
 
 on:
@@ -15,8 +20,25 @@ permissions:
   contents: read
 
 jobs:
+  banks:
+    name: Question banks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      # No install step: both use only what comes with Node itself.
+      - name: Check every bank, manifest and page
+        run: node .claude/skills/new-companion/scripts/check-companion.js --all
+      - name: Run the quick Node tests (checker and storage rollback)
+        working-directory: browser-tests
+        run: node --test "unit/*.test.js"
+
   test:
     name: ${{ matrix.project }}
+    needs: banks
     # Pinned so the machine does not change underneath the tests when GitHub moves
     # "ubuntu-latest" to Ubuntu 26.04. Move to ubuntu-26.04 once the tests pass there.
     runs-on: ubuntu-24.04

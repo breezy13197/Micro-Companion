@@ -21,13 +21,17 @@ const COUNT_TEXT = COMPANION_COUNT === 1
 
 /* Starts listening for anything that goes wrong on a page: JavaScript
    errors, console errors, files that failed to load, and 404/500 replies.
-   Call it BEFORE page.goto(), then call problems.list() afterwards. */
+   Call it BEFORE page.goto(), then call problems.list() afterwards.
+   The browser's own request for /favicon.ico is ignored: the site has no
+   icon, and some Chromium versions report the missing file as a console
+   error (keyboard.spec.js ignores it the same way). */
 function watchProblems(page) {
   const found = [];
+  const isFavicon = u => /\/favicon\.ico(\?|$)/.test(u || '');
   page.on('pageerror', e => found.push('JS error: ' + e.message));
-  page.on('console', m => { if (m.type() === 'error') found.push('Console error: ' + m.text()); });
-  page.on('requestfailed', r => found.push('Failed to load: ' + r.url() + ' (' + (r.failure() && r.failure().errorText) + ')'));
-  page.on('response', r => { if (r.status() >= 400) found.push('HTTP ' + r.status() + ': ' + r.url()); });
+  page.on('console', m => { if (m.type() === 'error' && !isFavicon(m.location().url)) found.push('Console error: ' + m.text()); });
+  page.on('requestfailed', r => { if (!isFavicon(r.url())) found.push('Failed to load: ' + r.url() + ' (' + (r.failure() && r.failure().errorText) + ')'); });
+  page.on('response', r => { if (r.status() >= 400 && !isFavicon(r.url())) found.push('HTTP ' + r.status() + ': ' + r.url()); });
   return { list: () => found };
 }
 

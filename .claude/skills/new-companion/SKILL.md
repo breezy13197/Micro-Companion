@@ -166,6 +166,11 @@ Run each of these and fix what it finds before telling the instructor it's done.
    node .claude/skills/new-companion/scripts/check-companion.js <id>
    ```
    ERRORS must reach zero. Read each WARNING and fix it, or say why it's fine.
+   Then run it on everything at once, the way GitHub's `Question banks` check
+   does, which also checks the hub's bank (`banks/hub.js`) and its companion tags:
+   ```bash
+   node .claude/skills/new-companion/scripts/check-companion.js --all
+   ```
 2. **Syntax**: `node --check` on the bank, manifest and images file.
 3. **Question review**: hand the whole companion to the `question-reviewer`
    subagent (`.claude/agents/question-reviewer.md`), and give it the lecture's path.
