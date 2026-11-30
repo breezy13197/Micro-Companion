@@ -1,6 +1,6 @@
 # Browser testing for the Study Hub
 
-This folder holds an automatic checker. It opens the hub and all eight companions in several different browsers, clicks through them the way a student would, and tells you if anything breaks.
+This folder holds an automatic checker. It opens the hub and every companion in several different browsers, clicks through them the way a student would, and tells you if anything breaks.
 
 **Students never need this folder.** It is only for you (or whoever looks after the site). You can delete it from the version you publish and nothing else will change.
 
@@ -10,13 +10,20 @@ This folder holds an automatic checker. It opens the hub and all eight companion
 
 The file `.github/workflows/browser-tests.yml` tells GitHub to run these tests by itself every time someone opens or updates a pull request, and again after each merge into `main`. You do not need to do anything for this to work.
 
-**What you will see:** on each pull request, a list of checks appears near the merge button, one per browser (`chromium`, `firefox`, `webkit`, `mobile-chrome`, `mobile-safari`). A green tick means that browser passed. A red cross means something broke; click **Details**, then open the saved report at the bottom of the run to see which test failed and a screenshot.
+**What you will see:** on each pull request, a list of checks appears near the merge button:
 
-**Which ones matter:** all five. They each passed on the first run, so none are treated as optional.
+- **`Question banks`** runs first and takes about 10 seconds. It reads every question bank, manifest and page (including the hub's own bank, `banks/hub.js`) and checks that they agree with each other. No browser is involved.
+- Then one check per browser (`chromium`, `firefox`, `webkit`, `mobile-chrome`, `mobile-safari`). These only start once `Question banks` has passed. **Why:** a broken bank breaks every browser at once, so it is quicker and clearer to hear about it in 10 seconds than to wait for five slow browser runs to fail for the same reason.
+
+A green tick means that check passed. A red cross means something broke; click **Details**. For `Question banks`, the summary page lists each bank with its number of errors and warnings, and problems in questions you changed also appear as notes right next to those lines under **Files changed**. For a browser, open the saved report at the bottom of the run to see which test failed and a screenshot.
+
+**Errors and warnings in the question check:** an *error* is something that is definitely broken (for example a section that asks for a checkpoint that does not exist, two questions with the same id, or an answer number that points at no choice). Any error turns the check red. A *warning* is a wording habit worth a second look (for example a stem that uses "NOT", or the word "always" in a choice). Warnings never turn the check red; they are there so you can decide.
+
+**Which ones matter:** all six. None are treated as optional.
 
 **Why it is needed:** the tests only protect students if they actually get run. Doing it automatically means a change cannot be merged by accident without being checked first.
 
-**One optional setting (on GitHub, not in this folder):** to make a red check actually *stop* a merge, go to the repository's **Settings → Branches**, add a rule for `main`, and tick **Require status checks to pass**, then choose all five (`chromium`, `firefox`, `webkit`, `mobile-chrome`, `mobile-safari`). Without this, a red check is a warning but GitHub still lets you click Merge.
+**One setting you need to change yourself (on GitHub, not in this folder):** to make a red check actually *stop* a merge, go to the repository's **Settings → Branches**, add a rule for `main` (or edit the existing one), tick **Require status checks to pass**, and choose all six: `Question banks`, `chromium`, `firefox`, `webkit`, `mobile-chrome`, `mobile-safari`. Without this, a red check is a warning but GitHub still lets you click Merge. (A check only appears in that list after it has run at least once, so open a pull request first.)
 
 ---
 
@@ -84,6 +91,19 @@ Type any one of these and press Enter. The first is the most thorough.
 
 You do not need to start a web server yourself. The checker starts a tiny one, runs the tests, and stops it.
 
+### Checking the questions only (a few seconds, no browser)
+
+After editing questions, these two give an answer almost at once:
+
+| Type this | What it does |
+|---|---|
+| `npm run check-banks` | Checks every companion's bank, manifest and page, plus the hub's bank, against each other. Lists errors (must fix) and warnings (have a look), each with the file and line number. |
+| `npm run test:unit` | Runs the quick tests that do not need a browser: it breaks a copy of the files on purpose to make sure the checker catches each kind of mistake, and it checks that a failed restore puts back everything it had already changed. |
+
+**Why both:** `check-banks` checks *your questions*. `test:unit` checks *the checkers themselves*, so you only need it if you change the checker or `shared/storage-core.js`. GitHub runs both on every pull request anyway.
+
+To check a single companion while you work on it, from the main folder (not this one) type `node .claude/skills/new-companion/scripts/check-companion.js mycoses` (or `hub` for the hub's own bank).
+
 ### Sharing the results (small file)
 
 Every run also saves a short text file, `failures-summary.txt`, in this folder. It lists only what failed, in which browser, and why, and is usually a few kilobytes. Send that file (or paste its contents) when asking for help. Please do not zip the `playwright-report` or `test-results` folders: they hold screenshots and recordings and can be tens of megabytes.
@@ -110,13 +130,16 @@ npm run report
 - **Flashcards actually flip** to show the answer, by click and by keyboard. (Safari has a history of getting this wrong.)
 - **Hands-on activities** can all be completed, and their results survive a reload.
 - **Quizzes** show up and refuse to be submitted empty.
+- **Every companion can be finished to exactly 100%** (Chrome only, about a second per companion). The test checks the final exam is locked first, then answers every checkpoint, does every activity and submits every quiz with the right answers, and checks the final exam unlocks, the ring reads 100% (also after a reload), and the hub unlocks that companion's questions for hub exams.
+- **One quiz, start to finish** (`assessment.spec.js`): an unfinished quiz comes back after a reload with the same questions, choice order and selections; pressing Submit twice only counts once; a retake starts fresh. The browser's clock is set to a fixed date so the review list can be followed over several pretend days: a concept that was not asked stays on the list, a fixed concept comes back for its recheck after 2 days and again after 7, then counts as mastered, and missing it again puts it straight back.
 - **Saved progress:** kept separately per companion, shared with the hub, and cleared by "Clear my saved progress".
 - **Private-browsing situation:** if the browser refuses to save anything, the pages still work and show the warning message.
 - **Opening the file straight from a folder** (the address starts with `file://`) as well as from a website.
-- **Hub:** every menu item opens, the "What is loaded right now" table shows everything loaded, and **Download backup file / Load a backup** works round trip.
+- **Hub:** every menu item opens, the "What is loaded right now" table shows everything loaded, and **Download backup file / Load a backup** works round trip. One test goes all the way: real progress, download, wipe (as on a new device), load the file, press **Replace my progress**, and check the progress is really back after the page reloads, while a companion that was not in the file is left alone.
+- **A restore that fails part way** (in `unit/`, no browser): if the browser refuses to save one of the later parts, everything already written is put back.
 - **Phone and tablet screens (360, 430, 768 pixels wide):** the menu folds behind the Menu button and works, buttons are big enough to tap, and no page needs sideways scrolling.
 
-Not covered: whether the *content* (questions, answers, facts) is correct, and a full run through every question to reach 100%.
+Not covered: whether the *content* (questions, answers, facts) is correct. That needs a person (or the `question-reviewer` helper described in `docs/`). The question check only finds mechanical problems.
 
 ---
 
@@ -139,9 +162,9 @@ Two small differences between the written checklist (`companion-architecture.md`
 
 ## Adding a new companion
 
-You do not need to change the tests. They look in the main folder for every file named like `bacteria5.html` or `viruses6.html` and test each one automatically, and the hub checks adjust their counts to match. Just add the new files (the page, plus its two files in `banks/`) and run `npm test`.
+You do not need to change the tests. Both the question check and the browser tests find companions by their manifest file (`banks/<name>.manifest.js`), so a new companion is tested as soon as its manifest exists, whatever it is called. The hub checks adjust their counts to match. Just add the new files (the page, plus its files in `banks/`) and run `npm run check-banks`, then `npm test`.
 
-Only one case needs a hand-edit: if you add a different *kind* of companion whose file name does not start with `bacteria` or `viruses` (for example `fungi1.html`), open `tests/helpers.js` and add the new prefix to the line that says `(?:bacteria|viruses)`, e.g. `(?:bacteria|viruses|fungi)`.
+If a manifest exists but its page does not, the question check reports it as an error, because the hub would link students to a page that is not there.
 
 ## If something goes wrong
 
@@ -160,5 +183,7 @@ Only one case needs a hand-edit: if you add a different *kind* of companion whos
 - `playwright.config.js` lists the browsers and starts the server.
 - `static-server.js` serves the folder above this one, exactly as a web host would.
 - `tests/helpers.js` holds shared pieces such as the "watch for errors" helper.
-- One file per topic in `tests/`: `companions`, `hub`, `storage`, `responsive`, `file-protocol`.
+- One file per topic in `tests/`: `companions`, `completion` (reach 100%, Chrome only), `assessment` (one quiz in depth, fixed clock), `hub`, `keyboard`, `storage`, `responsive`, `file-protocol`.
+- `unit/` holds tests that run with plain Node (`node --test`), no browser: `check-companion.test.js` (the question checker catches each kind of mistake) and `storage-core.test.js` (a restore that fails part way is undone, using a pretend storage).
+- The question checker itself is `.claude/skills/new-companion/scripts/check-companion.js`. `--all` checks everything; GitHub runs it as the `Question banks` check.
 - Playwright is pinned to version 1.56.1 on purpose so results do not change on their own. Update it deliberately.

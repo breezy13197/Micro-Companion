@@ -769,6 +769,14 @@ Every checkpoint and every `POOL` question follows the same rules, sourced from 
 
 Run this on every new companion (and after any change to `shared/`, since a shared-file bug now affects every companion at once):
 
+**What is already automated.** GitHub runs these on every pull request (`.github/workflows/browser-tests.yml`, details in `browser-tests/README.md`), and finds new companions by their manifest:
+- `check-companion.js --all` (the `Question banks` check): every manifest, bank and page cross-checked, plus `banks/hub.js` and its `m` companion tags. Errors fail it; wording heuristics are warnings only.
+- `completion.spec.js`: every companion is locked, then reaches exactly 100% after `Act.solveAll()` and every checkpoint and quiz, keeps it after a reload, and unlocks in the hub.
+- `assessment.spec.js`: one quiz in depth with a fixed clock (resume, graded-once, retake, pending/improved/recheck due/mastered/slipped back).
+- `hub.spec.js` and `unit/storage-core.test.js`: a confirmed restore really brings progress back after reload, and a restore whose later write fails puts back what it had already written.
+
+The items below are still worth walking by hand for a new companion, because the tests check behavior, not whether it looks and reads right.
+
 - [ ] Every JS file passes a syntax check on its own (`node --check`)
 - [ ] Serve the real folder over HTTP (not `file://`) and confirm all files return 200 — relative paths between `<topic>.html`, `banks/`, and `shared/` are the most common way this breaks
 
