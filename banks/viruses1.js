@@ -676,7 +676,7 @@ var POOL = [
     ], answer:1,
     why:"One job of the capsid is protecting the genome from nuclease-mediated degradation. Without that coat, nucleases can destroy it." },
 
-  { id:'VI1-011', m:'m1', area:'Capsid structure', level:'application',
+  { id:'VI1-011', m:'m1', area:'Virion components', level:'application',
     stem:"A vaccine presents a virus's outer surface proteins to the immune system. What immune result is expected?",
     options:[
       "New capsid assembly inside host cells",
@@ -684,7 +684,7 @@ var POOL = [
       "Integration of the virus into host DNA",
       "Production of neutralizing antibodies"
     ], answer:3,
-    why:"Outer viral proteins are antigens. They induce neutralizing antibodies and activate cytotoxic T cells that kill infected cells." },
+    why:"Outer viral proteins are the main antigens. A vaccine that presents them induces neutralizing antibodies, which block the virus from attaching to host cells." },
 
   { id:'VI1-012', m:'m1', area:'Capsid structure', level:'integration',
     stem:"Two virions both look spherical under an electron microscope. The first has a 20-faced capsid and no envelope. The second has a coiled nucleocapsid inside an envelope. Which statement pairs each virion with its structure?",
@@ -848,7 +848,7 @@ var POOL = [
     options:[
       "It loses its own chromosome during infection",
       "It becomes a different bacterial species",
-      "It stops dividing for the rest of its life",
+      "Its growth rate slows for several generations",
       "It gains a prophage gene that can raise virulence"
     ], answer:3,
     why:"A prophage adds genes to the bacterial chromosome, and some of them, such as toxin genes, increase virulence. The species stays the same." },
@@ -958,7 +958,7 @@ var POOL = [
     options:[
       "They enter cells efficiently and can be modified to avoid causing disease",
       "They replicate on their own without needing a host cell",
-      "They avoid triggering any immune response in patients",
+      "They trigger no inflammation at the injection site",
       "They carry small genes that are easy to control"
     ], answer:0,
     why:"Viruses already enter cells efficiently. Vectors are modified so they cannot cause disease. They still need a host cell and can trigger immune responses." },
@@ -988,9 +988,9 @@ var POOL = [
     stem:"Which viruses carry their own polymerase in the virion?",
     options:[
       "\u2212ssRNA and dsRNA viruses",
-      "+ssRNA viruses",
+      "Naked +ssRNA viruses",
       "Naked ssDNA viruses",
-      "Enveloped +ssRNA viruses"
+      "Enveloped ssDNA viruses"
     ], answer:0,
     why:"\u2212ssRNA and dsRNA genomes cannot be translated directly, so those viruses carry a polymerase in the virion. +ssRNA genomes act as mRNA." },
 
@@ -1226,7 +1226,7 @@ var POOL = [
   { id:'VI1-074', m:'m5', area:'Immunization and herd immunity', level:'concept',
     stem:"What does herd immunity mean?",
     options:[
-      "A single infection protects a person from reinfection for life",
+      "A single infection protects that one person from reinfection",
       "Enough people are immune that spread is limited, which also protects people without immunity",
       "Each person in a population has personally made antibodies against the virus",
       "Antibodies made by one person are transferred to another person"
@@ -1350,14 +1350,14 @@ var POOL = [
     why:"1:8 to 1:64 is an eightfold rise. A fourfold or greater rise indicates recent infection." },
 
   { id:'VI1-089', m:'m6', area:'Serology and titers', level:'application',
-    stem:"A patient\u2019s acute titer is 1:16 and the convalescent titer is 1:32. What is the interpretation?",
+    stem:"A patient seen 3 weeks after a febrile illness has a single antibody titer of 1:256. No acute sample was collected. Why can this result not confirm a recent infection?",
     options:[
-      "A twofold rise, which falls short of the fourfold criterion",
-      "A fourfold rise, which indicates recent infection",
-      "A twofold rise, which indicates recent infection",
-      "A fourfold fall, which indicates past infection"
+      "Without an earlier sample, no rise in titer can be shown",
+      "A titer above 1:128 indicates only a past infection",
+      "Antibody is not yet detectable 3 weeks after illness",
+      "A single sample measures viral RNA rather than antibody"
     ], answer:0,
-    why:"1:16 to 1:32 is only a twofold rise, below the fourfold threshold for recent infection." },
+    why:"Serology diagnoses recent infection by a fourfold or greater rise between acute and convalescent samples. One sample, however high, could reflect a past infection or vaccination, because there is nothing to compare it with." },
 
   { id:'VI1-090', m:'m6', area:'Serology and titers', level:'integration',
     stem:"Why are the two serology samples collected about 2 to 4 weeks apart?",
