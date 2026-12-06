@@ -59,10 +59,10 @@ var CHECKPOINTS = {
   },
   c2c: {
     options: [
-      'Latent virus is dormant, so DNA synthesis is idle',
-      'Latent virus lacks a nucleus',
-      'Acyclovir enters dying cells alone',
-      'Acyclovir is destroyed by LATs'
+      'Latent virus has idle DNA synthesis',
+      'Latent virus is integrated into host DNA',
+      'Acyclovir fails to enter neurons',
+      'LATs break down acyclovir'
     ],
     answer: 0,
     why: 'Acyclovir stops viral DNA synthesis, and latent virus is not replicating.'
@@ -109,10 +109,10 @@ var CHECKPOINTS = {
   },
   c4b: {
     options: [
-      'Zoster is harmless to contacts',
-      'Zoster spreads through blood alone',
-      'Zoster is spread by mosquito',
-      'Zoster vesicles can pass chickenpox to a susceptible contact'
+      'The child can develop shingles within weeks',
+      'Risk is absent, because the vesicles lack virus',
+      'The child is at risk through blood contact',
+      'The child can develop chickenpox from vesicle fluid'
     ],
     answer: 3,
     why: 'Zoster vesicle fluid is infectious. A susceptible contact develops chickenpox, not shingles.'
@@ -135,7 +135,7 @@ var CHECKPOINTS = {
       'Respiratory epithelium'
     ],
     answer: 1,
-    why: 'EBV infects B lymphocytes and can remain latent in them.'
+    why: 'EBV infects B lymphocytes and remains latent in them. It can also infect epithelial cells.'
   },
   c5b: {
     options: [
@@ -369,13 +369,13 @@ var CHECKPOINTS = {
   },
   c14b: {
     options: [
-      'Inhaled zanamivir',
-      'Oral oseltamivir or intravenous peramivir',
-      'An HSV DNA polymerase inhibitor',
-      'A varicella vaccine'
+      'Inhaled ribavirin',
+      'Intravenous peramivir',
+      'Intravenous foscarnet',
+      'Oral valacyclovir'
     ],
     answer: 1,
-    why: 'Oral and IV options avoid airway delivery. A real prescribing decision depends on a prescriber and current guidance.'
+    why: 'Peramivir and oral oseltamivir treat influenza without airway delivery. Foscarnet and valacyclovir treat herpesviruses. A real prescribing decision depends on a prescriber and current guidance.'
   },
   c15a: {
     options: [
@@ -471,8 +471,8 @@ var CHECKPOINTS = {
     options: [
       'Chickenpox',
       'Infectious mononucleosis',
-      'Neonatal HSV',
-      'RSV bronchiolitis'
+      'Disseminated neonatal HSV',
+      'RSV infection in an infant'
     ],
     answer: 3,
     why: 'RSV stays in the respiratory tract. Severity comes from local infection and immunopathology.'
@@ -617,7 +617,7 @@ var POOL = [
       'Replication in the nucleus using host RNA polymerase',
       'Replication in the cytoplasm with a virion RNA polymerase',
       'A disc-shaped core inside a double membrane',
-      'A nonenveloped icosahedral capsid'
+      'A virion larger than 200 nm'
     ],
     answer: 0,
     why: 'Herpesviruses transcribe in the nucleus with host RNA polymerase. Poxviruses carry their own DNA-dependent RNA polymerase and replicate in the cytoplasm.'
@@ -766,7 +766,7 @@ var POOL = [
     options: [
       'Uninfected cells lack DNA polymerase',
       'Uninfected cells destroy the drug in lysosomes',
-      'The first phosphorylation happens mainly in cells making viral thymidine kinase',
+      'Uninfected cells lack viral thymidine kinase',
       'Uninfected cells exclude the drug at the cell membrane'
     ],
     answer: 2,
@@ -791,16 +791,16 @@ var POOL = [
     id: 'V3-M1-17',
     m: 'm1',
     area: 'HSV disease and urgency',
-    level: 'concept',
-    stem: 'How can oral HSV-1 reach the genital tract?',
+    level: 'application',
+    stem: 'A patient has genital HSV-1, and a partner gets cold sores. Which exposure best explains the infection?',
     options: [
-      'Through contact during oral sex',
-      'Through airborne respiratory particles',
-      'Through contaminated food',
-      'Through a blood transfusion'
+      'Oral–genital contact',
+      'Airborne particles',
+      'Shared food',
+      'Blood transfusion'
     ],
     answer: 0,
-    why: 'Either HSV type can infect either site. Lesion location does not identify the virus type.'
+    why: 'HSV-1 can pass from the mouth to the genital tract during oral sex. Either HSV type can infect either site, so lesion location does not identify the virus type.'
   },
   {
     id: 'V3-M1-18',
@@ -821,16 +821,16 @@ var POOL = [
     id: 'V3-M1-19',
     m: 'm1',
     area: 'HSV disease and urgency',
-    level: 'integration',
-    stem: 'Which pairing of syndrome and first-line drug matches the lecture?',
+    level: 'application',
+    stem: 'A patient has HSV-1 encephalitis. Which drug fits?',
     options: [
-      'HSV keratoconjunctivitis treated with ganciclovir',
-      'HSV encephalitis treated with letermovir',
-      'HSV encephalitis treated with acyclovir',
-      'Herpes labialis treated with oseltamivir'
+      'Letermovir',
+      'Maribavir',
+      'Acyclovir',
+      'Tecovirimat'
     ],
     answer: 2,
-    why: 'Encephalitis and systemic HSV disease are treated with acyclovir. Eye infection uses topical antiviral therapy. Ganciclovir, letermovir, and oseltamivir are agents for other viruses.'
+    why: 'Encephalitis and systemic HSV disease are treated with acyclovir. Letermovir and maribavir are CMV drugs, and tecovirimat is a poxvirus drug.'
   },
   {
     id: 'V3-M2-01',
@@ -854,10 +854,10 @@ var POOL = [
     level: 'concept',
     stem: 'How does VZV spread?',
     options: [
-      'By airborne particles and contact with vesicle fluid',
-      'By the fecal-oral route',
-      'By blood exposure',
-      'By sexual contact'
+      'By airborne particles and vesicle fluid',
+      'By contaminated food and water',
+      'By transfusion and shared needles',
+      'By insect and animal bites'
     ],
     answer: 0,
     why: 'VZV spreads through breathing in particles from blisters and through direct contact with blister fluid.'
@@ -927,12 +927,12 @@ var POOL = [
     m: 'm2',
     area: 'VZV prevention',
     level: 'application',
-    stem: 'A 62-year-old adult wants to prevent shingles. Which vaccine fits?',
+    stem: 'A 62-year-old in the U.S. wants to prevent shingles. Which vaccine fits?',
     options: [
-      'Varivax, a live vaccine for children',
-      'Zostavax, a live vaccine still marketed in the U.S.',
-      'Gardasil 9, a protein subunit vaccine',
-      'Shingrix, a recombinant glycoprotein vaccine'
+      'Varivax',
+      'Zostavax',
+      'JYNNEOS',
+      'Shingrix'
     ],
     answer: 3,
     why: 'Shingrix is given in 2 doses, 2–6 months apart, to adults 50 and older. Zostavax was discontinued in the U.S. in November 2020.'
@@ -942,12 +942,12 @@ var POOL = [
     m: 'm2',
     area: 'VZV prevention',
     level: 'application',
-    stem: 'An immunocompromised 30-year-old needs zoster prevention. Which vaccine fits the lecture?',
+    stem: 'An immunocompromised 30-year-old needs zoster prevention. Which option fits?',
     options: [
-      'Varivax, because live vaccines protect immunocompromised adults best',
-      'Zostavax, because it is discontinued and therefore safe',
-      'Shingrix, which is recombinant and used from age 19 in immunocompromised adults',
-      'Gardasil 9, because it prevents viral reactivation'
+      'Varivax, the live varicella vaccine',
+      'Zostavax, the live zoster vaccine',
+      'Shingrix, the recombinant zoster vaccine',
+      'Vaccine deferral until age 50'
     ],
     answer: 2,
     why: 'Shingrix is recombinant, so it can be used in immunocompromised adults 19 and older. Live vaccines are not given to immunocompromised patients.'
@@ -989,8 +989,8 @@ var POOL = [
     level: 'concept',
     stem: 'How is EBV transmitted?',
     options: [
+      'Through vesicle fluid',
       'Through mosquito bites',
-      'Through contaminated food',
       'Through the fecal-oral route',
       'Through saliva'
     ],
@@ -1020,9 +1020,9 @@ var POOL = [
     stem: 'A young adult has uncomplicated infectious mononucleosis. Which approach fits the lecture?',
     options: [
       'IV acyclovir for two weeks',
-      'Supportive care, with recovery in 2–3 weeks',
+      'Supportive care for 2–3 weeks',
       'IV ganciclovir for two weeks',
-      'A Shingrix dose'
+      'Oral valacyclovir for two weeks'
     ],
     answer: 1,
     why: 'Uncomplicated mononucleosis needs supportive care and resolves spontaneously. There is no EBV vaccine.'
@@ -1032,11 +1032,11 @@ var POOL = [
     m: 'm2',
     area: 'CMV disease',
     level: 'concept',
-    stem: 'Of which outcome is CMV the most common infectious cause in the U.S.?',
+    stem: 'CMV is the most common infectious cause of which outcome in the U.S.?',
     options: [
       'Birth defects',
       'Childhood croup',
-      'Neonatal herpes',
+      'Infant bronchiolitis',
       'Adult encephalitis'
     ],
     answer: 0,
@@ -1066,7 +1066,7 @@ var POOL = [
     options: [
       'A healthy teenager after first exposure',
       'A healthy adult with latent infection',
-      'A patient with AIDS and CMV retinitis',
+      'An adult with AIDS and a low CD4 count',
       'A healthy school-age child'
     ],
     answer: 2,
@@ -1077,7 +1077,7 @@ var POOL = [
     m: 'm2',
     area: 'CMV drug targets',
     level: 'concept',
-    stem: 'Which viral enzyme activates ganciclovir in infected cells?',
+    stem: 'In CMV-infected cells, which viral enzyme adds the first phosphate to ganciclovir?',
     options: [
       'Thymidine kinase',
       'The UL97 kinase',
@@ -1085,7 +1085,7 @@ var POOL = [
       'The viral protease'
     ],
     answer: 1,
-    why: 'Ganciclovir (and its oral prodrug valganciclovir) is activated by the viral UL97 kinase, then inhibits viral DNA synthesis.'
+    why: 'In CMV-infected cells, the viral UL97 kinase adds the first phosphate to ganciclovir (and its oral prodrug valganciclovir). The active drug then inhibits viral DNA synthesis.'
   },
   {
     id: 'V3-M2-18',
@@ -1196,11 +1196,11 @@ var POOL = [
     m: 'm3',
     area: 'Poxviruses and mpox',
     level: 'application',
-    stem: 'A contact of a person with mpox was exposed 3 days ago. Which preventive step fits the lecture?',
+    stem: 'A contact of a person with mpox was exposed 3 days ago. Which preventive step fits?',
     options: [
-      'JYNNEOS vaccination, best given within 4 days of exposure',
-      'Tecovirimat, approved for mpox prevention',
-      'A Shingrix dose',
+      'JYNNEOS vaccination as soon as possible',
+      'Tecovirimat for 14 days',
+      'Varivax vaccination as soon as possible',
       'Acyclovir for 14 days'
     ],
     answer: 0,
@@ -1392,7 +1392,7 @@ var POOL = [
     level: 'application',
     stem: 'A 12-year-old starts HPV vaccination. Which schedule fits?',
     options: [
-      'One dose',
+      'Three doses, 28 days apart',
       'Two doses, 6–12 months apart',
       'Three doses over 6 months',
       'Two doses, 28 days apart'
@@ -1407,8 +1407,8 @@ var POOL = [
     level: 'application',
     stem: 'A 20-year-old with a normal immune system starts HPV vaccination. Which schedule fits?',
     options: [
-      'Three doses',
-      'One dose',
+      'Three doses over 6 months',
+      'Two doses, 2–6 months apart',
       'Two doses, 6–12 months apart',
       'Two doses, 28 days apart'
     ],
@@ -1540,15 +1540,15 @@ var POOL = [
     m: 'm4',
     area: 'HA and NA',
     level: 'application',
-    stem: 'A virus is labeled H3N2. What does the label describe?',
+    stem: 'An influenza A virus is labeled H3N2. What does the “3” identify?',
     options: [
-      'Its type and number of genome segments',
-      'Its host and year of isolation',
-      'Its two internal ribonucleoprotein genes',
-      'Its hemagglutinin subtype 3 and neuraminidase subtype 2'
+      'The number of genome segments',
+      'The decade of isolation',
+      'The ribonucleoprotein type',
+      'The hemagglutinin subtype'
     ],
     answer: 3,
-    why: 'Subtype names reflect the H and N surface proteins. Each virus carries one H and one N.'
+    why: 'H3N2 means hemagglutinin subtype 3 and neuraminidase subtype 2. Subtype names reflect the H and N surface proteins.'
   },
   {
     id: 'V3-M4-08',
@@ -1618,9 +1618,9 @@ var POOL = [
     stem: 'This year’s H3N2 virus differs slightly in its hemagglutinin from last year’s. Which term fits?',
     options: [
       'Antigenic shift',
-      'Reassortment',
+      'Latent reactivation',
       'Antigenic drift',
-      'Recombination'
+      'Phenotypic mixing'
     ],
     answer: 2,
     why: 'A small change from accumulated mutations is drift. Shift would introduce a very different H or N.'
@@ -1632,7 +1632,7 @@ var POOL = [
     level: 'integration',
     stem: 'Why can a person who had influenza last year still become ill from this year’s drifted strain?',
     options: [
-      'Mutations altered epitopes on H and N, so earlier antibodies bind poorly',
+      'Mutations changed epitopes on H and N',
       'The virus integrated into the person’s genome',
       'The person’s antibodies were destroyed by the virus',
       'The virus switched to a new host cell type'
@@ -1663,7 +1663,7 @@ var POOL = [
     stem: 'Why can reassortment occur in influenza but be impossible for a virus with one RNA molecule?',
     options: [
       'Influenza is a DNA virus that recombines',
-      'A segmented genome lets whole segments be swapped between coinfecting viruses',
+      'Its segments can be swapped as whole units',
       'Influenza lacks an envelope, so segments mix freely',
       'Influenza integrates its genome into host chromosomes'
     ],
@@ -1677,10 +1677,10 @@ var POOL = [
     level: 'integration',
     stem: 'The 2009 swine-origin H1N1 virus arose from which kind of event?',
     options: [
-      'Reassortment among swine, avian, and human influenza viruses',
-      'Mutation of a single human virus',
-      'Recombination with a herpesvirus',
-      'Transfer of a plasmid between bacteria'
+      'Reassortment of swine, avian, and human viruses',
+      'Gradual mutation of a seasonal human virus',
+      'Recombination within one avian virus segment',
+      'Direct transfer of an avian virus to humans'
     ],
     answer: 0,
     why: 'Swine-origin H1N1 was a quadruple reassortant of North American swine, Eurasian swine, North American avian, and human viruses.'
@@ -1690,15 +1690,15 @@ var POOL = [
     m: 'm4',
     area: 'Reassortment',
     level: 'integration',
-    stem: 'Which statement about reassortment and pandemic risk is best?',
+    stem: 'Reassortment gives a human-adapted influenza virus a new H. Why does pandemic risk rise?',
     options: [
-      'Each reassortant causes a pandemic',
-      'A reassortant carries negligible risk of spread',
-      'Reassortment lowers pandemic risk',
-      'A reassortant can raise pandemic risk, but spread varies'
+      'The virus resists neuraminidase inhibitors',
+      'The virus mutates at a faster rate',
+      'The genome becomes nonsegmented',
+      'Few people have antibodies to the new H'
     ],
     answer: 3,
-    why: 'Shift can increase pandemic risk, but outcomes depend on the new combination and on population immunity. Probabilities are not implied.'
+    why: 'Shift can raise pandemic risk because few people have immunity to the new H. The outcome still depends on how well the new virus spreads.'
   },
   {
     id: 'V3-M4-18',
@@ -1735,15 +1735,15 @@ var POOL = [
     m: 'm4',
     area: 'Influenza pathogenesis',
     level: 'integration',
-    stem: 'Which statement describes influenza as a local infection with systemic symptoms?',
+    stem: 'Blood is tested from a patient with influenza and severe myalgia. Which result fits the usual pathogenesis?',
     options: [
-      'Virus stays in the respiratory tract, and circulating cytokines cause aches and fever',
-      'Virus circulates in the blood and infects muscle',
-      'Virus is confined to the nose and spares the whole body',
-      'Virus colonizes the colon and spreads to the lung'
+      'Cytokines raised, virus absent',
+      'Cytokines normal, virus abundant',
+      'Cytokines raised, virus abundant',
+      'Cytokines normal, virus absent'
     ],
     answer: 0,
-    why: 'Superficial respiratory epithelium is infected and may undergo necrosis. Systemic symptoms come from cytokines, not from viremia.'
+    why: 'Influenza usually stays in the respiratory epithelium. Systemic symptoms such as myalgia come from circulating cytokines, not from viremia.'
   },
   {
     id: 'V3-M5-01',
@@ -1795,7 +1795,7 @@ var POOL = [
     m: 'm5',
     area: 'Flu antiviral mechanisms',
     level: 'application',
-    stem: 'Which drug acts earlier in the life cycle than the neuraminidase inhibitors?',
+    stem: 'Which influenza antiviral acts at viral mRNA synthesis?',
     options: [
       'Baloxavir',
       'Oseltamivir',
@@ -1900,15 +1900,15 @@ var POOL = [
     m: 'm5',
     area: 'Zanamivir caution',
     level: 'application',
-    stem: 'A patient has COPD and influenza. Which choice is a defensible alternative class or route?',
+    stem: 'A patient has COPD and influenza. Which drug treats influenza without delivery to the airways?',
     options: [
       'Inhaled zanamivir',
       'Oral oseltamivir',
-      'A DNA polymerase inhibitor',
-      'Liquid nitrogen'
+      'Inhaled ribavirin',
+      'Oral acyclovir'
     ],
     answer: 1,
-    why: 'An oral or IV neuraminidase inhibitor avoids airway delivery. A classroom vignette does not replace a prescriber’s decision.'
+    why: 'Oral oseltamivir avoids airway delivery, while inhaled zanamivir can trigger bronchospasm in COPD. Acyclovir does not treat influenza.'
   },
   {
     id: 'V3-M5-12',
@@ -1945,15 +1945,15 @@ var POOL = [
     m: 'm5',
     area: 'Flu vaccines',
     level: 'concept',
-    stem: 'Which type of influenza vaccine is made in embryonated chicken eggs?',
+    stem: 'Which influenza vaccine is grown in chicken eggs?',
     options: [
-      'Recombinant HA protein vaccines',
-      'Cell-culture vaccines',
-      'Inactivated or live attenuated vaccines',
-      'mRNA vaccines'
+      'Recombinant HA vaccine',
+      'Cell-culture inactivated vaccine',
+      'Live attenuated vaccine',
+      'mRNA vaccine'
     ],
     answer: 2,
-    why: 'Most flu vaccines come from fertilized chicken eggs. Cell-culture and recombinant vaccines are made without eggs.'
+    why: 'The live attenuated vaccine and most inactivated vaccines are grown in fertilized chicken eggs. Cell-culture and recombinant vaccines are made without eggs.'
   },
   {
     id: 'V3-M5-15',
@@ -2007,10 +2007,10 @@ var POOL = [
     level: 'integration',
     stem: 'Why does influenza vaccine composition require annual review?',
     options: [
-      'Antibodies disappear within hours',
-      'The vaccine converts into a DNA virus',
-      'Drift and circulating subtypes change the H and N antigens',
-      'Egg supplies alter the virus each year'
+      'Vaccine virus mutates during storage',
+      'Each season brings a new influenza type',
+      'Drift changes the circulating H and N antigens',
+      'Egg-grown virus stays stable for one season'
     ],
     answer: 2,
     why: 'Hemagglutinin and neuraminidase change gradually, so vaccine strains are matched to circulating viruses.'
@@ -2020,15 +2020,15 @@ var POOL = [
     m: 'm5',
     area: 'Flu vaccines',
     level: 'integration',
-    stem: 'Which set describes the U.S. vaccine components in the lecture for the 2026–27 season?',
+    stem: 'Which components make up the U.S. influenza vaccine for 2026–27?',
     options: [
-      'Influenza A(H1N1), A(H3N2), and two influenza B viruses',
-      'Influenza A(H1N1), influenza A(H3N2), and influenza B',
-      'Influenza A(H5N1) and influenza B',
-      'Influenza A, B, C, and D'
+      'A(H1N1), A(H3N2), and two influenza B viruses',
+      'A(H1N1), A(H3N2), and one influenza B virus',
+      'A(H5N1) and one influenza B virus',
+      'Influenza A, B, C, and D viruses'
     ],
     answer: 1,
-    why: 'The lecture states that U.S. flu vaccines are trivalent. Season composition is a versioned fact to confirm with current CDC guidance.'
+    why: 'U.S. influenza vaccines for 2026–27 are trivalent: two influenza A viruses and one influenza B virus. Confirm the composition each season with current CDC guidance.'
   },
   {
     id: 'V3-M6-01',
@@ -2065,7 +2065,7 @@ var POOL = [
     m: 'm6',
     area: 'Respiratory classification',
     level: 'concept',
-    stem: 'Which family does RSV belong to in current taxonomy?',
+    stem: 'Which family does RSV belong to?',
     options: [
       'Paramyxoviridae',
       'Coronaviridae',
@@ -2073,14 +2073,14 @@ var POOL = [
       'Adenoviridae'
     ],
     answer: 2,
-    why: 'The lecture tables group RSV with paramyxoviruses (older taxonomy). RSV is now classified in Pneumoviridae.'
+    why: 'RSV and human metapneumovirus belong to Pneumoviridae. Parainfluenza virus belongs to Paramyxoviridae.'
   },
   {
     id: 'V3-M6-04',
     m: 'm6',
     area: 'Respiratory classification',
     level: 'application',
-    stem: 'A respiratory virus has a nonsegmented positive-sense RNA genome and a helical envelope. Which virus fits?',
+    stem: 'A respiratory virus has a nonsegmented positive-sense RNA genome and a helical nucleocapsid inside an envelope. Which virus fits?',
     options: [
       'Rhinovirus',
       'Coronavirus',
@@ -2183,9 +2183,9 @@ var POOL = [
   {
     id: 'V3-M6-11',
     m: 'm6',
-    area: 'RSV prevention',
+    area: 'Respiratory classification',
     level: 'application',
-    stem: 'A child has a harsh barking cough and croup. Which virus is most likely?',
+    stem: 'A toddler has croup with a harsh, barking cough. Which virus is most likely?',
     options: [
       'RSV',
       'Adenovirus',
@@ -2200,12 +2200,12 @@ var POOL = [
     m: 'm6',
     area: 'RSV prevention',
     level: 'application',
-    stem: 'An infant is born during RSV season to an unvaccinated mother. Which preventive option fits the lecture?',
+    stem: 'An infant is born during RSV season to an unvaccinated mother. Which preventive option fits?',
     options: [
-      'A Shingrix dose given to the infant',
-      'A monoclonal antibody, such as nirsevimab',
-      'Oseltamivir given for the season',
-      'Gardasil 9 given to the infant'
+      'Abrysvo given to the infant',
+      'Nirsevimab given to the infant',
+      'Ribavirin given to the infant',
+      'Arexvy given to the mother after delivery'
     ],
     answer: 1,
     why: 'Infants get passive protection through maternal Abrysvo at 32–36 weeks or a monoclonal antibody given October–March.'
@@ -2277,13 +2277,13 @@ var POOL = [
     level: 'application',
     stem: 'Which mechanism describes molnupiravir?',
     options: [
-      'A protease inhibitor',
-      'A neuraminidase inhibitor',
-      'A fusion inhibitor',
-      'A nucleoside analog that causes viral mutagenesis'
+      'Protease inhibition',
+      'Neuraminidase inhibition',
+      'Membrane fusion inhibition',
+      'Viral RNA mutagenesis'
     ],
     answer: 3,
-    why: 'Molnupiravir introduces errors during replication. It is an alternative option rather than a first choice.'
+    why: 'Molnupiravir is a nucleoside analog that introduces errors during viral RNA replication. It is an alternative option rather than a first choice.'
   },
   {
     id: 'V3-M6-18',
@@ -2307,10 +2307,10 @@ var POOL = [
     level: 'application',
     stem: 'Why is a rhinovirus vaccine impractical?',
     options: [
-      'Immunity is serotype-specific across 100+ types',
-      'The virus is a DNA virus',
-      'The virus integrates into the genome',
-      'The virus infects neurons'
+      'Immunity is specific to each of 100+ serotypes',
+      'The virus stays latent in nasal cells',
+      'Genome segments reassort each season',
+      'The virion lacks surface antigens'
     ],
     answer: 0,
     why: 'Immunity to one serotype leaves a person susceptible to the others.'
@@ -2352,10 +2352,10 @@ var POOL = [
     level: 'integration',
     stem: 'A patient has a cold from rhinovirus. Which management fits the lecture?',
     options: [
-      'Oseltamivir by mouth',
-      'Supportive care while symptoms resolve',
-      'Nirmatrelvir-ritonavir by mouth',
-      'A maternal Abrysvo dose'
+      'Oral oseltamivir',
+      'Supportive care',
+      'Oral nirmatrelvir-ritonavir',
+      'Inhaled zanamivir'
     ],
     answer: 1,
     why: 'No antiviral therapy is approved for rhinovirus, and no vaccines exist.'
@@ -2380,27 +2380,27 @@ var POOL = [
     m: 'm6',
     area: 'Local vs systemic',
     level: 'application',
-    stem: 'Which condition is a systemic manifestation of HSV?',
+    stem: 'Which condition is a systemic form of HSV infection?',
     options: [
-      'A cold sore on the lip',
-      'A genital vesicle',
-      'Neonatal disseminated disease or encephalitis',
-      'A herpetic whitlow'
+      'Recurrent cold sores',
+      'Genital vesicles',
+      'Disseminated neonatal disease',
+      'Herpetic whitlow'
     ],
     answer: 2,
-    why: 'Mucocutaneous lesions are local. Encephalitis and neonatal disseminated disease are systemic.'
+    why: 'Cold sores, genital vesicles, and whitlow are local lesions. Disseminated neonatal disease spreads to multiple organs.'
   },
   {
     id: 'V3-M6-25',
     m: 'm6',
     area: 'Local vs systemic',
     level: 'integration',
-    stem: 'Which respiratory illness is severe without viremia?',
+    stem: 'An infant with RSV bronchiolitis needs oxygen, and no virus is found in the blood. What best explains the severity?',
     options: [
-      'Chickenpox',
-      'RSV bronchiolitis',
-      'Infectious mononucleosis',
-      'Neonatal HSV'
+      'Latent virus reactivating in neurons',
+      'Airway infection plus the immune response',
+      'Viral toxin entering the circulation',
+      'Virus replicating in bone marrow'
     ],
     answer: 1,
     why: 'Severity does not require spread through the blood. RSV infects respiratory epithelium and immunopathology contributes.'
@@ -2410,14 +2410,14 @@ var POOL = [
     m: 'm6',
     area: 'Local vs systemic',
     level: 'integration',
-    stem: 'Which pairing of virus and local or systemic pattern is correct?',
+    stem: 'Which pairing of illness and pattern is correct?',
     options: [
-      'VZV zoster is local to one dermatome, chickenpox is widespread',
-      'HPV warts are systemic bloodborne disease',
-      'CMV is symptomatic in healthy adults',
-      'EBV is restricted to a single dermatome'
+      'Zoster: local to one dermatome',
+      'HPV warts: spread through the blood',
+      'Influenza: spread through the blood to muscle',
+      'Mononucleosis: confined to the throat'
     ],
     answer: 0,
-    why: 'Zoster is local, chickenpox is systemic, and HPV warts are local. EBV infects B lymphocytes with systemic features.'
+    why: 'Zoster is usually limited to one dermatome. HPV warts and influenza are local infections without spread through the blood. Mononucleosis has systemic features, such as an enlarged spleen.'
   }
 ];
