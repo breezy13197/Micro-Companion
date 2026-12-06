@@ -1,0 +1,6 @@
+# Lecture files (PowerPoints and anything made from them) stay on your own
+# computer and are never uploaded to GitHub.
+# The "!" line is an exception: it keeps the folder's README in the repository,
+# so the empty "lectures" folder still appears when the repository is copied.
+lectures/*
+!lectures/README.md
