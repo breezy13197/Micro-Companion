@@ -530,7 +530,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--oxblood)}
     <div class="box predict">
 <h3><span class="tag">CAN YOU PREDICT IT?</span></h3>
 <div class="cp-item" data-check="c2a"><p>Which stage does an integrase inhibitor act on?</p><div class="choices"></div><div class="feedback"></div></div>
-<div class="cp-item" data-check="c2b"><p>Integrase is made by retroviruses such as HIV. How does the replication roadmap differ for a virus that is not a retrovirus?</p><div class="choices"></div><div class="feedback"></div></div>
+<div class="cp-item" data-check="c2b"><p>Which drug class would have no target in a cell infected with a herpesvirus?</p><div class="choices"></div><div class="feedback"></div></div>
 <div class="cp-item" data-check="c2c"><p>A drug blocks the viral protease that processes long polypeptides. At which stage does it act?</p><div class="choices"></div><div class="feedback"></div></div>
 </div>
     <div class="box clinical"><h3><span class="tag">PHARMACIST&rsquo;S LENS</span></h3><p style="margin:0">Drug names arrive faster than mechanisms. Anchoring each drug to a stage lets you predict which virus it treats and what role it plays, long before you memorize the details.</p></div>
@@ -739,7 +739,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--oxblood)}
 <h3><span class="tag">CAN YOU PREDICT IT?</span></h3>
 <div class="cp-item" data-check="c6a"><p>Which drug blocks the pyrophosphate site of viral DNA polymerase?</p><div class="choices"></div><div class="feedback"></div></div>
 <div class="cp-item" data-check="c6b"><p>Which pairing of virus and target is correct for sofosbuvir?</p><div class="choices"></div><div class="feedback"></div></div>
-<div class="cp-item" data-check="c6c"><p>Efavirenz binds reverse transcriptase directly and has no nucleoside structure. What class is it?</p><div class="choices"></div><div class="feedback"></div></div>
+<div class="cp-item" data-check="c6c"><p>Efavirenz binds HIV reverse transcriptase at a pocket next to the active site and does not resemble a base plus a sugar. Which class is it?</p><div class="choices"></div><div class="feedback"></div></div>
 </div>
     <div class="box clinical"><h3><span class="tag">PHARMACIST&rsquo;S LENS</span></h3><p style="margin:0">For now, know one representative drug for each virus and class, and recognize the rest as members of the same pattern. The pattern is what carries over to new drugs.</p></div>
   </div>
@@ -1257,9 +1257,9 @@ input[type=range]::-moz-range-thumb{border-color:var(--oxblood)}
   <div class="card">
     <div class="box predict">
 <h3><span class="tag">CAN YOU PREDICT IT?</span></h3>
-<div class="cp-item" data-check="c15a"><p>A patient receiving chemotherapy is due for influenza vaccination. Which type fits?</p><div class="choices"></div><div class="feedback"></div></div>
-<div class="cp-item" data-check="c15b"><p>The same patient is due for zoster vaccination. Which vaccine fits?</p><div class="choices"></div><div class="feedback"></div></div>
-<div class="cp-item" data-check="c15c"><p>Which property of live vaccines creates concern for nonimmune household contacts?</p><div class="choices"></div><div class="feedback"></div></div>
+<div class="cp-item" data-check="c15a"><p>A patient receiving chemotherapy is due for influenza vaccination. Which vaccine fits?</p><div class="choices"></div><div class="feedback"></div></div>
+<div class="cp-item" data-check="c15b"><p>A patient receiving chemotherapy is due for zoster vaccination. Which vaccine fits?</p><div class="choices"></div><div class="feedback"></div></div>
+<div class="cp-item" data-check="c15c"><p>A parent is about to receive a live-attenuated vaccine. Their infant at home has not been vaccinated. Which property is the concern?</p><div class="choices"></div><div class="feedback"></div></div>
 </div>
     <div class="box clinical"><h3><span class="tag">PHARMACIST&rsquo;S LENS</span></h3><p style="margin:0">The platform narrows the choice, and the current CDC schedule decides eligibility for a specific product. Use the properties to rule options out, then check the schedule.</p></div>
   </div>
@@ -2859,8 +2859,8 @@ Act.stages('act-caseFile',{name:'caseFile',stages:[
    options:['Prevent: prophylaxis before disease develops','Treat: established CMV disease','Neither: no antiviral is used in this situation'],answer:0,
    why:'The patient is well but at high risk, so the goal is prevention (prophylaxis).'},
   {prompt:'Which drug fits Case 1?',
-   options:['Letermovir','Ganciclovir','Oseltamivir','Nirsevimab'],answer:0,
-   why:'Letermovir is prophylaxis for high-risk (donor positive, recipient negative) kidney transplant recipients. Ganciclovir is a CMV treatment drug.',
+   options:['Letermovir','Acyclovir','Oseltamivir','Nirsevimab'],answer:0,
+   why:'Letermovir is prophylaxis for high-risk (donor positive, recipient negative) kidney transplant recipients. Ganciclovir acts on the viral DNA polymerase and is used both to treat and to prevent CMV. Acyclovir is a herpes simplex and varicella-zoster drug.',
    reveal:'<b>On your map:</b> letermovir inhibits terminase, at stage 7.'},
   {lead:'<b>Case 2.</b> An adult was exposed to a household member with confirmed influenza 24 hours ago and has no symptoms.',
    prompt:'Is an antiviral given here to treat or to prevent?',
@@ -3164,15 +3164,15 @@ Act.stages('act-vaccineCases',{name:'vaccineCases',stages:[
    options:['Live-attenuated: the weakened virus still replicates and can cause disease when the immune system is suppressed','Killed: the dead virus can revert to virulence','Subunit: the purified protein can replicate in the patient'],answer:0,
    why:'Live-attenuated vaccines can cause disease in immunocompromised patients. Killed and subunit vaccines contain no live virus.'},
   {prompt:'Which influenza vaccine type fits this patient?',
-   options:['Killed (inactivated)','Live-attenuated','Live-attenuated, because live vaccines give stronger protection'],answer:0,
-   why:'Choose a killed (inactivated) influenza vaccine rather than a live one.'},
+   options:['Inactivated influenza vaccine (injection)','Live-attenuated influenza vaccine (nasal spray)','Either one, because both contain inactivated virus'],answer:0,
+   why:'Choose the inactivated (killed) influenza vaccine. The nasal spray contains live, weakened virus.'},
   {prompt:'Which zoster vaccine fits this patient?',
-   options:['Shingrix, a subunit (non-live) vaccine','A live-attenuated zoster vaccine','The rabies vaccine'],answer:0,
-   why:'Shingrix is a recombinant subunit vaccine with no live virus.',
+   options:['Recombinant zoster vaccine (Shingrix)','Live-attenuated zoster vaccine','Live-attenuated varicella vaccine'],answer:0,
+   why:'Shingrix is a recombinant subunit vaccine with no live virus. Both live-attenuated options contain replicating virus.',
    reveal:'<b>Note:</b> whether a specific patient is eligible for a given product depends on current CDC schedules, which this companion does not cover.'},
   {lead:'<b>Case 2.</b> A person is about to receive a live-attenuated vaccine. A nonimmune person lives in the same household.',
    prompt:'Which property of live vaccines raises the concern?',
-   options:['The vaccine virus can spread to nonimmune contacts','Live vaccines produce no IgG','Live vaccines are too stable at room temperature','Live vaccines contain no cell-mediated component'],answer:0,
+   options:['The vaccine virus can be passed to others','The vaccine produces only a weak IgG response','The vaccine loses potency at room temperature','The vaccine needs an adjuvant to work'],answer:0,
    why:'Live vaccines can spread to nonimmune contacts.'},
   {prompt:'Which vaccine types do not spread to nonimmune contacts?',
    options:['Killed and subunit','Live and subunit','Live and killed'],answer:0,
@@ -3543,7 +3543,7 @@ Act.fill('act-herdFill',{name:'herdFill',
       options:['Prevention: prophylaxis before disease develops','Treatment of established CMV disease','Passive immunization of the infant','Treatment of influenza'],answer:0,
       why:'The patient is well but at high risk, so the goal is prevention.'},
      {t:'choice',prompt:'Which drug fits?',
-      options:['Letermovir, a terminase inhibitor','Ganciclovir, a nucleoside analog used to treat CMV disease','Foscarnet, a pyrophosphate analog','Nirsevimab, a monoclonal antibody'],answer:0,
+      options:['Letermovir, a terminase inhibitor','Acyclovir, a nucleoside analog for herpes simplex','Oseltamivir, a neuraminidase inhibitor','Nirsevimab, a monoclonal antibody'],answer:0,
       why:'Letermovir is prophylaxis for high-risk (donor positive, recipient negative) kidney transplant recipients.'},
      {t:'ring',prompt:'Click the stage of the replication cycle that this drug acts on.',answer:7,hint:'Think about what letermovir blocks: preparing CMV DNA for packaging into capsids.',
       why:'Terminase cleaves concatenated viral DNA in preparation for virion assembly. That is stage 7.'},

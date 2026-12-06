@@ -59,13 +59,13 @@ var CHECKPOINTS = {
   },
   c2b: {
     options: [
-      'The integration stage is absent',
-      'The attachment stage is absent',
-      'The release stage is absent',
-      'The genome copying stage is absent'
+      'Integrase inhibitor',
+      'DNA polymerase inhibitor',
+      'Terminase inhibitor',
+      'Nucleoside analog'
     ],
     answer: 0,
-    why: 'Integrase is made by retroviruses such as HIV. A virus that is not a retrovirus skips the integration stage, so an integrase inhibitor has no role against it.'
+    why: 'Integrase is made by retroviruses such as HIV. A herpesvirus is not a retrovirus, so it skips the integration stage and an integrase inhibitor has nothing to act on. Herpesviruses do use a DNA polymerase and a terminase, and nucleoside analogs such as acyclovir act against them.'
   },
   c2c: {
     options: [
@@ -164,10 +164,10 @@ var CHECKPOINTS = {
   },
   c5c: {
     options: [
-      'Viral thymidine kinase activates it more effectively than the cellular enzyme does',
-      'Uninfected cells destroy the drug before it acts',
+      'Viral thymidine kinase activates it far better than host kinases',
+      'Uninfected cells break the drug down before it acts',
       'The drug cannot cross the membrane of uninfected cells',
-      'The cellular DNA polymerase cannot bind nucleoside analogs'
+      'Host DNA polymerase cannot bind nucleoside analogs'
     ],
     answer: 0,
     why: 'Acyclovir needs phosphorylation to act. The viral thymidine kinase does this more effectively than the cellular enzyme, and the viral DNA polymerase is also inhibited more potently, so infected cells are hit hardest.'
@@ -199,10 +199,10 @@ var CHECKPOINTS = {
       'A nonnucleoside inhibitor',
       'A nucleoside analog',
       'A pyrophosphate analog',
-      'A chain terminator'
+      'An integrase inhibitor'
     ],
     answer: 0,
-    why: 'Efavirenz binds reverse transcriptase directly and has no base-plus-sugar structure, which makes it a nonnucleoside inhibitor.'
+    why: 'Efavirenz binds reverse transcriptase at a pocket next to the active site and is not built like a base plus a sugar, which makes it a nonnucleoside inhibitor. It acts on reverse transcriptase, not integrase.'
   },
 
   /* --- 3.1 Integration and combination therapy --- */
@@ -462,34 +462,32 @@ var CHECKPOINTS = {
   /* --- 5.3 Vaccine safety challenge --- */
   c15a: {
     options: [
-      'Killed (inactivated)',
-      'Live-attenuated',
-      'Live-attenuated, because live vaccines give stronger protection'
+      'Inactivated influenza vaccine (injection)',
+      'Live-attenuated influenza vaccine (nasal spray)',
+      'Either one, because both contain inactivated virus'
     ],
     answer: 0,
-    why: 'Live-attenuated vaccines can cause disease in immunocompromised patients, so a killed (inactivated) influenza vaccine is chosen rather than a live one.'
+    why: 'Live-attenuated vaccines can cause disease in immunocompromised patients, so the inactivated (killed) influenza vaccine is chosen. The nasal spray contains live, weakened virus.'
   },
   c15b: {
     options: [
-      'Shingrix, a subunit (non-live) vaccine',
-      'A live-attenuated zoster vaccine',
-      'A replication-competent vaccinia vaccine',
-      'The measles vaccine'
+      'Recombinant zoster vaccine (Shingrix)',
+      'Live-attenuated zoster vaccine',
+      'Live-attenuated varicella vaccine'
     ],
     answer: 0,
-    why: 'Shingrix is a recombinant subunit vaccine with no live virus. Whether a specific patient is eligible for a given product depends on current CDC schedules.'
+    why: 'Shingrix is a recombinant subunit vaccine with no live virus, so it cannot cause disease in an immunocompromised patient. Both live-attenuated options contain replicating virus. Whether a specific patient is eligible for a given product depends on current CDC schedules.'
   },
   c15c: {
     options: [
-      'The vaccine virus can spread to nonimmune contacts',
-      'The vaccine produces no cell-mediated immunity',
-      'The vaccine is too stable at room temperature',
-      'The vaccine produces IgG antibodies'
+      'The vaccine virus can be passed to others',
+      'The vaccine produces only a weak IgG response',
+      'The vaccine loses potency at room temperature',
+      'The vaccine needs an adjuvant to work'
     ],
     answer: 0,
-    why: 'Live vaccines can spread to nonimmune contacts. Killed and subunit vaccines do not spread.'
+    why: 'Live vaccines contain replicating virus that can be passed to people who are not immune, such as an unvaccinated infant. Low stability is a real property of live vaccines, but it does not put the household at risk. Killed and subunit vaccines do not spread.'
   },
-
   /* --- 6.1 Active vs. passive immunity --- */
   c16a: {
     options: [
@@ -730,7 +728,7 @@ var POOL = [
     answer:0,
     why:'Replication occurs while the patient feels well, so treatment often starts after substantial viral multiplication.' },
 
-  { id:'VIR2-005', m:'m1', area:'Selective toxicity', level:'integration',
+  { id:'VIR2-005', m:'m1', area:'Selective toxicity', level:'application',
     stem:'A drug works well against a viral enzyme, then fails in a patient whose virus carries a changed version of that enzyme. What best explains why the changed virus now dominates?',
     options:[
       'The drug removes susceptible viruses, leaving the resistant ones to replicate',
@@ -823,7 +821,7 @@ var POOL = [
   { id:'VIR2-013', m:'m1', area:'Blocked steps and consequences', level:'application',
     stem:'A drug blocks attachment and entry. What is expected when a new cell is exposed to the virus?',
     options:[
-      'Later stages stay dormant because the viral genome remains outside the cell',
+      'No stage after entry begins in that cell',
       'Uncoating occurs, but genome copying fails',
       'Genome copying occurs, but assembly fails',
       'Assembly occurs, but release fails'
@@ -935,15 +933,15 @@ var POOL = [
     why:'A nucleoside is a base plus a sugar. Adding phosphate groups makes a nucleotide.' },
 
   { id:'VIR2-023', m:'m2', area:'Nucleoside analogs and chain termination', level:'concept',
-    stem:'Why do nucleoside analogs such as zidovudine stop DNA synthesis?',
+    stem:'Acyclovir has an open-chain sugar with no 3′ carbon. Once it is built into viral DNA, why does synthesis stop?',
     options:[
-      'They lack the 3′ hydroxyl needed to attach the next nucleotide',
-      'They bind the template strand and block the polymerase from moving',
-      'They add an extra phosphate to the growing chain',
-      'They remove the template strand from the polymerase'
+      'There is no 3′ hydroxyl to join the next nucleotide',
+      'It binds the template strand and stalls the polymerase',
+      'It adds an extra phosphate to the growing chain',
+      'It removes the template strand from the polymerase'
     ],
     answer:0,
-    why:'The 3′ hydroxyl is where the next nucleotide attaches. An analog without it ends the chain, which is chain termination.' },
+    why:'The 3′ hydroxyl is where the next nucleotide attaches. Acyclovir has no 3′ carbon, so it has no 3′ hydroxyl, and the chain ends there. This is chain termination.' },
 
   { id:'VIR2-024', m:'m2', area:'Nucleoside analogs and chain termination', level:'application',
     stem:'Zidovudine carries an azido group where the natural sugar has a 3′ hydroxyl. What follows once it is built into a growing DNA chain?',
@@ -959,15 +957,15 @@ var POOL = [
   { id:'VIR2-025', m:'m2', area:'Nucleoside analogs and chain termination', level:'application',
     stem:'Why is acyclovir selective for cells infected with a herpesvirus?',
     options:[
-      'Viral thymidine kinase activates it more effectively, and viral DNA polymerase is inhibited more potently',
-      'Uninfected cells take up the drug much more slowly than infected cells',
-      'The cellular thymidine kinase destroys the drug before it can act',
-      'The cellular DNA polymerase cannot reach the nucleus where it works'
+      'Viral thymidine kinase activates it far better than host kinases',
+      'Infected cells take up the drug faster than uninfected cells',
+      'Host thymidine kinase breaks the drug down in uninfected cells',
+      'Host DNA polymerase cannot reach the nucleus where it works'
     ],
     answer:0,
     why:'Acyclovir is selective for two reasons: the viral thymidine kinase phosphorylates it more effectively than the cellular enzyme, and the viral DNA polymerase is inhibited more potently than the cellular one.' },
 
-  { id:'VIR2-026', m:'m2', area:'Nucleoside analogs and chain termination', level:'application',
+  { id:'VIR2-026', m:'m2', area:'Nucleoside analogs and chain termination', level:'concept',
     stem:'Which feature must a nucleoside analog share with natural nucleosides for the polymerase to accept it?',
     options:[
       'A base-plus-sugar shape that the enzyme recognizes',
@@ -978,7 +976,7 @@ var POOL = [
     answer:0,
     why:'Analogs work because the polymerase mistakes them for natural nucleosides and builds them into the chain. Many then fail to support the next step because the 3′ hydroxyl is missing or replaced.' },
 
-  { id:'VIR2-027', m:'m2', area:'Nucleoside analogs and chain termination', level:'integration',
+  { id:'VIR2-027', m:'m2', area:'Nucleoside analogs and chain termination', level:'application',
     stem:'The share of chain-terminating drug molecules among the nucleotides available to a viral polymerase is raised. What is expected for the viral DNA copies?',
     options:[
       'They are shorter on average, because termination occurs sooner',
@@ -1024,7 +1022,7 @@ var POOL = [
     answer:0,
     why:'Foscarnet acts directly and is not a nucleoside. Acyclovir is a nucleoside analog that must be phosphorylated, first by the viral thymidine kinase.' },
 
-  { id:'VIR2-031', m:'m2', area:'Polymerase targets by virus', level:'application',
+  { id:'VIR2-031', m:'m2', area:'Polymerase targets by virus', level:'concept',
     stem:'A patient has hepatitis C. Which drug inhibits the NS5B RNA polymerase of the virus?',
     options:[
       'Sofosbuvir',
@@ -1035,7 +1033,7 @@ var POOL = [
     answer:0,
     why:'Sofosbuvir is a nucleoside analog that inhibits NS5B. Entecavir acts on hepatitis B reverse transcriptase.' },
 
-  { id:'VIR2-032', m:'m2', area:'Polymerase targets by virus', level:'application',
+  { id:'VIR2-032', m:'m2', area:'Polymerase targets by virus', level:'concept',
     stem:'A drug inhibits the reverse transcriptase of hepatitis B virus. Which drug fits?',
     options:[
       'Entecavir',
@@ -1147,7 +1145,7 @@ var POOL = [
     answer:0,
     why:'Terminase is a viral enzyme that cleaves concatenated viral DNA in preparation for virion assembly. Insertion into host DNA is integrase, and cutting polypeptides is protease.' },
 
-  { id:'VIR2-042', m:'m3', area:'Capsid and packaging', level:'application',
+  { id:'VIR2-042', m:'m3', area:'Capsid and packaging', level:'concept',
     stem:'Which step is disrupted by lenacapavir?',
     options:[
       'Nuclear entry of viral DNA',
@@ -1159,26 +1157,26 @@ var POOL = [
     why:'Lenacapavir binds the capsid protein and disrupts nuclear entry of viral DNA, assembly and release, and capsid core formation.' },
 
   { id:'VIR2-043', m:'m3', area:'Capsid and packaging', level:'application',
-    stem:'Capsids come out malformed after exposure to a drug that binds the capsid protein. Which drug and effect fit?',
+    stem:'In a lab study, HIV particles assemble with malformed cores after a drug is added. Which drug and target fit?',
     options:[
-      'Lenacapavir, disrupted capsid core formation',
-      'Letermovir, blocked terminase',
-      'Maraviroc, blocked CCR5',
-      'Raltegravir, blocked integration'
+      'Lenacapavir, capsid protein',
+      'Letermovir, terminase',
+      'Maraviroc, CCR5',
+      'Raltegravir, integrase'
     ],
     answer:0,
-    why:'Lenacapavir binds the capsid protein, and one result is capsid core formation going wrong, so capsids come out malformed.' },
+    why:'Lenacapavir binds the HIV capsid protein, and one result is that capsid core formation goes wrong, so the particles have malformed cores. Letermovir acts on CMV terminase, maraviroc blocks entry at CCR5, and raltegravir blocks integration.' },
 
   { id:'VIR2-044', m:'m3', area:'Capsid and packaging', level:'application',
-    stem:'A kidney transplant recipient is CMV-negative and received a kidney from a CMV-positive donor. Which drug is used to prevent CMV disease?',
+    stem:'A kidney transplant recipient is CMV-negative and received a kidney from a CMV-positive donor. Which drug prevents CMV disease in this patient by inhibiting the viral terminase?',
     options:[
       'Letermovir',
       'Ganciclovir',
-      'Acyclovir',
-      'Nirsevimab'
+      'Foscarnet',
+      'Acyclovir'
     ],
     answer:0,
-    why:'Letermovir is prophylaxis for high-risk transplant recipients, including this donor-positive, recipient-negative kidney transplant. Ganciclovir is a CMV treatment drug.' },
+    why:'Letermovir inhibits terminase and is used to prevent CMV in high-risk (donor-positive, recipient-negative) kidney recipients. Ganciclovir (and its oral form, valganciclovir) is also used to prevent CMV, but it acts on the viral DNA polymerase, as foscarnet and acyclovir do.' },
 
   { id:'VIR2-045', m:'m3', area:'Capsid and packaging', level:'integration',
     stem:'Lenacapavir and letermovir are both used for prevention. Which pairing of drug and target is correct?',
@@ -1214,7 +1212,7 @@ var POOL = [
     answer:0,
     why:'Atazanavir is an HIV protease inhibitor. Raltegravir inhibits integrase, zidovudine is a nucleoside analog, and efavirenz is a nonnucleoside inhibitor.' },
 
-  { id:'VIR2-048', m:'m3', area:'Protease inhibitors and boosting', level:'application',
+  { id:'VIR2-048', m:'m3', area:'Protease inhibitors and boosting', level:'concept',
     stem:'Nirmatrelvir is a peptidomimetic. What does that mean?',
     options:[
       'It mimics a stretch of peptide and fits the active site of the viral protease',
@@ -1282,15 +1280,15 @@ var POOL = [
     why:'Oseltamivir and zanamivir inhibit neuraminidase, and peramivir is a third. Baloxavir blocks cap-snatching, amantadine blocks uncoating, and the others act elsewhere.' },
 
   { id:'VIR2-054', m:'m4', area:'Release inhibition', level:'application',
-    stem:'A patient with influenza takes oseltamivir. What is expected inside the infected cells?',
+    stem:'A patient with influenza B asks whether oseltamivir will help, since "flu drugs only work on type A." Which reply fits?',
     options:[
-      'Virions assemble but stay attached to the cell',
-      'Viral mRNA is made without a cap',
-      'Viral genome copying stalls',
-      'The entering virion fails to uncoat'
+      'It acts on neuraminidase, which influenza A and B both use',
+      'It blocks the M2 channel, which influenza B lacks',
+      'It acts on influenza B only after 48 hours',
+      'It works against influenza A only'
     ],
     answer:0,
-    why:'Release is the last stage, so everything before it still runs. Virions are built but stay attached to the cell surface, which limits spread.' },
+    why:'Oseltamivir inhibits neuraminidase, which both influenza A and B use to release new virions. The M2 blockers (amantadine) are the drugs limited to influenza A.' },
 
   { id:'VIR2-055', m:'m4', area:'Release inhibition', level:'application',
     stem:'An influenza strain is resistant to amantadine. Is oseltamivir expected to work?',
@@ -1314,7 +1312,7 @@ var POOL = [
     answer:0,
     why:'For hospitalized patients, oseltamivir is started as soon as possible. Outpatients start within 2 days of symptoms.' },
 
-  { id:'VIR2-057', m:'m4', area:'Release inhibition', level:'integration',
+  { id:'VIR2-057', m:'m4', area:'Release inhibition', level:'application',
     stem:'Hemagglutinin binds sialic acid on the host cell, and neuraminidase cleaves it. Which prediction fits a neuraminidase inhibitor?',
     options:[
       'Virions stay bound to the cell and cannot be freed, so spread is limited',
@@ -1364,22 +1362,22 @@ var POOL = [
     options:[
       'It lacks the host 5′ cap that induces its translation',
       'It is cut into fragments by the host',
-      'It cannot be copied from the genome',
+      'It is packaged into virions before it can be translated',
       'It is translated into a long uncut polypeptide'
     ],
     answer:0,
     why:'Baloxavir blocks the endonuclease, so no host cap is released for the viral mRNA to take. Without the cap, translation is not induced.' },
 
   { id:'VIR2-062', m:'m4', area:'Cap-snatching and other mechanisms', level:'application',
-    stem:'An adult was exposed to a household member with confirmed influenza 24 hours ago and has no symptoms. Which single-dose option fits?',
+    stem:'An adult was exposed 24 hours ago to a household member with confirmed influenza and has no symptoms. Which option gives post-exposure prophylaxis in a single dose?',
     options:[
-      'Baloxavir, as post-exposure prophylaxis within 48 hours of contact',
-      'Nirsevimab, as passive immunization',
-      'Amantadine, to block uncoating',
-      'Letermovir, as prophylaxis'
+      'Baloxavir, one oral dose',
+      'Oseltamivir, a daily oral course',
+      'Zanamivir, a daily inhaled course',
+      'Amantadine, a daily oral course'
     ],
     answer:0,
-    why:'Baloxavir is used for post-exposure prophylaxis as a single dose within 48 hours of contact (ages 5 and older). The exposure was 24 hours ago, so the patient is within that window.' },
+    why:'Baloxavir is used for post-exposure prophylaxis as a single dose within 48 hours of contact (ages 5 and older). The exposure was 24 hours ago, so the patient is within that window. Oseltamivir and zanamivir prophylaxis are daily courses, and amantadine is no longer recommended because of widespread resistance.' },
 
   { id:'VIR2-063', m:'m4', area:'Cap-snatching and other mechanisms', level:'application',
     stem:'Baloxavir and oseltamivir both treat influenza. How do their targets differ?',
@@ -1435,7 +1433,7 @@ var POOL = [
       'It treats influenza A and B in outpatients'
     ],
     answer:0,
-    why:'Letermovir inhibits terminase and prevents CMV infection and disease in high-risk transplant recipients. It is prophylaxis, and ganciclovir is the CMV treatment drug.' },
+    why:'Letermovir inhibits terminase and prevents CMV infection and disease in high-risk transplant recipients. It is prophylaxis. Ganciclovir acts on the viral DNA polymerase and is used both to treat and to prevent CMV.' },
 
   { id:'VIR2-068', m:'m4', area:'Treatment versus prevention', level:'application',
     stem:'An infant is to be protected against severe RSV disease before the season. Which strategy fits?',
@@ -1462,10 +1460,10 @@ var POOL = [
   { id:'VIR2-070', m:'m4', area:'Treatment versus prevention', level:'integration',
     stem:'Which pairing of drug and role is correct?',
     options:[
-      'Ensitrelvir: post-exposure prevention of COVID-19. Baloxavir: treatment and post-exposure prophylaxis of influenza',
-      'Ensitrelvir: treatment of COVID-19. Baloxavir: prevention of RSV',
-      'Ensitrelvir: prevention of RSV. Baloxavir: treatment of COVID-19',
-      'Ensitrelvir: treatment of influenza. Baloxavir: prevention of CMV'
+      'Ensitrelvir: COVID-19 prevention. Baloxavir: influenza treatment',
+      'Ensitrelvir: COVID-19 treatment. Baloxavir: RSV prevention',
+      'Ensitrelvir: RSV prevention. Baloxavir: COVID-19 treatment',
+      'Ensitrelvir: influenza treatment. Baloxavir: CMV prevention'
     ],
     answer:0,
     why:'Ensitrelvir is for post-exposure prevention of COVID-19 in ages 12 and older. Baloxavir treats influenza A and B and is also used for post-exposure prophylaxis.' },
@@ -1492,7 +1490,7 @@ var POOL = [
     answer:0,
     why:'An attenuated virus is weakened. It still replicates, which is why it can revert or cause disease in immunocompromised patients.' },
 
-  { id:'VIR2-073', m:'m5', area:'Vaccine types compared', level:'application',
+  { id:'VIR2-073', m:'m5', area:'Vaccine types compared', level:'concept',
     stem:'A live vaccine is given by its natural route, such as the nasal influenza vaccine. Which immunoglobulins are produced?',
     options:[
       'IgA and IgG',
@@ -1525,10 +1523,10 @@ var POOL = [
     answer:0,
     why:'Without live virus there is nothing to revert or replicate. Cell-mediated immunity is weak, and an adjuvant helps.' },
 
-  { id:'VIR2-076', m:'m5', area:'Vaccine types compared', level:'integration',
+  { id:'VIR2-076', m:'m5', area:'Vaccine types compared', level:'application',
     stem:'Live vaccines give strong protection, yet they carry risks. Which pairing of advantage and risk is correct?',
     options:[
-      'Advantage: longer, stronger protection. Risk: reversion to virulence and disease in immunocompromised patients',
+      'Advantage: longer protection. Risk: reversion to virulence',
       'Advantage: stability at room temperature. Risk: weak cell-mediated immunity',
       'Advantage: no spread to contacts. Risk: shorter immunity',
       'Advantage: purified antigen. Risk: spread to nonimmune contacts'
@@ -1570,7 +1568,7 @@ var POOL = [
     answer:0,
     why:'A recombinant subunit vaccine delivers a purified or recombinant protein. In mRNA and viral vector vaccines, the patient’s cells make the antigen.' },
 
-  { id:'VIR2-080', m:'m5', area:'Platform mechanisms', level:'application',
+  { id:'VIR2-080', m:'m5', area:'Platform mechanisms', level:'concept',
     stem:'A harmless virus carries the gene for a viral protein into cells. Which platform is this?',
     options:[
       'Viral vector',
@@ -1581,7 +1579,7 @@ var POOL = [
     answer:0,
     why:'A harmless virus that carries a gene into cells is the viral vector platform.' },
 
-  { id:'VIR2-081', m:'m5', area:'Platform mechanisms', level:'application',
+  { id:'VIR2-081', m:'m5', area:'Platform mechanisms', level:'concept',
     stem:'Which vaccine is a live, attenuated recombinant vesicular stomatitis virus carrying an Ebola gene?',
     options:[
       'Ervebo',
@@ -1627,47 +1625,46 @@ var POOL = [
     why:'Measles is live. Hepatitis A and rabies are killed, and HPV is a subunit vaccine.' },
 
   { id:'VIR2-085', m:'m5', area:'Matching vaccines to patients', level:'application',
-    stem:'A patient receiving chemotherapy is due for influenza vaccination. Which type fits?',
+    stem:'A patient receiving chemotherapy is due for influenza vaccination. Which vaccine fits?',
     options:[
-      'Killed (inactivated)',
-      'Live-attenuated',
-      'Live-attenuated, because live vaccines give stronger protection'
+      'Inactivated influenza vaccine (injection)',
+      'Live-attenuated influenza vaccine (nasal spray)',
+      'Either one, because both contain inactivated virus'
     ],
     answer:0,
-    why:'Live-attenuated vaccines can cause disease in immunocompromised patients, so a killed (inactivated) influenza vaccine fits.' },
+    why:'Live-attenuated vaccines can cause disease in immunocompromised patients, so the inactivated (killed) influenza vaccine fits. The nasal spray contains live, weakened virus.' },
 
   { id:'VIR2-086', m:'m5', area:'Matching vaccines to patients', level:'application',
-    stem:'The same chemotherapy patient is due for zoster vaccination. Which vaccine fits?',
+    stem:'A patient receiving chemotherapy is due for zoster vaccination. Which vaccine fits?',
     options:[
-      'Shingrix, a subunit (non-live) vaccine',
-      'A live-attenuated zoster vaccine',
-      'The rabies vaccine',
-      'The measles vaccine'
+      'Recombinant zoster vaccine (Shingrix)',
+      'Live-attenuated zoster vaccine',
+      'Live-attenuated varicella vaccine'
     ],
     answer:0,
-    why:'Shingrix is a recombinant subunit vaccine and contains no live virus. Rabies and measles vaccines do not protect against zoster.' },
+    why:'Shingrix is a recombinant subunit vaccine and contains no live virus. The live-attenuated zoster and varicella vaccines contain replicating virus, which can cause disease in an immunocompromised patient.' },
 
   { id:'VIR2-087', m:'m5', area:'Matching vaccines to patients', level:'application',
-    stem:'A person who receives a live vaccine lives with a nonimmune contact. Which property is the concern?',
+    stem:'A parent is about to receive a live-attenuated vaccine. Their infant at home has not been vaccinated. Which property is the concern?',
     options:[
-      'The vaccine virus can spread to nonimmune contacts',
-      'A killed vaccine can revert to virulence',
-      'The IgG response is weak',
-      'The vaccine loses potency at room temperature'
+      'The vaccine virus can be passed to others',
+      'The vaccine produces only a weak IgG response',
+      'The vaccine loses potency at room temperature',
+      'The vaccine needs an adjuvant to work'
     ],
     answer:0,
-    why:'Live vaccines can spread to nonimmune contacts. Killed and subunit vaccines do not spread.' },
+    why:'Live vaccines contain replicating virus that can be passed to people who are not immune, such as an unvaccinated infant. Live vaccines give strong IgG responses and need no adjuvant, and their low stability does not put the household at risk.' },
 
   { id:'VIR2-088', m:'m5', area:'Matching vaccines to patients', level:'integration',
-    stem:'Which vaccine type is highly stable at room temperature and cannot cause disease in immunocompromised patients?',
+    stem:'A clinic with limited refrigeration serves many immunocompromised patients. It can stock either a live-attenuated or a killed vaccine against the same virus. Which choice and reason fit?',
     options:[
-      'Killed (inactivated)',
-      'Live-attenuated',
-      'Subunit',
-      'Live-attenuated, given by the natural route'
+      'Killed, because it is highly stable and contains no live virus',
+      'Live-attenuated, because it is highly stable and gives longer immunity',
+      'Killed, because it gives the longest-lasting immunity',
+      'Live-attenuated, because its weakened virus cannot replicate'
     ],
     answer:0,
-    why:'Killed vaccines have high stability and contain no live virus. Live vaccines have low stability and can cause disease in immunocompromised patients, and the stability of subunit vaccines varies by product.' },
+    why:'Killed vaccines have high stability and contain no live virus, so they suit both limits. Live vaccines have low stability and can cause disease in immunocompromised patients. Live vaccines, not killed ones, give the longer-lasting immunity, and their weakened virus does replicate.' },
 
   /* ===== Module 6 · Active and passive immunity ===== */
   { id:'VIR2-089', m:'m6', area:'Active and passive immunity', level:'concept',
@@ -1695,23 +1692,23 @@ var POOL = [
     stem:'Rabies immune globulin and nirsevimab share which feature?',
     options:[
       'They supply pre-formed antibodies, so protection is immediate but temporary',
-      'They stimulate memory cells to give long-lasting protection',
-      'They produce long-lasting immunity through the patient\u2019s own response',
-      'They induce active immunity within days to weeks'
+      'They stimulate memory cells, so protection is slow to start but lasting',
+      'They block a viral enzyme, so replication stops at once',
+      'They work through herd immunity, so contacts are protected'
     ],
     answer:0,
     why:'Both supply pre-formed antibodies. Protection is immediate, and it lasts weeks to months without immune memory.' },
 
   { id:'VIR2-092', m:'m6', area:'Active and passive immunity', level:'application',
-    stem:'Which statement fits the measles vaccine and Shingrix?',
+    stem:'How do the measles vaccine and Shingrix protect the patient?',
     options:[
-      'Both induce active immunity, with a slower onset and long-lasting protection',
-      'Both supply pre-formed antibodies',
-      'Both give immediate but temporary protection',
-      'Both are forms of passive immunization'
+      'Both induce active immunity, with slower onset and lasting memory',
+      'Both supply pre-formed antibodies, with immediate but temporary protection',
+      'The measles vaccine induces active immunity, and Shingrix supplies antibodies',
+      'Shingrix induces active immunity, and the measles vaccine supplies antibodies'
     ],
     answer:0,
-    why:'Vaccines induce active immunity. Onset takes days to weeks, and immune memory makes protection long-lasting.' },
+    why:'Both are vaccines, so both induce active immunity. Onset takes days to weeks, and immune memory makes protection long-lasting. Shingrix is a subunit vaccine, not an antibody product.' },
 
   { id:'VIR2-093', m:'m6', area:'Active and passive immunity', level:'application',
     stem:'Why does protection from nirsevimab last weeks to months?',
@@ -1770,15 +1767,15 @@ var POOL = [
     why:'Active immunity takes days to weeks, so the globulin covers the early period while the vaccine builds lasting protection.' },
 
   { id:'VIR2-098', m:'m6', area:'Passive-active protection', level:'application',
-    stem:'Which sequence is correct after a rabies exposure?',
+    stem:'After a rabies exposure, a person receives the first vaccine dose but no immune globulin. What is the risk?',
     options:[
-      'Immune globulin and the first vaccine dose, then immediate passive protection while active immunity builds',
-      'Active immunity first, then immune globulin days later when protection is needed',
-      'The vaccine given after the passive antibodies fade, to restart protection',
-      'Immune globulin alone, repeated until the patient is protected'
+      'Protection is below the protective level for the first days while active immunity builds',
+      'Protection starts at once but fades within weeks',
+      'The vaccine virus can revert and cause rabies',
+      'The vaccine produces no lasting immune memory'
     ],
     answer:0,
-    why:'Both products are given early. The globulin protects immediately, and the vaccine-induced active immunity builds and then takes over.' },
+    why:'Active immunity takes days to weeks to start. Without immune globulin, nothing covers that early window, and rabies can progress. The rabies vaccine is killed, so it cannot revert, and it does produce lasting memory.' },
 
   { id:'VIR2-099', m:'m6', area:'Passive-active protection', level:'application',
     stem:'A patient receives rabies vaccine alone after an exposure. What gap is expected early on?',
@@ -1791,7 +1788,7 @@ var POOL = [
     answer:0,
     why:'Active immunity takes days to weeks to develop. Immune globulin is added to cover that early gap.' },
 
-  { id:'VIR2-100', m:'m6', area:'Passive-active protection', level:'integration',
+  { id:'VIR2-100', m:'m6', area:'Passive-active protection', level:'application',
     stem:'Which statement correctly compares the two parts of passive-active protection?',
     options:[
       'Passive: immediate and temporary. Active: slower to start and long-lasting',
@@ -1858,7 +1855,7 @@ var POOL = [
     answer:0,
     why:'Outbreaks cannot spread when enough people are immune, which protects those who are not immune.' },
 
-  { id:'VIR2-106', m:'m6', area:'Herd immunity', level:'integration',
+  { id:'VIR2-106', m:'m6', area:'Herd immunity', level:'application',
     stem:'Which statement links herd immunity to the number of people each case infects?',
     options:[
       'Above the threshold, each case infects fewer than one other person, so the outbreak fades',
