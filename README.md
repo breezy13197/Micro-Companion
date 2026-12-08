@@ -89,7 +89,7 @@ You should see a table like this:
 | Viruses II: Antivirals and Vaccines | 106 | 54 | 89 | manifest loaded | locked · 0% |
 | Viruses III: Herpes to Flu | 125 | 47 | 64 | manifest loaded | locked · 0% |
 | Viruses IV: Childhood and enteric tract viruses | 67 | 54 | 51 | manifest loaded | locked · 0% |
-| Viruses V: Hepatitis, Arboviruses, Rabies, Ebola, HIV | 76 | 68 | 68 | manifest loaded | locked · 0% |
+| Viruses V: Hepatitis, Arboviruses, Rabies, Ebola, HIV | 78 | 68 | 68 | manifest loaded | locked · 0% |
 | Mycoses: Fungal Infections and Antifungals | 86 | 60 | 66 | manifest loaded | locked · 0% |
 | Parasitology: Protozoa and Antiparasitics | 150 | 54 | 46 | manifest loaded | locked · 0% |
 | Integration & review | 114 | 0 | 66 | not needed | unlocked |
