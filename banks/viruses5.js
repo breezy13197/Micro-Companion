@@ -78,11 +78,11 @@ var CHECKPOINTS = {
   "options": [
    "At 2 weeks of age",
    "At 2 months of age",
-   "Within 24 hours of birth",
+   "Within 12 hours of birth",
    "At 6 months of age"
   ],
   "answer": 2,
-  "why": "The birth dose is given within 24 hours, followed by 2 or 3 more doses."
+  "why": "When the mother is HBsAg-positive, CDC recommends the birth dose and HBIG within 12 hours of birth. Other newborns receive the birth dose within 24 hours. All infants then need 2 or 3 more vaccine doses."
  },
  "c3c": {
   "options": [
@@ -176,12 +176,12 @@ var CHECKPOINTS = {
  },
  "c6c": {
   "options": [
-   "Sofosbuvir/velpatasvir",
-   "Entecavir/tenofovir",
-   "Dolutegravir/lamivudine",
-   "Glecaprevir/pibrentasvir"
+   "4 weeks",
+   "8 weeks",
+   "12 weeks",
+   "24 weeks"
   ],
-  "answer": 3,
+  "answer": 1,
   "why": "Glecaprevir/pibrentasvir is the 8-week regimen. Sofosbuvir/velpatasvir is given for 12 weeks."
  },
  "c7a": {
@@ -247,9 +247,9 @@ var CHECKPOINTS = {
  "c9a": {
   "options": [
    "The virus cannot replicate in human cells",
-   "The person is immune to the virus",
+   "The person has immunity from an earlier infection",
    "Blood virus levels are too low and too brief to infect a feeding mosquito",
-   "The virus never reaches the bloodstream"
+   "The virus stays in the tissue around the bite site"
   ],
   "answer": 2,
   "why": "A dead-end host has viremia that is too low and too brief for transmission to a new vector."
@@ -442,7 +442,7 @@ var CHECKPOINTS = {
    "CD4 and CCR5"
   ],
   "answer": 3,
-  "why": "gp120 and gp41 bind the CD4 receptor and the CCR5 co-receptor."
+  "why": "gp120 binds the CD4 receptor and then the CCR5 co-receptor. gp41 has a different job: it fuses the viral envelope with the cell membrane."
  },
  "c15c": {
   "options": [
@@ -676,10 +676,10 @@ var CHECKPOINTS = {
  },
  "c23c": {
   "options": [
-   "Breastfeeding is prohibited",
-   "Breastfeeding is supported through shared decision-making, with a risk under 1% but not zero",
-   "Breastfeeding carries no risk",
-   "Breastfeeding is allowed after therapy is stopped"
+   "Breastfeeding is not an option, even with a sustained undetectable viral load",
+   "Breastfeeding is supported through shared decision-making; the risk is under 1%, not zero",
+   "Breastfeeding is supported because an undetectable viral load removes the risk",
+   "Breastfeeding can begin once her antiretroviral therapy has been stopped"
   ],
   "answer": 1,
   "why": "Since 2023, DHHS supports shared decision-making. Formula or donor milk removes the postnatal risk."
@@ -755,7 +755,7 @@ var CARDS = [
  {
   "id": "f12",
   "t": "HBV newborn prevention",
-  "d": "Birth-dose vaccine within 24 hours, then 2 or 3 more doses. HBIG as well if the mother is HBsAg-positive.",
+  "d": "Birth-dose vaccine within 24 hours, then 2 or 3 more doses. If the mother is HBsAg-positive, give the vaccine and HBIG within 12 hours.",
   "area": "Hepatitis A, B, E: age, exposure, prevention"
  },
  {
@@ -989,7 +989,7 @@ var CARDS = [
  {
   "id": "f51",
   "t": "gp120 and gp41",
-  "d": "Envelope proteins. They bind the CD4 and CCR5 receptors on T cells.",
+  "d": "Envelope proteins. gp120 binds the CD4 receptor and the CCR5 co-receptor on T cells. gp41 fuses the viral envelope with the cell membrane.",
   "area": "HIV structure and CD4 loss"
  },
  {
@@ -1116,16 +1116,15 @@ var POOL = [
   "m": "m1",
   "area": "Differentiating hepatitis A–E",
   "level": "concept",
-  "stem": "Which hepatitis virus is a satellite that depends on another virus for its envelope?",
+  "stem": "Which two hepatitis viruses can be prevented with their own vaccines in the U.S.?",
   "options": [
-   "HAV",
-   "HBV",
-   "HDV",
-   "HCV",
-   "HEV"
+   "HAV and HBV",
+   "HAV and HCV",
+   "HBV and HEV",
+   "HCV and HEV"
   ],
-  "answer": 2,
-  "why": "HDV cannot replicate alone and uses HBsAg as its envelope protein."
+  "answer": 0,
+  "why": "HAV and HBV have vaccines. HCV has none, and the HEV vaccine (Hecolin) is licensed in China but not in the U.S."
  },
  {
   "id": "V5-103",
@@ -1177,7 +1176,7 @@ var POOL = [
   "id": "V5-106",
   "m": "m1",
   "area": "Differentiating hepatitis A–E",
-  "level": "application",
+  "level": "concept",
   "stem": "A patient with chronic hepatitis has a virus with a partially double-stranded DNA genome. Which virus is it?",
   "options": [
    "HBV",
@@ -1222,7 +1221,7 @@ var POOL = [
   "id": "V5-109",
   "m": "m1",
   "area": "Differentiating hepatitis A–E",
-  "level": "application",
+  "level": "concept",
   "stem": "A patient has hepatitis C. Which prevention statement is accurate?",
   "options": [
    "A birth-dose vaccine protects the newborn",
@@ -1284,7 +1283,7 @@ var POOL = [
   "m": "m2",
   "area": "HBV serology",
   "level": "concept",
-  "stem": "Which HBV marker is a core antibody that indicates recent infection?",
+  "stem": "Which hepatitis B marker indicates recent infection?",
   "options": [
    "Anti-HBs",
    "Anti-HBe",
@@ -1494,15 +1493,15 @@ var POOL = [
   "m": "m3",
   "area": "Arbovirus vectors and transmission",
   "level": "concept",
-  "stem": "About how many different viruses are classified as arboviruses?",
+  "stem": "Why are female mosquitoes, but not males, able to transmit arboviruses to humans?",
   "options": [
-   "More than 600",
-   "About 20",
-   "About 60",
-   "About 200"
+   "Females take blood meals from humans",
+   "Females live in standing water",
+   "Females hatch already carrying the virus",
+   "Females have a shorter extrinsic incubation period"
   ],
   "answer": 0,
-  "why": "More than 600 viruses are arboviruses, typically named for the disease they cause or where they were first isolated."
+  "why": "Only female mosquitoes take blood from humans. A blood meal is how the mosquito acquires the virus and how it passes the virus on."
  },
  {
   "id": "V5-303",
@@ -1524,7 +1523,7 @@ var POOL = [
   "m": "m3",
   "area": "Arbovirus syndromes",
   "level": "concept",
-  "stem": "Which arbovirus does the lecture table describe as the most common cause of meningitis among arboviruses?",
+  "stem": "Which arbovirus is the most common arboviral cause of meningitis?",
   "options": [
    "Dengue virus",
    "Yellow fever virus",
@@ -1532,7 +1531,7 @@ var POOL = [
    "West Nile virus"
   ],
   "answer": 3,
-  "why": "West Nile virus: about 80% asymptomatic, with fever and headache, and the most common cause of meningitis among arboviruses per the table."
+  "why": "West Nile virus is the most common cause of meningitis among the arboviruses. About 80% of infections are asymptomatic, and symptomatic cases have fever and headache."
  },
  {
   "id": "V5-305",
@@ -1589,10 +1588,10 @@ var POOL = [
    "Dengue virus",
    "West Nile virus",
    "Zika virus",
-   "Culex-borne meningitis virus"
+   "Chikungunya virus"
   ],
   "answer": 0,
-  "why": "Dengue causes high fever, severe headache, and muscle and joint pain. Severe dengue includes bleeding."
+  "why": "Dengue causes high fever, severe headache, and muscle and joint pain, and severe dengue includes bleeding. Chikungunya also causes fever and joint pain, but bleeding is rare."
  },
  {
   "id": "V5-309",
@@ -1642,14 +1641,14 @@ var POOL = [
  {
   "id": "V5-312",
   "m": "m3",
-  "area": "Arbovirus syndromes",
+  "area": "Arbovirus vectors and transmission",
   "level": "integration",
   "stem": "Which statement correctly contrasts rabies with an arbovirus infection?",
   "options": [
    "Arboviruses spread along nerves, whereas rabies spreads through the bloodstream",
    "Rabies spreads along nerves, whereas arboviruses spread through the bloodstream",
-   "Both spread through viremia",
-   "Both require a female mosquito vector"
+   "Both reach the brain by spreading through the bloodstream",
+   "Both stay in the tissue where the virus was introduced"
   ],
   "answer": 1,
   "why": "Rabies is local at the bite site and then spreads along nerves, not through blood. Arboviruses are systemic through viremia."
@@ -1825,13 +1824,13 @@ var POOL = [
   "level": "integration",
   "stem": "Which statement correctly compares treatment options for rabies and Ebola?",
   "options": [
-   "Ebola has approved antibodies for Zaire ebolavirus, whereas rabies has no antiviral and relies on prevention",
-   "Both have approved antivirals",
-   "Rabies has an approved antiviral given after symptoms start",
-   "Neither has a vaccine"
+   "Zaire ebolavirus has approved antibodies; rabies has no antiviral",
+   "Rabies has an approved antiviral; Zaire ebolavirus has no treatment",
+   "Both have approved antivirals that are given after symptoms start",
+   "Both are treated with immune globulin after symptoms start"
   ],
   "answer": 0,
-  "why": "Rabies has no antiviral therapy and is prevented by PEP. Ebola has Zaire-specific vaccine and antibodies."
+  "why": "Rabies has no antiviral therapy and is prevented by PEP, which includes vaccine and immune globulin before symptoms start. Ebola has a vaccine and antibodies, both specific to Zaire ebolavirus."
  },
  {
   "id": "V5-413",
@@ -2006,9 +2005,9 @@ var POOL = [
   "stem": "Which statement compares viral persistence of HIV and HBV?",
   "options": [
    "Both persist as RNA in the cytoplasm",
-   "HIV persists as cccDNA, and HBV persists as integrated provirus",
-   "Neither persists after therapy",
-   "HIV persists as integrated DNA in the host genome, and HBV persists as cccDNA in the nucleus"
+   "HIV persists as cccDNA; HBV persists as integrated provirus",
+   "Both are cleared once the viral load is undetectable",
+   "HIV persists as integrated provirus; HBV persists as cccDNA"
   ],
   "answer": 3,
   "why": "Integrated HIV DNA and HBV cccDNA both resist current therapy, so neither infection is cured by antivirals."
@@ -2044,19 +2043,49 @@ var POOL = [
   "why": "Tenofovir is a first-line HBV drug and an HIV NRTI. Both viruses use reverse transcriptase in their life cycles."
  },
  {
+  "id": "V5-514",
+  "m": "m5",
+  "area": "Protease inhibitor boosting",
+  "level": "concept",
+  "stem": "Which action makes ritonavir useful as a booster?",
+  "options": [
+   "It inhibits viral integrase",
+   "It inhibits CYP3A",
+   "It terminates the viral DNA chain",
+   "It blocks the CCR5 co-receptor"
+  ],
+  "answer": 1,
+  "why": "Ritonavir inhibits CYP3A, so the partner protease inhibitor is cleared more slowly and its levels stay high."
+ },
+ {
+  "id": "V5-515",
+  "m": "m5",
+  "area": "Protease inhibitor boosting",
+  "level": "integration",
+  "stem": "A patient runs out of ritonavir but keeps taking darunavir and lamivudine. What is the main concern?",
+  "options": [
+   "Darunavir levels rise and cause toxicity",
+   "Lamivudine can no longer be converted to its active form",
+   "Darunavir can no longer enter the infected cell",
+   "Darunavir levels fall, so resistant virus can develop"
+  ],
+  "answer": 3,
+  "why": "Without the booster, CYP3A clears darunavir faster and its levels fall. Low drug levels allow HIV to replicate and resistant virus to develop. Lamivudine is activated by phosphorylation, which does not depend on the booster."
+ },
+ {
   "id": "V5-601",
   "m": "m6",
   "area": "HIV prevention",
   "level": "concept",
-  "stem": "Which long-acting PrEP is given every 2 months?",
+  "stem": "Which nondrug measure lowers the risk of acquiring HIV?",
   "options": [
-   "Cabotegravir",
-   "Lenacapavir",
-   "Tenofovir/emtricitabine",
-   "Dolutegravir"
+   "Avoiding shared needles",
+   "Avoiding shared dishes",
+   "Avoiding mosquito bites",
+   "Avoiding casual skin contact"
   ],
   "answer": 0,
-  "why": "Cabotegravir is given every 2 months. Lenacapavir is given every 6 months."
+  "why": "HIV spreads through blood, sexual contact, and from mother to child. Avoiding shared needles and using condoms lower the risk. Dishes, mosquitoes, and casual contact do not transmit HIV."
  },
  {
   "id": "V5-602",
@@ -2093,15 +2122,15 @@ var POOL = [
   "m": "m6",
   "area": "HIV in pregnancy",
   "level": "concept",
-  "stem": "At what gestational age is a scheduled cesarean recommended when HIV RNA is above 1,000 copies/mL?",
+  "stem": "Which infant feeding option removes the risk of HIV transmission after birth?",
   "options": [
-   "34 weeks",
-   "36 weeks",
-   "38 weeks",
-   "40 weeks"
+   "Breastfeeding while the mother takes antiretroviral therapy",
+   "Breastfeeding while the newborn takes antiretroviral therapy",
+   "Formula or donor milk in place of breastfeeding",
+   "Breastfeeding limited to the first 6 weeks after birth"
   ],
   "answer": 2,
-  "why": "DHHS recommends a scheduled cesarean at 38 weeks when HIV RNA is above 1,000 copies/mL or unknown."
+  "why": "Formula or donor milk removes the postnatal risk. With a sustained undetectable maternal viral load, the risk from breastfeeding is under 1% but not zero."
  },
  {
   "id": "V5-605",

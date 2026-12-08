@@ -147,7 +147,7 @@ var CARDS = [
   { "id": "HUB-CARD-30", "t": "Influenza drugs by stage", "d": "Amantadine blocks uncoating (stage 2) and is no longer used. Baloxavir blocks cap-snatching during mRNA synthesis (stage 5). Oseltamivir, zanamivir, and peramivir block release (stage 8)." },
   { "id": "HUB-CARD-31", "t": "Prevention drugs versus treatment drugs", "d": "Prevention: lenacapavir (HIV PrEP, every 6 months), cabotegravir (PrEP, every 2 months), letermovir (CMV in transplant recipients), nirsevimab (RSV in infants), ensitrelvir (COVID-19 post-exposure), baloxavir (influenza post-exposure)." },
   { "id": "HUB-CARD-32", "t": "Live versus non-live vaccines in vulnerable patients", "d": "Live vaccines (MMR, Varivax, rotavirus) can cause disease when immunity is impaired and are not given in pregnancy (MMR). Non-live choices include Shingrix, inactivated influenza vaccine, and recombinant Abrysvo." },
-  { "id": "HUB-CARD-33", "t": "Passive plus active protection", "d": "Rabies category III: wound washing, vaccine, and immune globulin or monoclonal antibodies. Newborn of an HBsAg-positive mother: hepatitis B vaccine within 24 hours plus HBIG. Pre-formed antibody covers the early gap while the vaccine builds lasting immunity." },
+  { "id": "HUB-CARD-33", "t": "Passive plus active protection", "d": "Rabies category III: wound washing, vaccine, and immune globulin or monoclonal antibodies. Newborn of an HBsAg-positive mother: hepatitis B vaccine and HBIG within 12 hours. Pre-formed antibody covers the early gap while the vaccine builds lasting immunity." },
   { "id": "HUB-CARD-34", "t": "Herd immunity thresholds", "d": "Measles needs about 95% immunity and polio about 80%. Below the threshold, each case can infect more than one person, and infants and immunocompromised people are exposed." },
   { "id": "HUB-CARD-35", "t": "OPV versus IPV", "d": "OPV is live and oral, builds gut IgA plus serum antibody, and carries a rare risk of vaccine-associated paralysis. IPV is injected and builds serum antibody with little effect in the gut." },
   { "id": "HUB-CARD-36", "t": "What persists after antiviral therapy", "d": "HSV: circular, unintegrated DNA in neurons. HBV: cccDNA in the hepatocyte nucleus. HIV: DNA integrated into the host genome. Current drugs do not remove these, whereas HCV has no such reservoir and can be cured." },
@@ -160,7 +160,7 @@ var CARDS = [
   { "id": "HUB-CARD-43", "t": "Nonenveloped enteric viruses and hygiene", "d": "Norovirus and rotavirus lack an envelope, so they survive stomach acid and persist on surfaces. Hepatitis A is also fecal-oral. Wash with soap and water for at least 20 seconds." },
   { "id": "HUB-CARD-44", "t": "Nerves versus blood", "d": "Rabies and herpesviruses travel along nerves. Poliovirus, measles virus, arboviruses, and B19 spread through lymph or blood. Rotavirus and norovirus stay local to the gut." },
   { "id": "HUB-CARD-45", "t": "Viruses and pregnancy", "d": "Rubella: malformations, worst in the first trimester. Parvovirus B19: fetal anemia and hydrops. CMV: birth defects. HEV: high maternal mortality in the third trimester. MMR is not given in pregnancy." },
-  { "id": "HUB-CARD-46", "t": "Perinatal prevention", "d": "HBV: birth-dose vaccine within 24 hours, plus HBIG if the mother is HBsAg-positive. HIV: antiretroviral therapy, plus scheduled cesarean at 38 weeks if HIV RNA is above 1,000 copies/mL or unknown. Neonatal HSV: IV acyclovir immediately." },
+  { "id": "HUB-CARD-46", "t": "Perinatal prevention", "d": "HBV: birth-dose vaccine within 24 hours, or vaccine and HBIG within 12 hours if the mother is HBsAg-positive. HIV: antiretroviral therapy, plus scheduled cesarean at 38 weeks if HIV RNA is above 1,000 copies/mL or unknown. Neonatal HSV: IV acyclovir immediately." },
   { "id": "HUB-CARD-47", "t": "Interferon: evasion and therapy", "d": "Influenza NS-1 can inhibit interferon production, two Ebola proteins block interferon induction and action, and EBV blocks interferon synthesis. Recombinant interferon alpha is used for chronic hepatitis B." },
   { "id": "HUB-CARD-48", "t": "Two walls, two drug classes", "d": "Bacteria: peptidoglycan (penicillins). Fungi: chitin and β-glucan (echinocandins). Human cells have no wall, so penicillin misses Candida and caspofungin misses S. aureus." },
   { "id": "HUB-CARD-49", "t": "Membrane drugs and selectivity", "d": "Polymyxins act on phospholipids that human cells share (kidney and nerve toxicity). Amphotericin B prefers ergosterol over cholesterol, but kidney toxicity remains; the liposomal form limits it." },
@@ -1224,15 +1224,15 @@ var POOL = [
     "m": "viruses3+viruses5",
     "area": "Spread within the body and pregnancy",
     "level": "integration",
-    "stem": "Which pairing of perinatal infection and prevention or management matches the lectures?",
+    "stem": "Which pairing of perinatal infection and prevention or management is correct?",
     "options": [
       "HBV: antiretroviral therapy. HIV: vaccine within 24 hours. Neonatal HSV: oral valacyclovir at home",
-      "HBV: vaccine within 24 hours, plus HBIG if the mother is HBsAg-positive. HIV: antiretroviral therapy, plus scheduled cesarean at 38 weeks if HIV RNA is above 1,000 copies/mL or unknown. Neonatal HSV: IV acyclovir started immediately",
+      "HBV: vaccine within 24 hours, or vaccine and HBIG within 12 hours if the mother is HBsAg-positive. HIV: antiretroviral therapy, plus scheduled cesarean at 38 weeks if HIV RNA is above 1,000 copies/mL or unknown. Neonatal HSV: IV acyclovir started immediately",
       "HBV: scheduled cesarean at 38 weeks. HIV: HBIG. Neonatal HSV: observation until lesions appear",
       "HBV: vaccine at 6 months. HIV: no therapy because the mother is treated. Neonatal HSV: IV acyclovir after culture results"
     ],
     "answer": 1,
-    "why": "HBV is prevented with a birth-dose vaccine, plus HBIG when the mother is HBsAg-positive. HIV prevention uses antiretroviral therapy, and a scheduled cesarean at 38 weeks is recommended when HIV RNA is above 1,000 copies/mL or unknown. Neonatal herpes is an emergency, and IV acyclovir starts immediately."
+    "why": "HBV is prevented with a birth-dose vaccine within 24 hours. When the mother is HBsAg-positive, CDC recommends the vaccine and HBIG within 12 hours. HIV prevention uses antiretroviral therapy, and a scheduled cesarean at 38 weeks is recommended when HIV RNA is above 1,000 copies/mL or unknown. Neonatal herpes is an emergency, and IV acyclovir starts immediately."
   },
   {
     "id": "HUB-071",

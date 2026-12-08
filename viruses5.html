@@ -160,7 +160,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--terra)}
   <div class="statband" aria-label="What is inside this companion">
     <div class="stat"><span data-ico="layers"></span><div><b data-stat="modules">6</b><span>Modules</span></div></div>
     <div class="stat"><span data-ico="spark"></span><div><b data-stat="activities">23</b><span>Hands-on activities</span></div></div>
-    <div class="stat"><span data-ico="question"></span><div><b data-stat="questions">76</b><span>Quiz questions</span></div></div>
+    <div class="stat"><span data-ico="question"></span><div><b data-stat="questions">78</b><span>Quiz questions</span></div></div>
     <div class="stat"><span data-ico="cards"></span><div><b data-stat="cards">68</b><span>Flashcards</span></div></div>
   </div>
 
@@ -317,7 +317,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--terra)}
     <div class="eyebrow">Module 1 &middot; Section 3</div>
     <h2>Age, exposure, and prevention</h2>
     <p class="lede">Prevention depends on the patient in front of you. The same virus calls for a different action depending on age, the time since exposure, and pregnancy.</p>
-    <div class="keypoints"><h4>Key points</h4><ul><li>HAV: incubation is 3 to 4 weeks, and most cases resolve in under 8 weeks. About 70% of children under 6 have no symptoms. There is no chronic state and no antiviral. After an exposure, give vaccine, plus immune globulin when indicated, within 2 weeks.</li><li>HBV: give the birth-dose vaccine within 24 hours, then 2 or 3 more doses. Newborns of HBsAg-positive mothers also receive HBIG. Chronic infection (more than 6 months) raises the risk of cirrhosis, liver failure, and liver cancer.</li><li>HCV: CDC recommends one-time screening of every adult 18 and older, and of pregnant women in every pregnancy. More than half of acute infections become chronic.</li><li>HEV: mortality is below 0.1% in most people but reaches up to about 20–25% in third-trimester pregnancy. Chronic infection can occur in immunocompromised patients, and ribavirin has shown efficacy there.</li></ul></div>
+    <div class="keypoints"><h4>Key points</h4><ul><li>HAV: incubation is 3 to 4 weeks, and most cases resolve in under 8 weeks. About 70% of children under 6 have no symptoms. There is no chronic state and no antiviral. After an exposure, give vaccine, plus immune globulin when indicated, within 2 weeks.</li><li>HBV: give the birth-dose vaccine within 24 hours, then 2 or 3 more doses. Newborns of HBsAg-positive mothers receive the vaccine and HBIG within 12 hours (CDC). Chronic infection (more than 6 months) raises the risk of cirrhosis, liver failure, and liver cancer.</li><li>HCV: CDC recommends one-time screening of every adult 18 and older, and of pregnant women in every pregnancy. More than half of acute infections become chronic.</li><li>HEV: mortality is below 0.1% in most people but reaches up to about 20–25% in third-trimester pregnancy. Chronic infection can occur in immunocompromised patients, and ribavirin has shown efficacy there.</li></ul></div>
     
   </div>
   <div class="card hands-card">
@@ -330,7 +330,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--terra)}
     <div class="box predict">
 <h3><span class="tag">CAN YOU PREDICT IT?</span></h3>
 <div class="cp-item" data-check="c3a"><p>Which step is recommended after a hepatitis A exposure?</p><div class="choices"></div><div class="feedback"></div></div>
-<div class="cp-item" data-check="c3b"><p>When is the first hepatitis B vaccine dose given to a newborn?</p><div class="choices"></div><div class="feedback"></div></div>
+<div class="cp-item" data-check="c3b"><p>When is the first hepatitis B vaccine dose given to a newborn whose mother is HBsAg-positive?</p><div class="choices"></div><div class="feedback"></div></div>
 <div class="cp-item" data-check="c3c"><p>In adults, which hepatitis C screening approach does CDC recommend?</p><div class="choices"></div><div class="feedback"></div></div>
 </div>
     <div class="box clinical"><h3><span class="tag">PHARMACIST&rsquo;S LENS</span></h3><p style="margin:0">Two of the five viruses have vaccines, so for the others prevention is hygiene, screening, and early treatment. Keep the patient-specific rules close: the birth dose for every newborn, HBIG when the mother is HBsAg-positive, vaccine after a hepatitis A exposure, and an HCV screen for every adult.</p></div>
@@ -467,7 +467,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--terra)}
 <h3><span class="tag">CAN YOU PREDICT IT?</span></h3>
 <div class="cp-item" data-check="c6a"><p>What defines a sustained virologic response (SVR) in hepatitis C?</p><div class="choices"></div><div class="feedback"></div></div>
 <div class="cp-item" data-check="c6b"><p>Which drug is an NS5B polymerase inhibitor?</p><div class="choices"></div><div class="feedback"></div></div>
-<div class="cp-item" data-check="c6c"><p>Which guideline regimen is given for 8 weeks?</p><div class="choices"></div><div class="feedback"></div></div>
+<div class="cp-item" data-check="c6c"><p>How long is the guideline glecaprevir/pibrentasvir regimen for hepatitis C?</p><div class="choices"></div><div class="feedback"></div></div>
 </div>
     <div class="box clinical"><h3><span class="tag">PHARMACIST&rsquo;S LENS</span></h3><p style="margin:0">Contrast the two infections you will see. HCV is treated with a fixed 8- to 12-week course aimed at cure, while HBV is suppressed long term because cccDNA remains. Because HCV has no vaccine, screening every adult and treating early are the main tools.</p></div>
   </div>
@@ -861,7 +861,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--terra)}
     <div class="eyebrow">Module 5 &middot; Section 1</div>
     <h2>The HIV virion and CD4 loss</h2>
     <p class="lede">HIV is a retrovirus, which means it copies its RNA genome into DNA and inserts it into the host. Its structure explains how it enters cells and why the immune system collapses.</p>
-    <div class="keypoints"><h4>Key points</h4><ul><li>HIV is a positive-sense, single-stranded RNA virus that carries two identical copies of its genome.</li><li>Its envelope contains gp120 and gp41, which bind the CD4 and CCR5 receptors on T cells.</li><li>It infects and kills helper CD4 T lymphocytes, causing loss of cell-mediated immunity and a higher risk of opportunistic infections. Other cells that display CD4 can also be infected.</li><li>Inside the virion are the enzymes reverse transcriptase, integrase, and protease.</li></ul></div>
+    <div class="keypoints"><h4>Key points</h4><ul><li>HIV is a positive-sense, single-stranded RNA virus that carries two identical copies of its genome.</li><li>Its envelope contains gp120 and gp41. gp120 binds the CD4 receptor and the CCR5 co-receptor on T cells, and gp41 fuses the envelope with the cell membrane.</li><li>It infects and kills helper CD4 T lymphocytes, causing loss of cell-mediated immunity and a higher risk of opportunistic infections. Other cells that display CD4 can also be infected.</li><li>Inside the virion are the enzymes reverse transcriptase, integrase, and protease.</li></ul></div>
     
   </div>
   <div class="card hands-card">
@@ -874,7 +874,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--terra)}
     <div class="box predict">
 <h3><span class="tag">CAN YOU PREDICT IT?</span></h3>
 <div class="cp-item" data-check="c15a"><p>Which cells does HIV infect and kill, causing loss of cell-mediated immunity?</p><div class="choices"></div><div class="feedback"></div></div>
-<div class="cp-item" data-check="c15b"><p>Which receptors on T cells do gp120 and gp41 engage?</p><div class="choices"></div><div class="feedback"></div></div>
+<div class="cp-item" data-check="c15b"><p>Which pair does HIV gp120 bind on the T-cell surface?</p><div class="choices"></div><div class="feedback"></div></div>
 <div class="cp-item" data-check="c15c"><p>Why does untreated HIV infection lead to opportunistic infections?</p><div class="choices"></div><div class="feedback"></div></div>
 </div>
     <div class="box clinical"><h3><span class="tag">PHARMACIST&rsquo;S LENS</span></h3><p style="margin:0">The immune deficiency is why a patient can present with infections a healthy person would fight off. The virion’s enzymes also foreshadow the drug classes you will place on the life cycle in the next sections.</p></div>
@@ -1276,7 +1276,7 @@ Act.sort('act-abcdeSort',{name:'abcdeSort',options:['HAV','HBV','HCV','HDV','HEV
     {text:'A satellite virus that borrows HBsAg as its envelope',answer:'HDV',why:'HDV lacks an envelope protein gene and replicates only in HBV-infected cells.'},
     {text:'Fecal–oral spread, with up to about 20–25% mortality in third-trimester pregnancy',answer:'HEV',why:'HEV resembles hepatitis A but is far more dangerous in late pregnancy (WHO).'},
     {text:'Fecal–oral spread, with a vaccine and immune globulin, and no chronic state',answer:'HAV',why:'HAV never causes a carrier state, and prevention includes vaccine and immune globulin.'},
-    {text:'Spread by blood, sex, and at birth, and prevented by a birth-dose vaccine',answer:'HBV',why:'The birth dose within 24 hours protects newborns, with HBIG for infants of HBsAg-positive mothers.'},
+    {text:'Spread by blood, sex, and at birth, and prevented by a birth-dose vaccine',answer:'HBV',why:'The birth dose within 24 hours protects newborns. Infants of HBsAg-positive mothers receive the vaccine and HBIG within 12 hours.'},
     {text:'CDC recommends one-time screening of every adult and screening in every pregnancy',answer:'HCV',why:'Screening is the main control tool because there is no vaccine.'},
     {text:'Prevented in a person immunized against hepatitis B',answer:'HDV',why:'HDV needs HBsAg for its envelope, so a person immunized against HBV will not acquire it.'},
     {text:'Chronic infection in immunocompromised patients; ribavirin has shown efficacy',answer:'HEV',why:'HEV is usually self-limited, but chronic infection can occur in immunocompromised patients.'}
@@ -1295,7 +1295,7 @@ Act.stages('act-hepCase',{name:'hepCase',stages:[
    why:'There is no antiviral for HAV, so post-exposure prevention is vaccine, with immune globulin when indicated, within 2 weeks.'},
   {lead:'<p>A baby is born to a mother who tests HBsAg-positive.</p>',
    prompt:'What does the newborn receive?',
-   options:['Hepatitis B vaccine within 24 hours, plus HBIG','HBIG alone, delayed until the first month','Entecavir for the first 6 months','Hepatitis A vaccine at birth'],answer:0,
+   options:['Hepatitis B vaccine and HBIG within 12 hours','HBIG alone, delayed until the first month','Entecavir for the first 6 months','Hepatitis A vaccine at birth'],answer:0,
    why:'The vaccine builds the infant’s own active immunity, and HBIG supplies immediate passive protection when the mother is HBsAg-positive.',
    reveal:'The birth dose is followed by 2 or 3 more doses. Protection lasts at least 20 years and probably for life (WHO).'},
   {lead:'<p>A woman in her third trimester plans to travel to a region where hepatitis E is found.</p>',
