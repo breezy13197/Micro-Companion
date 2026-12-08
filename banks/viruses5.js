@@ -78,11 +78,11 @@ var CHECKPOINTS = {
   "options": [
    "At 2 weeks of age",
    "At 2 months of age",
-   "Within 24 hours of birth",
+   "Within 12 hours of birth",
    "At 6 months of age"
   ],
   "answer": 2,
-  "why": "The birth dose is given within 24 hours, along with HBIG because the mother is HBsAg-positive. The infant then needs 2 or 3 more vaccine doses."
+  "why": "When the mother is HBsAg-positive, CDC recommends the birth dose and HBIG within 12 hours of birth. Other newborns receive the birth dose within 24 hours. All infants then need 2 or 3 more vaccine doses."
  },
  "c3c": {
   "options": [
@@ -755,7 +755,7 @@ var CARDS = [
  {
   "id": "f12",
   "t": "HBV newborn prevention",
-  "d": "Birth-dose vaccine within 24 hours, then 2 or 3 more doses. HBIG as well if the mother is HBsAg-positive.",
+  "d": "Birth-dose vaccine within 24 hours, then 2 or 3 more doses. If the mother is HBsAg-positive, give the vaccine and HBIG within 12 hours.",
   "area": "Hepatitis A, B, E: age, exposure, prevention"
  },
  {

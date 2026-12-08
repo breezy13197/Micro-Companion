@@ -317,7 +317,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--terra)}
     <div class="eyebrow">Module 1 &middot; Section 3</div>
     <h2>Age, exposure, and prevention</h2>
     <p class="lede">Prevention depends on the patient in front of you. The same virus calls for a different action depending on age, the time since exposure, and pregnancy.</p>
-    <div class="keypoints"><h4>Key points</h4><ul><li>HAV: incubation is 3 to 4 weeks, and most cases resolve in under 8 weeks. About 70% of children under 6 have no symptoms. There is no chronic state and no antiviral. After an exposure, give vaccine, plus immune globulin when indicated, within 2 weeks.</li><li>HBV: give the birth-dose vaccine within 24 hours, then 2 or 3 more doses. Newborns of HBsAg-positive mothers also receive HBIG. Chronic infection (more than 6 months) raises the risk of cirrhosis, liver failure, and liver cancer.</li><li>HCV: CDC recommends one-time screening of every adult 18 and older, and of pregnant women in every pregnancy. More than half of acute infections become chronic.</li><li>HEV: mortality is below 0.1% in most people but reaches up to about 20–25% in third-trimester pregnancy. Chronic infection can occur in immunocompromised patients, and ribavirin has shown efficacy there.</li></ul></div>
+    <div class="keypoints"><h4>Key points</h4><ul><li>HAV: incubation is 3 to 4 weeks, and most cases resolve in under 8 weeks. About 70% of children under 6 have no symptoms. There is no chronic state and no antiviral. After an exposure, give vaccine, plus immune globulin when indicated, within 2 weeks.</li><li>HBV: give the birth-dose vaccine within 24 hours, then 2 or 3 more doses. Newborns of HBsAg-positive mothers receive the vaccine and HBIG within 12 hours (CDC). Chronic infection (more than 6 months) raises the risk of cirrhosis, liver failure, and liver cancer.</li><li>HCV: CDC recommends one-time screening of every adult 18 and older, and of pregnant women in every pregnancy. More than half of acute infections become chronic.</li><li>HEV: mortality is below 0.1% in most people but reaches up to about 20–25% in third-trimester pregnancy. Chronic infection can occur in immunocompromised patients, and ribavirin has shown efficacy there.</li></ul></div>
     
   </div>
   <div class="card hands-card">
@@ -1276,7 +1276,7 @@ Act.sort('act-abcdeSort',{name:'abcdeSort',options:['HAV','HBV','HCV','HDV','HEV
     {text:'A satellite virus that borrows HBsAg as its envelope',answer:'HDV',why:'HDV lacks an envelope protein gene and replicates only in HBV-infected cells.'},
     {text:'Fecal–oral spread, with up to about 20–25% mortality in third-trimester pregnancy',answer:'HEV',why:'HEV resembles hepatitis A but is far more dangerous in late pregnancy (WHO).'},
     {text:'Fecal–oral spread, with a vaccine and immune globulin, and no chronic state',answer:'HAV',why:'HAV never causes a carrier state, and prevention includes vaccine and immune globulin.'},
-    {text:'Spread by blood, sex, and at birth, and prevented by a birth-dose vaccine',answer:'HBV',why:'The birth dose within 24 hours protects newborns, with HBIG for infants of HBsAg-positive mothers.'},
+    {text:'Spread by blood, sex, and at birth, and prevented by a birth-dose vaccine',answer:'HBV',why:'The birth dose within 24 hours protects newborns. Infants of HBsAg-positive mothers receive the vaccine and HBIG within 12 hours.'},
     {text:'CDC recommends one-time screening of every adult and screening in every pregnancy',answer:'HCV',why:'Screening is the main control tool because there is no vaccine.'},
     {text:'Prevented in a person immunized against hepatitis B',answer:'HDV',why:'HDV needs HBsAg for its envelope, so a person immunized against HBV will not acquire it.'},
     {text:'Chronic infection in immunocompromised patients; ribavirin has shown efficacy',answer:'HEV',why:'HEV is usually self-limited, but chronic infection can occur in immunocompromised patients.'}
@@ -1295,7 +1295,7 @@ Act.stages('act-hepCase',{name:'hepCase',stages:[
    why:'There is no antiviral for HAV, so post-exposure prevention is vaccine, with immune globulin when indicated, within 2 weeks.'},
   {lead:'<p>A baby is born to a mother who tests HBsAg-positive.</p>',
    prompt:'What does the newborn receive?',
-   options:['Hepatitis B vaccine within 24 hours, plus HBIG','HBIG alone, delayed until the first month','Entecavir for the first 6 months','Hepatitis A vaccine at birth'],answer:0,
+   options:['Hepatitis B vaccine and HBIG within 12 hours','HBIG alone, delayed until the first month','Entecavir for the first 6 months','Hepatitis A vaccine at birth'],answer:0,
    why:'The vaccine builds the infant’s own active immunity, and HBIG supplies immediate passive protection when the mother is HBsAg-positive.',
    reveal:'The birth dose is followed by 2 or 3 more doses. Protection lasts at least 20 years and probably for life (WHO).'},
   {lead:'<p>A woman in her third trimester plans to travel to a region where hepatitis E is found.</p>',
