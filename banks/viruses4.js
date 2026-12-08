@@ -32,10 +32,10 @@ var CHECKPOINTS={
  },
  "k1c": {
   "options": [
-   "Rule out viral causes, because viral rashes look distinct",
-   "Label it measles, because measles is the best-known rash virus",
-   "Treat the rash as nonspecific and gather exposure, vaccination, and other clinical clues",
-   "Label it rubella, because rubella rashes are mild"
+   "Rule out viruses, because the rash is raised",
+   "Diagnose measles from the rash",
+   "Ask about fever pattern, exposure, and vaccines",
+   "Diagnose rubella from the rash"
   ],
   "answer": 2,
   "why": "Several childhood viruses cause a maculopapular rash, so the rash is a weak clue by itself. Fever pattern, mouth findings, exposure, and vaccine status separate them."
@@ -122,10 +122,10 @@ var CHECKPOINTS={
  },
  "k4c": {
   "options": [
-   "Usually benign",
-   "Usually requires an antiviral drug",
-   "Usually fatal within days",
-   "Usually leaves permanent paralysis"
+   "Benign and self-limited",
+   "Treated with an antiviral drug",
+   "Fatal within days",
+   "Followed by paralysis"
   ],
   "answer": 0,
   "why": "Mumps meningitis is typically benign. There is no antiviral for mumps, so care is supportive."
@@ -158,7 +158,7 @@ var CHECKPOINTS={
    "They shed virus for hours after birth"
   ],
   "answer": 1,
-  "why": "Infants with congenital rubella can shed virus for months, so they can infect people around them even though they look well."
+  "why": "Infants with congenital rubella can shed virus for months, and for up to 1 year, so they can infect people around them even if they look well."
  },
  "k6a": {
   "options": [
@@ -232,10 +232,10 @@ var CHECKPOINTS={
  },
  "k8b": {
   "options": [
-   "It stays latent and can reactivate",
-   "It causes no later problems",
-   "It is cleared completely",
-   "It integrates as a provirus"
+   "It becomes latent and can reactivate",
+   "It is cleared by antibody within weeks",
+   "It mutates into a new serotype",
+   "It keeps replicating and causing fever"
   ],
   "answer": 0,
   "why": "HHV-6 is a herpesvirus. It becomes latent after infection and can reactivate, which is why immunity does not mean the virus is gone."
@@ -244,11 +244,11 @@ var CHECKPOINTS={
   "options": [
    "Oseltamivir or zanamivir",
    "Ribavirin or interferon",
-   "Amoxicillin or doxycycline",
+   "Acyclovir or valacyclovir",
    "Foscarnet or ganciclovir"
   ],
   "answer": 3,
-  "why": "Foscarnet or ganciclovir are the antivirals listed for HHV-6 in transplant recipients. Routine roseola in a healthy child needs no antiviral."
+  "why": "Foscarnet or ganciclovir are the antivirals listed for HHV-6 in transplant recipients. Acyclovir has poor activity against HHV-6. Routine roseola in a healthy child needs no antiviral."
  },
  "k9a": {
   "options": [
@@ -265,7 +265,7 @@ var CHECKPOINTS={
    "MMR is not given during pregnancy",
    "MMR should be given now to protect her",
    "MMR should be given if a rash develops",
-   "MMR should be given to the fetus after birth"
+   "MMR should be given in the third trimester"
   ],
   "answer": 0,
   "why": "MMR contains live attenuated viruses and is not given in pregnancy. The question is about what her immunity and exposure are, not about vaccinating now."
@@ -312,20 +312,20 @@ var CHECKPOINTS={
  },
  "k11a": {
   "options": [
-   "Its genome is DNA",
-   "Its genome can act as mRNA as soon as it enters the cell",
-   "The host makes the polymerase for it",
-   "Its genome is double stranded"
+   "Its DNA genome is copied in the nucleus",
+   "Its RNA genome is translated directly as mRNA",
+   "A host RNA polymerase copies its genome",
+   "A second virus supplies the polymerase"
   ],
   "answer": 1,
-  "why": "Positive-sense RNA can be translated directly. The cell’s ribosomes make the viral polymerase from the incoming genome."
+  "why": "Norovirus has a positive-sense RNA genome, so host ribosomes can translate it as soon as it enters the cell. One of the proteins they make is the viral polymerase."
  },
  "k11b": {
   "options": [
-   "Its genome is positive-sense RNA",
-   "Its genome is single-stranded DNA",
-   "It does not carry one",
-   "Its genome is double-stranded RNA in 11 segments, and the cell cannot make mRNA from it"
+   "Positive-sense RNA",
+   "Single-stranded DNA",
+   "Double-stranded DNA",
+   "Double-stranded RNA"
   ],
   "answer": 3,
   "why": "Cells do not copy double-stranded RNA into mRNA. Rotavirus brings its own polymerase to make mRNA from each of its 11 segments."
@@ -342,10 +342,10 @@ var CHECKPOINTS={
  },
  "k12a": {
   "options": [
-   "Within minutes, by skin test",
-   "12 to 48 hours, by stool PCR",
-   "1 to 2 weeks, by blood culture",
-   "3 to 4 weeks, by chest x-ray"
+   "1 to 2 hours",
+   "12 to 48 hours",
+   "5 to 7 days",
+   "2 to 3 weeks"
   ],
   "answer": 1,
   "why": "Norovirus symptoms begin about 12 to 48 hours after exposure, and the virus can be detected by PCR on stool."
@@ -393,7 +393,7 @@ var CHECKPOINTS={
  "k13c": {
   "options": [
    "2 to 3 weeks",
-   "12 to 48 hours",
+   "1 to 4 hours",
    "1 to 3 days",
    "3 to 6 months"
   ],
@@ -402,10 +402,10 @@ var CHECKPOINTS={
  },
  "k14a": {
   "options": [
-   "The brain",
-   "The epithelium of the small intestine",
-   "The skin",
-   "The liver"
+   "Stomach lining cells",
+   "Small-intestine lining cells",
+   "Colon lining cells",
+   "Intestinal nerve cells"
   ],
   "answer": 1,
   "why": "They infect the epithelium of the small intestine, destroy cells, and disrupt absorption."
@@ -432,13 +432,13 @@ var CHECKPOINTS={
  },
  "k15a": {
   "options": [
-   "Both are injections",
-   "Rotarix has 2 doses, and RotaTeq has 3 doses",
-   "Rotarix has 3 doses, and RotaTeq has 2 doses",
-   "Both have 4 doses"
+   "Both by injection",
+   "Both by mouth",
+   "Rotarix by mouth, RotaTeq by injection",
+   "Rotarix by injection, RotaTeq by mouth"
   ],
   "answer": 1,
-  "why": "Rotarix is a 2-dose series (2 and 4 months). RotaTeq is a 3-dose series (2, 4, and 6 months). Both are oral."
+  "why": "Both are live oral vaccines. Rotarix is a 2-dose series (2 and 4 months), and RotaTeq is a 3-dose series (2, 4, and 6 months)."
  },
  "k15b": {
   "options": [
@@ -472,13 +472,13 @@ var CHECKPOINTS={
  },
  "k16b": {
   "options": [
-   "At the skin",
-   "At the viremic stage, before the nervous system",
-   "At the neurologic stage",
-   "At the alimentary stage"
+   "25%",
+   "1%",
+   "50%",
+   "10%"
   ],
   "answer": 1,
-  "why": "Most infections stop at the viremic stage. About 1% of infections in non-immunized people reach the nervous system and cause flaccid paralysis."
+  "why": "About 1% of infections in non-immunized people progress to flaccid paralysis. Most infections stop at the viremic stage."
  },
  "k16c": {
   "options": [
@@ -488,7 +488,7 @@ var CHECKPOINTS={
    "Oral poliovirus vaccine (OPV)"
   ],
   "answer": 3,
-  "why": "OPV is given by mouth and produces gut IgA as well as serum antibody. IPV is injected and has little effect in the gut."
+  "why": "OPV is given by mouth and produces gut IgA as well as serum antibody against poliovirus. IPV is injected and has little effect in the gut. Rotarix is also oral, but it protects against rotavirus."
  },
  "k17a": {
   "options": [
@@ -518,7 +518,7 @@ var CHECKPOINTS={
    "Coxsackieviruses and echoviruses"
   ],
   "answer": 3,
-  "why": "Coxsackieviruses and echoviruses are among the enteroviruses that can cause aseptic meningitis."
+  "why": "Coxsackieviruses and echoviruses are enteroviruses, which are a leading cause of aseptic meningitis in children."
  },
  "k18a": {
   "options": [
@@ -528,17 +528,17 @@ var CHECKPOINTS={
    "Parvovirus B19"
   ],
   "answer": 0,
-  "why": "Rotavirus and norovirus infect the intestinal epithelium and cause local disease. The others spread through the blood."
+  "why": "Rotavirus infects the intestinal epithelium and causes disease there. Measles virus, poliovirus, and B19 cause their main diseases after spreading through the blood."
  },
  "k18b": {
   "options": [
-   "The virus must be shed in stool",
-   "The virus must reach the blood or lymph",
-   "The virus must be airborne",
-   "The virus must be enveloped"
+   "Along sensory nerves",
+   "Through the bloodstream",
+   "Across the gut lining",
+   "By contact with droplets"
   ],
   "answer": 1,
-  "why": "Systemic spread requires the virus to move through blood or lymph to reach other tissues."
+  "why": "Measles spreads from the respiratory tract through the blood to the skin. Blood and lymph are the main routes of systemic spread for the viruses in this companion."
  },
  "k18c": {
   "options": [
@@ -826,7 +826,7 @@ var CARDS=[
  {
   "id": "V4-CARD-46",
   "t": "Poliovirus paralysis",
-  "d": "About 1% of infections in non-immunized people reach the nervous system, causing flaccid paralysis.",
+  "d": "About 1% of infections in non-immunized people progress to flaccid paralysis.",
   "area": "Poliovirus pathogenesis and vaccines"
  },
  {
@@ -887,10 +887,10 @@ var POOL=[
    "Parvovirus B19",
    "Mumps virus",
    "Rubella virus",
-   "Measles virus"
+   "HHV-6"
   ],
   "answer": 0,
-  "why": "Parvovirus B19 is a nonenveloped, icosahedral, single-stranded DNA virus. Measles, mumps, and rubella are enveloped RNA viruses."
+  "why": "Parvovirus B19 is a nonenveloped, icosahedral, single-stranded DNA virus. HHV-6 is also a DNA virus, but it has an envelope. Mumps and rubella are enveloped RNA viruses."
  },
  {
   "id": "V4-003",
@@ -927,15 +927,15 @@ var POOL=[
   "m": "m1",
   "area": "Measles transmission and prevention",
   "level": "application",
-  "stem": "A child in the emergency department has fever, cough, and a maculopapular rash, and measles is suspected. Which type of precautions applies?",
+  "stem": "A child in the emergency department has fever, cough, and a maculopapular rash, and measles is suspected. Which precautions should be added to Standard Precautions?",
   "options": [
-   "Contact Precautions",
-   "Droplet Precautions",
-   "Airborne Precautions",
-   "Standard Precautions"
+   "Contact",
+   "Droplet",
+   "Airborne",
+   "Protective environment"
   ],
   "answer": 2,
-  "why": "Measles virus can remain infectious in the air for up to 2 hours, so Airborne Precautions apply."
+  "why": "Measles virus can remain infectious in the air for up to 2 hours, so Airborne Precautions are added. Standard Precautions apply to every patient. A protective environment shields a vulnerable patient, not the people nearby."
  },
  {
   "id": "V4-006",
@@ -972,15 +972,15 @@ var POOL=[
   "m": "m1",
   "area": "Measles pathogenesis and complications",
   "level": "application",
-  "stem": "Months after measles, a child gets several infections that were not expected for that child. Which concept explains this?",
+  "stem": "Two months after measles, a fully vaccinated child gets several infections he was previously immune to. What explains this?",
   "options": [
-   "Latent reactivation of measles virus in lymph nodes",
-   "Antigenic variation of the measles virus surface protein",
-   "Immune amnesia, in which measles damages existing immune memory",
-   "Loss of maternal antibody at 12 months"
+   "Reactivation of latent measles virus",
+   "Antigenic variation of measles virus",
+   "Loss of memory lymphocytes",
+   "Loss of maternal antibody"
   ],
   "answer": 2,
-  "why": "Measles can erase part of the immune memory built up from earlier infections and vaccines, which leaves the child more open to other infections."
+  "why": "This is immune amnesia. Measles destroys memory lymphocytes built up from earlier infections and vaccines, which leaves the child open to infections he was protected from."
  },
  {
   "id": "V4-009",
@@ -1001,31 +1001,31 @@ var POOL=[
   "id": "V4-010",
   "m": "m1",
   "area": "Measles pathogenesis and complications",
-  "level": "application",
-  "stem": "Which statement about vitamin A in measles matches the evidence in the lecture?",
+  "level": "concept",
+  "stem": "In pooled trials, what did vitamin A do for patients with measles?",
   "options": [
-   "Vitamin A replaced the need for MMR",
-   "Vitamin A prevented the rash",
-   "Vitamin A lowered deaths in children under 2 years",
-   "Vitamin A cured measles in adults"
+   "Lowered deaths in adults",
+   "Shortened the contagious period",
+   "Lowered deaths in children under 2",
+   "Prevented SSPE"
   ],
   "answer": 2,
-  "why": "A Cochrane subgroup analysis found fewer deaths with vitamin A in children under 2. It is not an antiviral and does not replace vaccination."
+  "why": "A Cochrane subgroup analysis found fewer deaths with vitamin A in children under 2, but there was no overall mortality benefit. Vitamin A is not an antiviral and does not replace vaccination."
  },
  {
   "id": "V4-011",
   "m": "m1",
   "area": "Measles transmission and prevention",
   "level": "integration",
-  "stem": "A 14-month-old with fever, cough, a rash, and white spots inside the cheeks sits in a waiting room beside a pregnant woman. Which combination of actions best fits?",
+  "stem": "A 14-month-old with fever, cough, a rash, and white spots inside the cheeks sits in a waiting room beside a pregnant woman. What should be done first?",
   "options": [
-   "Give the child MMR and send the family home",
-   "Move the child to airborne isolation and review immunity and timing for nearby people",
-   "Give the pregnant woman MMR within 72 hours",
-   "Treat with an antiviral and keep the child in the waiting room"
+   "Give the child MMR",
+   "Move the child to airborne isolation",
+   "Give the pregnant woman MMR",
+   "Wait for measles test results"
   ],
   "answer": 1,
-  "why": "White spots inside the cheeks are Koplik spots, which point to measles. Airborne isolation limits spread, and exposed people are reviewed for immunity and the timing of post-exposure options. MMR is not given in pregnancy."
+  "why": "White spots inside the cheeks are Koplik spots, which point to measles. Airborne isolation comes first because it limits spread while testing is arranged. Exposed people are then reviewed for immunity and the timing of post-exposure options. MMR is not given in pregnancy."
  },
  {
   "id": "V4-012",
@@ -1122,15 +1122,15 @@ var POOL=[
   "m": "m2",
   "area": "Rubella and congenital infection",
   "level": "application",
-  "stem": "Which statement about a newborn with congenital rubella is supported?",
+  "stem": "A 3-month-old with congenital rubella syndrome is admitted. What should staff assume about infectiousness?",
   "options": [
-   "The infant sheds virus while a rash is visible",
-   "The infant is not infectious after birth",
-   "The infant clears the virus within a day",
-   "The infant can shed virus for months"
+   "It ended at birth",
+   "It depends on a visible rash",
+   "It ended when the mother recovered",
+   "It can continue for months"
   ],
   "answer": 3,
-  "why": "Infants with congenital rubella can shed virus for months, so they can be a source of infection for contacts."
+  "why": "Infants with congenital rubella can shed virus for months, with or without a rash, so they can be a source of infection for staff and other contacts."
  },
  {
   "id": "V4-019",
@@ -1167,30 +1167,30 @@ var POOL=[
   "m": "m2",
   "area": "MMR vaccination",
   "level": "application",
-  "stem": "A woman who is not immune to rubella is planning a pregnancy. Which plan fits the lecture?",
+  "stem": "A woman who is not immune to rubella plans to become pregnant this year. Which plan is best?",
   "options": [
-   "Wait until a rash develops, and then vaccinate",
-   "Vaccinate with MMR in the first trimester",
-   "Give routine immune globulin during pregnancy",
-   "Vaccinate with MMR before pregnancy, or after delivery"
+   "Give immune globulin once she is pregnant",
+   "Give MMR in the first trimester",
+   "Give MMR if she is exposed while pregnant",
+   "Give MMR now and delay pregnancy for 4 weeks"
   ],
   "answer": 3,
-  "why": "Because MMR is not given in pregnancy, a non-immune woman is vaccinated before pregnancy or postpartum. Immune globulin is not routine for rubella."
+  "why": "MMR is a live vaccine and is not given in pregnancy, so she is vaccinated now. CDC advises avoiding pregnancy for 4 weeks after MMR. Immune globulin is not routine for rubella."
  },
  {
   "id": "V4-022",
   "m": "m2",
   "area": "MMR vaccination",
   "level": "integration",
-  "stem": "A woman is 8 weeks pregnant. Her child was exposed to rubella at school. She does not know her immune status. Which statement is best?",
+  "stem": "A woman is 8 weeks pregnant. Her child was exposed to rubella at school. She does not know her immune status. What is the best next step?",
   "options": [
-   "Give MMR today to protect her fetus",
-   "Establish her immune status with her obstetric clinician, since MMR is not given in pregnancy",
-   "Give routine immune globulin, which prevents rubella",
-   "No step is needed, since rubella does not affect a fetus"
+   "Give MMR today",
+   "Check her rubella immunity",
+   "Give immune globulin today",
+   "Wait to see if a rash develops"
   ],
   "answer": 1,
-  "why": "MMR is not given during pregnancy, and immune globulin is not routine for rubella. The practical step is to establish immunity and exposure with her obstetric clinician."
+  "why": "Her immune status decides what happens next, so it is checked first with her obstetric clinician. MMR is not given during pregnancy, and immune globulin is not routine for rubella. Waiting for a rash loses time, and first-trimester infection carries the greatest fetal risk."
  },
  {
   "id": "V4-023",
@@ -1212,15 +1212,15 @@ var POOL=[
   "m": "m3",
   "area": "Parvovirus B19",
   "level": "application",
-  "stem": "A child with sickle cell disease develops fatigue and pallor with a sudden fall in hemoglobin after a mild illness with a rash on the cheeks. Which process explains this?",
+  "stem": "A child with sickle cell disease develops fatigue and pallor with a sudden fall in hemoglobin and a very low reticulocyte count after a mild illness with a rash on the cheeks. Which process explains this?",
   "options": [
-   "A temporary halt in red cell production caused by B19",
-   "Immune destruction of platelets",
-   "Direct invasion of the brain by B19",
-   "A bacterial infection of the bone marrow"
+   "Halted red cell production",
+   "Antibody destruction of red cells",
+   "Pooling of red cells in the spleen",
+   "Blood loss from the gut"
   ],
   "answer": 0,
-  "why": "B19 can cause an aplastic crisis in people with hemolytic anemias, because red cells already turn over quickly and a pause in production causes a steep fall."
+  "why": "B19 infects erythroid precursors and causes an aplastic crisis. The low reticulocyte count shows that production has stopped. Red cells already turn over quickly in sickle cell disease, so the pause causes a steep fall. In the other processes, the marrow responds by making more reticulocytes."
  },
  {
   "id": "V4-025",
@@ -1257,15 +1257,15 @@ var POOL=[
   "m": "m3",
   "area": "Parvovirus B19",
   "level": "application",
-  "stem": "A transplant recipient has chronic anemia that traces to B19 infection. Which treatment is listed in the lecture?",
+  "stem": "A transplant recipient has chronic anemia that traces to B19 infection. Which treatment is most appropriate?",
   "options": [
-   "Amoxicillin",
-   "Oseltamivir",
-   "Zinc",
+   "Ganciclovir",
+   "Foscarnet",
+   "MMR",
    "IVIG"
   ],
   "answer": 3,
-  "why": "Treatment for B19 is supportive, with transfusion as needed and IVIG for people who cannot clear the virus."
+  "why": "IVIG supplies antibody to B19 for people who cannot clear the virus, with transfusion as needed. Ganciclovir and foscarnet are used for HHV-6, and MMR does not cover B19."
  },
  {
   "id": "V4-028",
@@ -1286,16 +1286,16 @@ var POOL=[
   "id": "V4-029",
   "m": "m3",
   "area": "HHV-6 and roseola",
-  "level": "concept",
-  "stem": "Which statement about immunity to HHV-6 is best supported?",
+  "level": "application",
+  "stem": "A kidney transplant recipient who had roseola as a toddler develops HHV-6 disease. What is the most likely source?",
   "options": [
-   "Infection gives complete lifelong clearance",
-   "The virus is removed from the body within weeks",
-   "The virus is cleared by MMR",
-   "Infection leaves the virus latent, so it can reactivate"
+   "A first infection from a household contact",
+   "A strain created by antiviral treatment",
+   "A vaccine strain from childhood MMR",
+   "Reactivation of the patient’s latent virus"
   ],
   "answer": 3,
-  "why": "HHV-6 is a herpesvirus. After the first infection it is latent, and reactivation can occur."
+  "why": "HHV-6 is a herpesvirus. It stays latent after roseola and can reactivate when immunity is suppressed. MMR does not contain HHV-6."
  },
  {
   "id": "V4-030",
@@ -1307,55 +1307,55 @@ var POOL=[
    "Oseltamivir or zanamivir",
    "Foscarnet or ganciclovir",
    "Ribavirin or interferon",
-   "Amoxicillin or doxycycline"
+   "Acyclovir or valacyclovir"
   ],
   "answer": 1,
-  "why": "HHV-6 reactivation in transplant recipients can cause encephalitis, pneumonia, and hepatitis, and foscarnet or ganciclovir are the listed antivirals."
+  "why": "HHV-6 reactivation in transplant recipients can cause encephalitis, pneumonia, and hepatitis, and foscarnet or ganciclovir are the listed antivirals. Acyclovir has poor activity against HHV-6, even though it is a herpesvirus."
  },
  {
   "id": "V4-031",
   "m": "m3",
   "area": "Pregnancy rash case",
   "level": "application",
-  "stem": "A woman who is 20 weeks pregnant is in contact with a child who has a maculopapular rash and no vaccine record. Which outcome is typical of B19 rather than rubella?",
+  "stem": "A woman has confirmed B19 infection at 14 weeks of pregnancy. Which fetal problem should be monitored for?",
   "options": [
-   "Congenital heart defects",
-   "Congenital cataracts",
-   "Deafness at birth",
-   "Fetal anemia that can progress to hydrops"
+   "Cataracts",
+   "Deafness",
+   "Microcephaly",
+   "Anemia"
   ],
   "answer": 3,
-  "why": "B19 harms the fetus by destroying erythroid precursors, causing anemia and hydrops. Rubella causes malformations."
+  "why": "B19 infects fetal erythroid precursors, so the fetus is monitored for anemia, which can progress to hydrops. Week 14 is within the period of highest risk (weeks 9–20). Cataracts and deafness point to rubella."
  },
  {
   "id": "V4-032",
   "m": "m3",
   "area": "Pregnancy rash case",
   "level": "application",
-  "stem": "In the same case, which statement about MMR is correct?",
+  "stem": "A blood test at 20 weeks of pregnancy shows that a woman is not immune to rubella. When should she receive MMR?",
   "options": [
-   "MMR is given if the rash worsens",
-   "MMR is not given during pregnancy",
-   "MMR is given now to prevent rubella",
-   "MMR is given to the child alone"
+   "Today",
+   "After delivery",
+   "At the start of the third trimester",
+   "Within 72 hours of an exposure"
   ],
   "answer": 1,
-  "why": "MMR is a live vaccine and is not given in pregnancy."
+  "why": "MMR is a live vaccine and is not given at any stage of pregnancy, even after an exposure. A non-immune woman is vaccinated after delivery."
  },
  {
   "id": "V4-033",
   "m": "m3",
   "area": "Pregnancy rash case",
   "level": "integration",
-  "stem": "A woman at 20 weeks of pregnancy has been near a child with a rash, and the child’s vaccine record is unavailable. Which approach best reflects the lecture?",
+  "stem": "A woman at 20 weeks of pregnancy sat near a child with an undiagnosed rash. Why should measles, rubella, and B19 each be considered?",
   "options": [
-   "Name the cause from the rash and begin treatment",
-   "Gather exposure, immunity, and timing information and involve her obstetric clinician",
-   "Give MMR together with immune globulin",
-   "Reassure her that a virus cannot harm a fetus"
+   "MMR prevents each of them",
+   "Each can harm a pregnancy in a different way",
+   "Each is treated with the same antiviral",
+   "Each causes the same fetal defects"
   ],
   "answer": 1,
-  "why": "A rash alone cannot name the virus, and the possible causes (rubella, B19, measles) have different fetal and maternal risks. Gathering exposure and immunity information is the safe first step."
+  "why": "A rash alone cannot name the virus, and the risks differ. Measles can cause severe maternal illness and pregnancy loss, rubella can cause malformations, and B19 can cause fetal anemia and hydrops. MMR does not cover B19."
  },
  {
   "id": "V4-034",
@@ -1392,30 +1392,30 @@ var POOL=[
   "m": "m4",
   "area": "Fecal–oral transmission",
   "level": "concept",
-  "stem": "Which statement about norovirus shedding and survival is supported?",
+  "stem": "For how long can norovirus be shed in stool?",
   "options": [
-   "Shedding occurs in vomit and the virus persists on surfaces for minutes",
-   "Shedding stops as soon as vomiting stops",
-   "Shedding begins before symptoms and lasts weeks, and the virus persists on surfaces for days",
-   "Shedding begins after symptoms end and lasts hours"
+   "During vomiting",
+   "Until diarrhea stops",
+   "From before symptoms to weeks after",
+   "From recovery to 2 days later"
   ],
   "answer": 2,
-  "why": "Norovirus is shed before symptoms and for weeks after, and it persists on fomites for days."
+  "why": "Norovirus is shed before symptoms begin and for weeks after they end. It also persists on fomites for days."
  },
  {
   "id": "V4-037",
   "m": "m4",
   "area": "Fecal–oral transmission",
   "level": "application",
-  "stem": "A food handler has recovered from vomiting and diarrhea 1 day ago and feels well. Which statement fits?",
+  "stem": "A restaurant worker’s norovirus symptoms stopped this morning. When is the earliest the worker should return?",
   "options": [
-   "The person is infectious during vomiting and not afterward",
-   "The person is not infectious once symptoms stop",
-   "The person can return if hand sanitizer is used instead of washing",
-   "The person may still shed virus, so 48 hours at home after symptoms stop is advised"
+   "This evening",
+   "Tomorrow morning",
+   "After one normal meal",
+   "In 48 hours"
   ],
   "answer": 3,
-  "why": "The lecture advises staying home for 48 hours after symptoms stop, because shedding continues."
+  "why": "People with norovirus should stay home for 48 hours after symptoms stop, because shedding continues. Shedding can last for weeks, so handwashing with soap and water still matters after the return to work."
  },
  {
   "id": "V4-038",
@@ -1452,45 +1452,45 @@ var POOL=[
   "m": "m4",
   "area": "Enteric virus genomes",
   "level": "concept",
-  "stem": "Why does rotavirus carry a polymerase in its virion?",
+  "stem": "Why must rotavirus bring its own polymerase into the cell?",
   "options": [
-   "Its positive-sense RNA needs to be edited",
-   "Its single-stranded DNA genome needs to be converted",
-   "Its envelope blocks host enzymes",
-   "Its double-stranded RNA genome in 11 segments cannot be read by host enzymes"
+   "Host ribosomes edit positive-sense RNA",
+   "Host enzymes cannot copy its DNA genome",
+   "Its envelope keeps out host enzymes",
+   "Host enzymes cannot transcribe double-stranded RNA"
   ],
   "answer": 3,
-  "why": "Host cells have no enzyme that makes mRNA from double-stranded RNA, so rotavirus brings its own polymerase."
+  "why": "Host cells have no enzyme that makes mRNA from double-stranded RNA, so rotavirus brings its own polymerase to transcribe its 11 segments."
  },
  {
   "id": "V4-041",
   "m": "m4",
   "area": "Enteric virus genomes",
-  "level": "application",
-  "stem": "Which statement about the genus Enterovirus is correct?",
+  "level": "concept",
+  "stem": "Which group of viruses belongs to the genus Enterovirus?",
   "options": [
-   "It includes HHV-6",
-   "It includes norovirus and rotavirus",
-   "It includes poliovirus, coxsackieviruses, and echoviruses",
-   "It includes measles and mumps viruses"
+   "Hepatitis A virus, norovirus, rotavirus",
+   "Norovirus, rotavirus, poliovirus",
+   "Poliovirus, coxsackievirus, echovirus",
+   "Rotavirus, echovirus, norovirus"
   ],
   "answer": 2,
-  "why": "The genus Enterovirus is in family Picornaviridae and includes poliovirus, coxsackieviruses, and echoviruses. Norovirus and rotavirus are gastroenteritis viruses in other families."
+  "why": "The genus Enterovirus is in family Picornaviridae and includes poliovirus, coxsackieviruses, and echoviruses. Hepatitis A virus is a picornavirus in a different genus. Norovirus and rotavirus are in other families."
  },
  {
   "id": "V4-042",
   "m": "m4",
   "area": "Norovirus outbreaks",
   "level": "concept",
-  "stem": "How soon after exposure does norovirus illness usually begin, and how can it be identified?",
+  "stem": "Guests become ill after a wedding dinner, and norovirus is suspected. Which test can confirm it?",
   "options": [
-   "2 to 4 weeks, by throat swab",
-   "Less than 1 hour, by stool culture",
-   "1 to 2 weeks, by blood culture",
-   "12 to 48 hours, by stool PCR"
+   "Throat culture",
+   "Stool culture",
+   "Blood culture",
+   "Stool PCR"
   ],
   "answer": 3,
-  "why": "Norovirus illness begins about 12 to 48 hours after exposure, and stool PCR can identify the virus."
+  "why": "Stool PCR detects norovirus RNA. Routine cultures grow bacteria, not norovirus."
  },
  {
   "id": "V4-043",
@@ -1512,15 +1512,15 @@ var POOL=[
   "m": "m4",
   "area": "Norovirus outbreaks",
   "level": "integration",
-  "stem": "A kitchen worker with norovirus feels well 24 hours after symptoms stop and asks to return to work. Which reasoning is best?",
+  "stem": "A kitchen worker who recovered from norovirus 3 days ago cleans her hands with alcohol sanitizer alone. Diners then become ill. Which pair of facts explains this?",
   "options": [
-   "Shedding stops when symptoms stop, so the worker can return",
-   "Shedding continues after symptoms stop, so 48 hours should pass first",
-   "The worker can return if gloves are worn",
-   "The worker can return after a dose of an antibiotic"
+   "Shedding stops with symptoms; sanitizer dissolves the capsid",
+   "Shedding continues after recovery; the virus has no envelope",
+   "Shedding begins after recovery; the virus has an envelope",
+   "Shedding continues after recovery; the virus has an envelope"
   ],
   "answer": 1,
-  "why": "People shed norovirus before symptoms and for weeks afterward. The 48-hour period is a minimum, and it is supported by hand hygiene that uses soap and water."
+  "why": "Norovirus is shed for weeks after recovery, so waiting 48 hours does not remove the risk. Alcohol works best on lipid envelopes, and norovirus has none. Washing with soap and water physically removes the virus."
  },
  {
   "id": "V4-045",
@@ -1572,15 +1572,15 @@ var POOL=[
   "m": "m5",
   "area": "Norovirus vs. rotavirus",
   "level": "integration",
-  "stem": "Rotavirus vaccination became routine in the United States. Which result is described in the lecture?",
+  "stem": "After rotavirus vaccination began, norovirus became the leading cause of gastroenteritis in U.S. children under 5 seeking care. What best explains this?",
   "options": [
-   "Norovirus disappeared",
-   "Norovirus overtook rotavirus in children under 5",
-   "Rotavirus became more common",
-   "Poliovirus replaced rotavirus"
+   "The vaccine strain mutated into norovirus",
+   "The vaccine does not protect against norovirus",
+   "Norovirus became enveloped",
+   "Rotavirus became more severe"
   ],
   "answer": 1,
-  "why": "As rotavirus fell with vaccination, norovirus overtook it as a cause of gastroenteritis in U.S. children under 5."
+  "why": "Vaccination lowered rotavirus disease, but it gives no protection against norovirus, a different virus. Norovirus then overtook rotavirus."
  },
  {
   "id": "V4-049",
@@ -1631,8 +1631,8 @@ var POOL=[
   "id": "V4-052",
   "m": "m5",
   "area": "Rotavirus pathogenesis and fluids",
-  "level": "application",
-  "stem": "Which supplement is advised for 10–14 days in childhood diarrhea in the lecture?",
+  "level": "concept",
+  "stem": "Which supplement does WHO advise for 10–14 days in children with diarrhea?",
   "options": [
    "Vitamin A",
    "Calcium",
@@ -1647,12 +1647,12 @@ var POOL=[
   "m": "m5",
   "area": "Rotavirus vaccines",
   "level": "concept",
-  "stem": "Which pair correctly describes the two rotavirus vaccine series?",
+  "stem": "How many doses are in each rotavirus vaccine series?",
   "options": [
-   "Both are given by injection",
-   "Rotarix has 3 doses, and RotaTeq has 2 doses",
-   "Both have 4 doses",
-   "Rotarix has 2 doses, and RotaTeq has 3 doses"
+   "Rotarix 2, RotaTeq 2",
+   "Rotarix 3, RotaTeq 2",
+   "Rotarix 3, RotaTeq 3",
+   "Rotarix 2, RotaTeq 3"
   ],
   "answer": 3,
   "why": "Rotarix is 2 doses (2 and 4 months). RotaTeq is 3 doses (2, 4, and 6 months). Both are oral."
@@ -1662,45 +1662,45 @@ var POOL=[
   "m": "m5",
   "area": "Rotavirus vaccines",
   "level": "application",
-  "stem": "A 16-week-old infant has not received a rotavirus vaccine dose. Which statement fits the lecture’s age limits?",
+  "stem": "A 16-week-old has had no rotavirus vaccine. What is the best plan?",
   "options": [
-   "The first dose was due by 14 weeks 6 days, so starting now is outside the limit",
-   "The first dose can start at any age up to 8 months",
-   "The first dose can start at this age",
-   "The first dose must be given at 2 months"
+   "Do not start the series",
+   "Start the 2-dose series today",
+   "Start the 3-dose series today",
+   "Start the series at 6 months"
   ],
   "answer": 0,
-  "why": "The first dose must be given by 14 weeks 6 days. A 16-week-old is past that limit. The limit for the last dose is 8 months 0 days."
+  "why": "The first dose of either product must be given by 14 weeks 6 days, and a 16-week-old is past that limit. The 8 months 0 days limit applies to the last dose of a series that started on time."
  },
  {
   "id": "V4-055",
   "m": "m5",
   "area": "Rotavirus vaccines",
   "level": "application",
-  "stem": "Which infant should not receive rotavirus vaccine?",
+  "stem": "Which 10-week-old has a contraindication to rotavirus vaccine?",
   "options": [
-   "An infant with a mild cold",
-   "An infant born at term",
-   "An infant with a history of intussusception",
-   "A breastfed infant"
+   "One with a mild cold",
+   "One born at 35 weeks and now healthy",
+   "One with past intussusception",
+   "One whose mother is pregnant"
   ],
   "answer": 2,
-  "why": "A history of intussusception and severe combined immunodeficiency (SCID) are contraindications."
+  "why": "A history of intussusception is a contraindication, as is severe combined immunodeficiency (SCID). A mild cold, prematurity in a healthy infant, and a pregnant household contact are not."
  },
  {
   "id": "V4-056",
   "m": "m5",
   "area": "Rotavirus vaccines",
   "level": "integration",
-  "stem": "A 10-week-old with SCID is brought for routine vaccines. Which statement about rotavirus vaccine is best?",
+  "stem": "A 10-week-old with SCID is due for vaccines. What is the best plan for rotavirus vaccine?",
   "options": [
-   "It should be replaced by an injection",
-   "It should be given, because the infant is within the age limit",
-   "It should be given as a single dose",
-   "It should not be given, because SCID is a contraindication"
+   "Give an injected form",
+   "Give the first dose today",
+   "Give the 2-dose product",
+   "Withhold it, because it is a live vaccine"
   ],
   "answer": 3,
-  "why": "Age is within the limit, but SCID is a contraindication to rotavirus vaccine."
+  "why": "The infant is within the age limit, but both rotavirus vaccines contain live virus. Severe combined immunodeficiency (SCID) is a contraindication, because the vaccine virus can cause prolonged infection."
  },
  {
   "id": "V4-057",
@@ -1721,46 +1721,46 @@ var POOL=[
   "id": "V4-058",
   "m": "m6",
   "area": "Poliovirus pathogenesis and vaccines",
-  "level": "application",
-  "stem": "Which statement about poliovirus infection in non-immunized people is supported?",
+  "level": "concept",
+  "stem": "What is the most likely outcome of poliovirus infection in a non-immunized child?",
   "options": [
-   "Most stay in the gut",
-   "Most stop at the viremic stage, and about 1% reach the nervous system",
-   "Most cause meningitis",
-   "Most cause paralysis"
+   "Flaccid paralysis",
+   "No symptoms",
+   "Aseptic meningitis",
+   "Myocarditis"
   ],
   "answer": 1,
-  "why": "Most infections stop at the viremic stage. About 1% of infections in non-immunized people reach the nervous system and cause flaccid paralysis."
+  "why": "Most poliovirus infections stop before the nervous system and cause no symptoms. About 1% of infections in non-immunized people progress to flaccid paralysis."
  },
  {
   "id": "V4-059",
   "m": "m6",
   "area": "Poliovirus pathogenesis and vaccines",
   "level": "concept",
-  "stem": "Which vaccine produces gut IgA as well as serum antibody?",
+  "stem": "Which poliovirus vaccine property best limits fecal spread of the virus?",
   "options": [
-   "Oral poliovirus vaccine (OPV)",
-   "Rotavirus vaccine",
-   "MMR",
-   "Inactivated poliovirus vaccine (IPV)"
+   "Inducing IgA in the gut",
+   "Inducing antibody in the serum",
+   "Blocking entry into motor neurons",
+   "Containing inactivated virus"
   ],
   "answer": 0,
-  "why": "OPV is given by mouth and produces gut IgA and serum antibody. IPV is injected and has little effect in the gut."
+  "why": "Gut IgA acts where poliovirus replicates and is shed, so it limits spread in stool. OPV induces gut IgA. IPV builds serum antibody, which protects against paralysis but has little effect in the gut."
  },
  {
   "id": "V4-060",
   "m": "m6",
   "area": "Poliovirus pathogenesis and vaccines",
   "level": "integration",
-  "stem": "Which statement compares IPV and OPV?",
+  "stem": "The United States uses IPV instead of OPV. Which trade-off does this reflect?",
   "options": [
-   "Both vaccines carry the same risk of paralysis",
-   "IPV is given by mouth, and OPV is injected",
-   "OPV adds gut IgA and has a rare risk of vaccine-associated paralysis, and IPV is injected",
-   "IPV adds gut IgA, and OPV is injected"
+   "Stronger gut immunity for a higher paralysis risk",
+   "Oral dosing for weaker serum antibody",
+   "No vaccine-associated paralysis for weaker gut immunity",
+   "Fewer doses for a shorter shelf life"
   ],
   "answer": 2,
-  "why": "OPV adds gut IgA, with vaccine-associated paralysis in about 1 per 2 to 4 million doses. IPV is injected and builds serum antibody with little effect in the gut."
+  "why": "IPV contains inactivated virus, so it cannot cause vaccine-associated paralysis, but it has little effect in the gut. OPV adds gut IgA, with vaccine-associated paralysis in about 1 per 2 to 4 million doses."
  },
  {
   "id": "V4-061",
@@ -1770,9 +1770,9 @@ var POOL=[
   "stem": "Herpangina and hand-foot-and-mouth disease are linked to which virus group?",
   "options": [
    "Coxsackievirus A",
-   "Norovirus",
+   "Echovirus",
    "Coxsackievirus B",
-   "Rotavirus"
+   "Poliovirus"
   ],
   "answer": 0,
   "why": "Coxsackie A is linked to herpangina and hand-foot-and-mouth disease, which involve skin and mucous membranes."
@@ -1782,15 +1782,15 @@ var POOL=[
   "m": "m6",
   "area": "Coxsackievirus and echovirus",
   "level": "application",
-  "stem": "An adult has sharp chest pain with breathing and fever. Which group is most likely?",
+  "stem": "During a summer enterovirus outbreak, an adult develops sudden fever and stabbing chest pain with breathing. Chest x-ray is normal. Which virus is most likely?",
   "options": [
    "Coxsackievirus A",
-   "Norovirus",
+   "Poliovirus",
    "Rotavirus",
    "Coxsackievirus B"
   ],
   "answer": 3,
-  "why": "Coxsackie B is linked to pleurodynia and myocarditis or pericarditis, targeting the heart, pleura, pancreas, and liver."
+  "why": "This is pleurodynia, which is linked to coxsackievirus B. Coxsackievirus B also causes myocarditis and pericarditis, and it targets the heart, pleura, pancreas, and liver."
  },
  {
   "id": "V4-063",
@@ -1799,7 +1799,7 @@ var POOL=[
   "level": "application",
   "stem": "A newborn develops severe myocarditis. Which group is linked to this?",
   "options": [
-   "Norovirus",
+   "Poliovirus",
    "Rotavirus",
    "Coxsackievirus B",
    "Coxsackievirus A"
@@ -1812,22 +1812,22 @@ var POOL=[
   "m": "m6",
   "area": "Coxsackievirus and echovirus",
   "level": "integration",
-  "stem": "A child has fever and aseptic meningitis. Which statement best reflects the lecture?",
+  "stem": "A child has fever, stiff neck, and aseptic meningitis after a summer febrile illness. Which conclusion is best supported?",
   "options": [
-   "Poliovirus is the sole enterovirus that can cause this",
-   "Norovirus can cause this",
-   "Rotavirus can cause this",
-   "Several enteroviruses, including coxsackieviruses and echoviruses, can cause this"
+   "Poliovirus is confirmed by the stiff neck",
+   "Rotavirus spread from the gut to the meninges",
+   "Coxsackievirus B is excluded without chest pain",
+   "An enterovirus is likely, but the type is unknown"
   ],
   "answer": 3,
-  "why": "Aseptic meningitis can be caused by several enteroviruses, so the symptom alone does not name the virus."
+  "why": "Several enteroviruses, including coxsackieviruses and echoviruses, cause aseptic meningitis, and they circulate in summer. The symptoms alone do not name the type."
  },
  {
   "id": "V4-065",
   "m": "m6",
   "area": "Local vs. systemic infection",
   "level": "concept",
-  "stem": "Which virus infects mostly the intestine and causes local disease?",
+  "stem": "Which virus causes its main disease by damaging the intestinal lining?",
   "options": [
    "Parvovirus B19",
    "Measles virus",
@@ -1835,22 +1835,22 @@ var POOL=[
    "Poliovirus"
   ],
   "answer": 2,
-  "why": "Rotavirus infects the intestinal epithelium. Poliovirus, measles virus, and B19 spread through the blood."
+  "why": "Rotavirus infects and destroys the intestinal epithelium, which causes diarrhea. Poliovirus also enters through the gut, but its main disease is in the nervous system. Measles virus and B19 spread through the blood."
  },
  {
   "id": "V4-066",
   "m": "m6",
   "area": "Local vs. systemic infection",
   "level": "application",
-  "stem": "What must happen for a virus that enters through the gut to injure the nervous system?",
+  "stem": "Coxsackievirus B is swallowed and later causes myocarditis. Which route took it to the heart?",
   "options": [
-   "It must be airborne",
-   "It must be shed in stool",
-   "It must spread through lymphatic tissue and blood",
-   "It must be enveloped"
+   "Nerves, after replicating in muscle",
+   "Airways, after replicating in the lungs",
+   "Blood, after replicating in the gut",
+   "Skin, after replicating in blisters"
   ],
   "answer": 2,
-  "why": "Systemic spread requires movement through lymphatic tissue and blood."
+  "why": "Coxsackievirus B is an enterovirus. It replicates in the gut and its lymphatic tissue, enters the blood, and is carried to the heart. Gut entry does not mean gut-only disease."
  },
  {
   "id": "V4-067",
