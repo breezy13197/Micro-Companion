@@ -68,11 +68,11 @@ var CHECKPOINTS = {
   "options": [
    "Aspergillus and Candida",
    "Cryptococcus and Pneumocystis",
-   "Mucor and Rhizopus",
+   "Coccidioides and Histoplasma",
    "Trichophyton and Microsporum"
   ],
   "answer": 0,
-  "why": "Neutrophils kill yeasts and hyphae, so neutropenia favors Aspergillus and Candida. T-cell loss points to Cryptococcus, and ketoacidosis points to Mucor."
+  "why": "Neutrophils kill yeasts and hyphae, so neutropenia favors Aspergillus and Candida. T-cell loss points to Cryptococcus and Pneumocystis."
  },
  "c3b": {
   "options": [
@@ -427,9 +427,9 @@ var CHECKPOINTS = {
  "c15a": {
   "options": [
    "Intact skin and cell-mediated immunity",
-   "Alkaline stomach acid",
-   "Circulating IgE",
-   "Complement in the urine"
+   "Gastric acid and circulating IgE",
+   "Complement and circulating antibody",
+   "Coughing and mucociliary clearance"
   ],
   "answer": 0,
   "why": "The lecture states that intact skin and cell-mediated immunity prevent overgrowth of this normal flora."
@@ -446,10 +446,10 @@ var CHECKPOINTS = {
  },
  "c15c": {
   "options": [
-   "A healthy keratin layer",
+   "Intact, dry skin",
    "An indwelling catheter",
-   "A wool sweater",
-   "Normal gastric acid"
+   "Healthy lung tissue",
+   "The stomach lining"
   ],
   "answer": 1,
   "why": "Catheters provide a surface on which Candida builds a biofilm and can seed the bloodstream."
@@ -506,13 +506,13 @@ var CHECKPOINTS = {
  },
  "c17c": {
   "options": [
-   "When the patient is stable and the isolate is susceptible",
-   "When the isolate is C. krusei",
-   "When the catheter has been left in place",
-   "When blood cultures are still positive"
+   "The patient is stable, with a susceptible isolate and negative cultures",
+   "The patient is stable, with a C. krusei isolate and negative cultures",
+   "The patient is unstable, with a susceptible isolate and negative cultures",
+   "The patient is stable, with a susceptible isolate and positive cultures"
   ],
   "answer": 0,
-  "why": "Step-down to fluconazole is for stable patients with a susceptible isolate."
+  "why": "Step-down to fluconazole is for stable patients with a susceptible isolate and negative repeat blood cultures. C. krusei is resistant to fluconazole."
  },
  "c18a": {
   "options": [
@@ -566,19 +566,19 @@ var CHECKPOINTS = {
  },
  "c19c": {
   "options": [
-   "A patient with a mild toenail infection",
+   "A patient with asthma and a normal neutrophil count",
    "A patient who is neutropenic after chemotherapy",
-   "A patient with intact immunity and healthy lungs",
-   "A patient with a pricked finger"
+   "A patient with a healed lung cavity and intact immunity",
+   "A patient with diabetes and tinea pedis"
   ],
   "answer": 1,
-  "why": "Neutropenia and high-dose steroids allow Aspergillus hyphae to invade."
+  "why": "Neutropenia and high-dose steroids allow Aspergillus hyphae to invade. Asthma is linked to allergic disease, and an old cavity is linked to a fungus ball."
  },
  "c20a": {
   "options": [
-   "Tinea pedis",
-   "Valley fever",
-   "Mild thrush",
+   "Advanced HIV",
+   "Broad-spectrum antibiotic use",
+   "Allergic asthma",
    "Diabetic ketoacidosis"
   ],
   "answer": 3,
@@ -1034,7 +1034,7 @@ var POOL = [
    "Ergosterol present and cholesterol absent"
   ],
   "answer": 3,
-  "why": "Fungal membranes use ergosterol. Cholesterol is the human sterol, and bacterial membranes have no sterols, so only the first result fits a fungus."
+  "why": "Fungal membranes use ergosterol, so ergosterol without cholesterol fits a fungus. Cholesterol is the human sterol, and bacterial membranes lack sterols, with Mycoplasma as the exception."
  },
  {
   "id": "MYC-003",
@@ -1056,15 +1056,15 @@ var POOL = [
   "m": "m1",
   "area": "Fungal cell structure",
   "level": "integration",
-  "stem": "A drug that binds a fungal membrane sterol spares the patient’s own cells. Which difference explains this selectivity?",
+  "stem": "Amphotericin B binds fungal membranes more strongly than human membranes. Which difference explains this?",
   "options": [
-   "Human cells have a thicker cell wall than fungi",
-   "Human cells lack a nucleus",
-   "Human membranes contain cholesterol rather than ergosterol",
-   "Human cells make no lipids for their membranes"
+   "Human membranes lack sterols",
+   "Human membranes are shielded by a wall",
+   "Human membranes contain cholesterol",
+   "Human membranes contain lanosterol"
   ],
   "answer": 2,
-  "why": "The drug finds its binding partner mainly in fungal membranes. Human cells have no wall problem, do have a nucleus, and do make membrane lipids."
+  "why": "Amphotericin B binds ergosterol more strongly than cholesterol, the main human membrane sterol. The selectivity is only partial, which helps explain its toxicity."
  },
  {
   "id": "MYC-005",
@@ -1094,7 +1094,7 @@ var POOL = [
    "Histoplasma"
   ],
   "answer": 3,
-  "why": "Histoplasma is a mold with microconidia in culture at room temperature and a yeast inside macrophages in tissue. Aspergillus and Mucor are molds in tissue, and Candida does not change form with temperature."
+  "why": "Histoplasma is a mold with microconidia in culture at room temperature and a yeast inside macrophages in tissue. Aspergillus and Mucor are molds in tissue. Candida grows as yeast at room temperature and can form hyphae in tissue, the reverse of this pattern."
  },
  {
   "id": "MYC-007",
@@ -1116,11 +1116,11 @@ var POOL = [
   "m": "m1",
   "area": "Fungal morphology and dimorphism",
   "level": "integration",
-  "stem": "A pharmacist reads a report: \"septate hyphae with conidia in radiating chains from a lung sample.\" Which statement about this organism is supported?",
+  "stem": "A pharmacist reads a report: \"Lung sample, culture: mold with septate hyphae and conidia in radiating chains.\" Which statement about this organism is supported?",
   "options": [
    "It is a yeast that buds in tissue",
    "It forms spherules at 37 °C",
-   "It is a mold and is not thermally dimorphic",
+   "It is not thermally dimorphic",
    "It has a polysaccharide capsule"
   ],
   "answer": 2,
@@ -1236,7 +1236,7 @@ var POOL = [
   "m": "m1",
   "area": "Laboratory diagnosis and fungal harm",
   "level": "integration",
-  "stem": "A patient with asthma has wheezing and eosinophilia after inhaling Aspergillus spores, and the lung tissue stays free of fungus. What is the best classification?",
+  "stem": "A patient with asthma has wheezing and eosinophilia after inhaling Aspergillus spores. Biopsy shows no tissue invasion. What is the best classification?",
   "options": [
    "Mycosis",
    "Mycotoxicosis",
@@ -1266,15 +1266,15 @@ var POOL = [
   "m": "m2",
   "area": "Cell wall inhibitors (echinocandins)",
   "level": "application",
-  "stem": "A student proposes treating Candida with a penicillin, because penicillin damages bacteria. What is the best response?",
+  "stem": "A student proposes penicillin for a Candida infection. Why would it fail?",
   "options": [
-   "Penicillin works on cells that have no wall",
-   "Penicillin cannot enter any eukaryotic cell",
-   "Fungal walls are too thick for any drug to cross",
-   "Fungal walls contain chitin and β-glucan rather than peptidoglycan"
+   "Fungal enzymes break the β-lactam ring",
+   "Fungal membranes pump the drug out",
+   "Fungal capsules block the drug",
+   "Fungal walls lack peptidoglycan"
   ],
   "answer": 3,
-  "why": "A penicillin blocks peptidoglycan cross-linking, and fungi make no peptidoglycan, so the drug has no target. Antibacterial drugs are ineffective against fungal infections."
+  "why": "Penicillin blocks peptidoglycan cross-linking. Fungal walls are built from chitin and β-glucan, so the drug has no target."
  },
  {
   "id": "MYC-019",
@@ -1326,15 +1326,14 @@ var POOL = [
   "m": "m2",
   "area": "Polyenes (amphotericin B)",
   "level": "application",
-  "stem": "A patient has a fungal infection of the eye. Which polyene is used for this site?",
+  "stem": "A patient has fungal keratitis. Which polyene is reserved for infections of the eye?",
   "options": [
-   "Amphotericin B by IV infusion",
-   "Oral nystatin",
-   "Flucytosine by mouth",
+   "Amphotericin B",
+   "Nystatin",
    "Natamycin"
   ],
-  "answer": 3,
-  "why": "Natamycin is used for fungal infections of the eye. Amphotericin B is for systemic use, and oral nystatin is not absorbed."
+  "answer": 2,
+  "why": "Natamycin is the polyene used for fungal infections of the eye. Amphotericin B is used mainly for systemic infection, and nystatin is used for mucosal and skin Candida."
  },
  {
   "id": "MYC-023",
@@ -1386,7 +1385,7 @@ var POOL = [
   "m": "m2",
   "area": "Ergosterol synthesis inhibitors (azoles, allylamines)",
   "level": "application",
-  "stem": "A fungal cell treated with a drug accumulates a toxic early intermediate of the sterol pathway. Which enzyme is inhibited?",
+  "stem": "A fungal cell treated with a drug accumulates squalene and makes no lanosterol. Which enzyme is inhibited?",
   "options": [
    "14α-Demethylase",
    "β-Glucan synthase",
@@ -1394,37 +1393,37 @@ var POOL = [
    "Squalene epoxidase"
   ],
   "answer": 3,
-  "why": "Blocking squalene epoxidase stops the first committed step, so squalene builds up. An azole would instead lead to lanosterol buildup."
+  "why": "Squalene epoxidase acts on squalene, so blocking it makes squalene build up. An azole acts later, at 14α-demethylase, so lanosterol builds up instead."
  },
  {
   "id": "MYC-027",
   "m": "m2",
   "area": "Ergosterol synthesis inhibitors (azoles, allylamines)",
   "level": "concept",
-  "stem": "Which azole class is preferred for oral therapy because of better oral bioavailability?",
+  "stem": "Which pair of azoles belongs to the class preferred for oral therapy?",
   "options": [
-   "Triazoles",
-   "Imidazoles",
-   "Allylamines",
-   "Polyenes"
+   "Fluconazole and itraconazole",
+   "Ketoconazole and clotrimazole",
+   "Clotrimazole and miconazole",
+   "Ketoconazole and miconazole"
   ],
   "answer": 0,
-  "why": "Fluconazole and itraconazole are triazoles. Imidazoles are used mostly on the skin."
+  "why": "Fluconazole and itraconazole are triazoles, which have better oral bioavailability. Ketoconazole, clotrimazole, and miconazole are imidazoles, which are used mostly on the skin."
  },
  {
   "id": "MYC-028",
   "m": "m2",
   "area": "Ergosterol synthesis inhibitors (azoles, allylamines)",
   "level": "integration",
-  "stem": "A patient with cryptococcal meningitis has finished induction therapy and needs an oral drug that reaches the brain. Which property makes fluconazole suitable?",
+  "stem": "A patient has finished induction therapy for cryptococcal meningitis. Which property makes fluconazole suitable for the next phase?",
   "options": [
-   "It inhibits β-glucan synthase",
-   "It is not metabolized by any CYP enzyme",
+   "It blocks cell wall synthesis",
+   "It has no CYP450 interactions",
    "It crosses the blood-brain barrier",
-   "It is applied to the skin"
+   "It is converted to fluorouracil in yeast"
   ],
   "answer": 2,
-  "why": "Fluconazole is a triazole that penetrates the blood-brain barrier, which makes it useful for CNS infections. It blocks CYP51, not β-glucan synthase."
+  "why": "Fluconazole penetrates the blood-brain barrier, which makes it useful for CNS infections. It blocks ergosterol synthesis and does have CYP450 interactions. Flucytosine is the drug converted to fluorouracil."
  },
  {
   "id": "MYC-029",
@@ -1446,15 +1445,15 @@ var POOL = [
   "m": "m2",
   "area": "Flucytosine, griseofulvin, and drug matching",
   "level": "application",
-  "stem": "A patient has a cutaneous fungal infection that persists despite topical agents. Which oral drug binds tubulin?",
+  "stem": "A patient asks why griseofulvin for tinea capitis is a tablet and not a cream. What is the best response?",
   "options": [
-   "Flucytosine",
-   "Nystatin",
-   "Micafungin",
-   "Griseofulvin"
+   "The cream causes kidney damage",
+   "The cream is destroyed by cytosine deaminase",
+   "The cream promotes Candida growth",
+   "The drug is ineffective when used topically"
   ],
   "answer": 3,
-  "why": "Griseofulvin blocks the mitotic spindle and is reserved for cases where topical treatments are ineffective."
+  "why": "Griseofulvin works only when taken by mouth. It is deposited in newly formed keratin, where it blocks the mitotic spindle of the dermatophyte."
  },
  {
   "id": "MYC-031",
@@ -1475,7 +1474,7 @@ var POOL = [
   "id": "MYC-032",
   "m": "m2",
   "area": "Flucytosine, griseofulvin, and drug matching",
-  "level": "integration",
+  "level": "application",
   "stem": "A patient has a fungal toenail infection that persists despite creams. Which oral drug is lipophilic enough to distribute into nails?",
   "options": [
    "Caspofungin",
@@ -1495,11 +1494,10 @@ var POOL = [
   "options": [
    "Cutaneous",
    "Systemic",
-   "Subcutaneous",
-   "Dermatophytic"
+   "Subcutaneous"
   ],
   "answer": 1,
-  "why": "Spores from dimorphic fungi in soil are inhaled and cause systemic mycoses."
+  "why": "Spores from dimorphic fungi in soil are inhaled and cause systemic mycoses. Subcutaneous mycoses usually follow a skin injury, and cutaneous mycoses spread by contact."
  },
  {
   "id": "MYC-034",
@@ -1719,7 +1717,7 @@ var POOL = [
   "stem": "A patient from the Northeast, with a travel history limited to that region, has a lung infection caused by a dimorphic fungus. Which statement best explains this?",
   "options": [
    "Dimorphic fungi pass from one person to another through coughing",
-   "The fungus changed into a bacterium inside the lung",
+   "The fungus is normal flora that overgrew in the lung",
    "Historical ranges are expanding, so these fungi appear outside old areas",
    "The fungus was acquired through a contaminated catheter"
   ],
@@ -1746,11 +1744,11 @@ var POOL = [
   "m": "m4",
   "area": "Coccidioides life cycle and dissemination",
   "level": "application",
-  "stem": "A patient on long-term immunosuppression develops lesions in bone and skin after a Coccidioides lung infection. Which factor explains the spread?",
+  "stem": "A patient develops bone and skin lesions after a Coccidioides lung infection. Which host factor best explains the spread?",
   "options": [
-   "An excess of neutrophils",
-   "A bacterial co-infection",
-   "Exposure to a second soil fungus",
+   "Excess neutrophils",
+   "Elevated IgE",
+   "Loss of normal flora",
    "Inadequate cell-mediated immunity"
   ],
   "answer": 3,
@@ -1775,8 +1773,8 @@ var POOL = [
   "id": "MYC-052",
   "m": "m4",
   "area": "Coccidioides life cycle and dissemination",
-  "level": "integration",
-  "stem": "Which sequence correctly orders the early life cycle?",
+  "level": "concept",
+  "stem": "Which sequence correctly orders the early life cycle of Coccidioides in the host?",
   "options": [
    "Spherule forms, arthrospore inhaled, endospores develop",
    "Endospores develop, spherule forms, arthrospore inhaled",
@@ -1824,27 +1822,27 @@ var POOL = [
   "stem": "Which preventive measure is available for coccidioidomycosis?",
   "options": [
    "Avoiding travel to endemic areas",
-   "A routine vaccine",
-   "Daily fluconazole for every traveler",
-   "Wearing sunscreen"
+   "Vaccination before travel",
+   "A single fluconazole dose on arrival",
+   "Isolation of infected patients"
   ],
   "answer": 0,
-  "why": "There is no vaccine, so prevention depends on avoiding exposure in endemic areas."
+  "why": "There is no vaccine, so prevention depends on avoiding exposure in endemic areas. The infection comes from inhaled soil spores, so isolating patients does not prevent it."
  },
  {
   "id": "MYC-056",
   "m": "m4",
   "area": "Treating endemic mycoses",
   "level": "integration",
-  "stem": "A patient with Valley fever who is otherwise well has mild symptoms. Which approach fits the lecture?",
+  "stem": "An otherwise healthy adult has mild primary Valley fever. Which approach is most appropriate?",
   "options": [
-   "Begin IV amphotericin B at once to prevent spread",
-   "Start an echinocandin infusion in the hospital",
-   "Treatment may be unnecessary, with closer follow-up for higher-risk patients",
-   "Give oral griseofulvin for several months"
+   "Intravenous amphotericin B",
+   "Intravenous caspofungin",
+   "Observation without an antifungal",
+   "Oral griseofulvin"
   ],
   "answer": 2,
-  "why": "Mild primary infection often needs no treatment, while immunosuppressed or severely ill patients are treated."
+  "why": "Mild primary infection often needs no drug. Higher-risk patients, such as those who are immunosuppressed, pregnant, diabetic, or severely ill, are treated."
  },
  {
   "id": "MYC-057",
@@ -1868,7 +1866,7 @@ var POOL = [
   "level": "application",
   "stem": "A patient on a long course of broad-spectrum antibiotics develops white plaques on the tongue. What best explains this?",
   "options": [
-   "The antibiotic is infected with Candida",
+   "The antibiotic lowered the neutrophil count",
    "The patient inhaled spores from soil",
    "A thorn introduced the yeast",
    "Loss of competing flora allowed Candida to overgrow"
@@ -1898,13 +1896,13 @@ var POOL = [
   "level": "integration",
   "stem": "Which person is at highest risk for Candida bloodstream infection?",
   "options": [
-   "A patient with healthy skin and no devices",
-   "A patient with a mild toenail infection",
-   "A patient with a central line and neutropenia",
-   "A gardener with a pricked finger on one hand"
+   "A patient with asthma who uses an inhaled steroid",
+   "A patient with diabetes and tinea pedis",
+   "A patient with neutropenia and a central line",
+   "A patient with advanced HIV and oral thrush"
   ],
   "answer": 2,
-  "why": "A catheter, lost flora, and weak defenses combine to raise the risk of invasion."
+  "why": "A central line gives Candida a route into the blood, and neutropenia removes the main defense against invasion. Advanced HIV favors mucosal candidiasis more than bloodstream infection."
  },
  {
   "id": "MYC-061",
@@ -1941,15 +1939,15 @@ var POOL = [
   "m": "m5",
   "area": "Candida infection sites and therapy",
   "level": "concept",
-  "stem": "Which patients receive fluconazole prophylaxis for Candida?",
+  "stem": "Which infants should receive fluconazole prophylaxis in a nursery with a high rate of invasive candidiasis?",
   "options": [
-   "Infants under 1,000 g in high-risk nurseries",
-   "Healthy adults who travel abroad",
-   "Gardeners who handle roses",
-   "Each patient with thrush"
+   "Infants with a birth weight under 1,000 g",
+   "Infants with a birth weight over 2,500 g",
+   "Infants with Candida diaper rash",
+   "Infants of mothers with vaginal candidiasis"
   ],
   "answer": 0,
-  "why": "The lecture limits prophylaxis to high-risk infants in nurseries with a high rate of invasive candidiasis."
+  "why": "The lecture recommends prophylaxis for infants under 1,000 g in nurseries with a high rate of invasive candidiasis."
  },
  {
   "id": "MYC-064",
@@ -1986,37 +1984,37 @@ var POOL = [
   "m": "m5",
   "area": "Non-albicans Candida and candidemia",
   "level": "application",
-  "stem": "A hospital reports spread of a multidrug-resistant yeast between ICU patients. Which drug class is the first-line choice?",
+  "stem": "An ICU patient has a bloodstream infection with Candida auris. Which drug class is first-line?",
   "options": [
-   "Fluconazole",
-   "Griseofulvin",
-   "Topical clotrimazole",
-   "An echinocandin"
+   "Azole",
+   "Allylamine",
+   "Polyene",
+   "Echinocandin"
   ],
   "answer": 3,
-  "why": "For C. auris, an echinocandin is first-line (CDC)."
+  "why": "For C. auris, an echinocandin is first-line (CDC). Many isolates resist fluconazole, and some resist amphotericin B."
  },
  {
   "id": "MYC-067",
   "m": "m5",
   "area": "Non-albicans Candida and candidemia",
   "level": "concept",
-  "stem": "Which species is linked to catheters and skin colonization?",
+  "stem": "Which non-albicans species is linked to catheters and skin colonization?",
   "options": [
    "Candida parapsilosis",
    "Candida krusei",
-   "Candida auris",
+   "Candida dubliniensis",
    "Candida glabrata"
   ],
   "answer": 0,
-  "why": "C. parapsilosis is linked to catheters and skin colonization."
+  "why": "C. parapsilosis is linked to catheters and skin colonization. C. auris also colonizes skin, but it stands out for multidrug resistance and spread in healthcare settings."
  },
  {
   "id": "MYC-068",
   "m": "m5",
   "area": "Non-albicans Candida and candidemia",
   "level": "integration",
-  "stem": "A stable ICU patient with candidemia has been on caspofungin for five days. The isolate is C. albicans and is susceptible to the azole that was tested. What is a reasonable change?",
+  "stem": "A stable ICU patient with candidemia has received caspofungin for five days. Repeat blood cultures are negative, and the C. albicans isolate is fluconazole-susceptible. What is a reasonable change?",
   "options": [
    "Switch to terbinafine",
    "Add flucytosine",
@@ -2024,7 +2022,7 @@ var POOL = [
    "Stop treatment"
   ],
   "answer": 2,
-  "why": "Step-down is appropriate for a stable patient with a susceptible isolate."
+  "why": "Step-down is appropriate for a stable patient with a susceptible isolate and negative repeat blood cultures."
  },
  {
   "id": "MYC-069",
@@ -2061,15 +2059,15 @@ var POOL = [
   "m": "m6",
   "area": "Cryptococcus and the central nervous system",
   "level": "concept",
-  "stem": "What does IRIS stand for?",
+  "stem": "What drives immune reconstitution inflammatory syndrome (IRIS) after ART is started?",
   "options": [
-   "Immune reconstitution inflammatory syndrome",
-   "Invasive respiratory infection syndrome",
-   "Inhaled resistant isolate syndrome",
-   "Immune receptor inhibition syndrome"
+   "Recovery of CD4 cells",
+   "Fluconazole resistance",
+   "Flucytosine toxicity",
+   "Loss of neutrophils"
   ],
   "answer": 0,
-  "why": "IRIS is the worsening inflammation that can follow ART as CD4 cells recover."
+  "why": "As CD4 cells recover on ART, the immune system reacts to the fungus and inflammation worsens."
  },
  {
   "id": "MYC-072",
@@ -2136,15 +2134,15 @@ var POOL = [
   "m": "m6",
   "area": "Aspergillus forms and treatment",
   "level": "integration",
-  "stem": "Which drug can be used for prophylaxis in a high-risk immunocompromised patient?",
+  "stem": "A patient will be neutropenic for several weeks after a stem cell transplant. Which drug provides prophylaxis against Aspergillus?",
   "options": [
-   "Terbinafine",
+   "Fluconazole",
    "Flucytosine",
    "Posaconazole",
    "Nystatin"
   ],
   "answer": 2,
-  "why": "Posaconazole or voriconazole can be used prophylactically."
+  "why": "Posaconazole or voriconazole can be used prophylactically in high-risk patients. Fluconazole has no activity against molds."
  },
  {
   "id": "MYC-077",
@@ -2196,75 +2194,75 @@ var POOL = [
   "m": "m6",
   "area": "Matching host defects to fungi",
   "level": "integration",
-  "stem": "A patient with poorly controlled diabetes has a black necrotic lesion in the nose. Which treatment concern should the team raise?",
+  "stem": "A patient in diabetic ketoacidosis has black, necrotic tissue in the nose. Which biopsy finding is expected?",
   "options": [
-   "A dermatophyte on the skin",
-   "A tinea of the groin",
-   "Possible Mucor or Rhizopus infection",
-   "Sporotrichosis from a thorn"
+   "Encapsulated yeast",
+   "Septate hyphae",
+   "Nonseptate hyphae",
+   "Cigar-shaped yeasts"
   ],
   "answer": 2,
-  "why": "Ketoacidosis with necrotic lesions invading vessels is the Mucor and Rhizopus pattern."
+  "why": "Ketoacidosis with black, necrotic tissue is the Mucor and Rhizopus pattern, and these molds have nonseptate hyphae. Septate hyphae point to Aspergillus."
  },
  {
   "id": "MYC-081",
   "m": "m6",
   "area": "Integrating host, organism, and therapy",
   "level": "integration",
-  "stem": "A patient has a central line, broad-spectrum antibiotics, and yeast in the blood. Which combination links host, organism, and treatment?",
+  "stem": "A patient receiving broad-spectrum antibiotics through a central line has yeast in the blood. Which mechanism and drug fit?",
   "options": [
-   "Low CD4 cells, Cryptococcus, an echinocandin",
-   "Lost flora and a catheter, Candida, an echinocandin",
-   "Neutropenia, Aspergillus, nystatin",
-   "Ketoacidosis, Mucor, terbinafine"
+   "Capsule that resists phagocytosis; amphotericin B with flucytosine",
+   "Biofilm on the line; an echinocandin",
+   "Hyphae that invade vessels; voriconazole",
+   "Spherules that rupture; fluconazole"
   ],
   "answer": 1,
-  "why": "The setup fits Candida, and an echinocandin is first-line for candidemia."
+  "why": "Antibiotics and a central line favor Candida, which forms a biofilm on the line. An echinocandin is first-line for candidemia."
  },
  {
   "id": "MYC-082",
   "m": "m6",
   "area": "Integrating host, organism, and therapy",
   "level": "integration",
-  "stem": "A patient with advanced HIV has encapsulated yeast in the CSF. Which combination links host, organism, and treatment?",
+  "stem": "CSF shows encapsulated yeast on India ink. Which host defect and induction regimen fit?",
   "options": [
-   "Neutropenia, Aspergillus, oral voriconazole",
-   "Intact immunity, Sporothrix, itraconazole by mouth",
-   "Lost flora and a catheter, Candida, micafungin",
-   "Weak cellular immunity, Cryptococcus, amphotericin B with flucytosine"
+   "Neutropenia; voriconazole",
+   "T-cell loss; micafungin",
+   "Neutropenia; amphotericin B with flucytosine",
+   "T-cell loss; amphotericin B with flucytosine"
   ],
   "answer": 3,
-  "why": "Cryptococcus meningitis begins with liposomal amphotericin B plus flucytosine. An echinocandin is inactive."
+  "why": "Encapsulated yeast in the CSF is Cryptococcus, which takes advantage of T-cell loss. Induction is liposomal amphotericin B plus flucytosine. Echinocandins such as micafungin are inactive against it."
  },
  {
   "id": "MYC-083",
   "m": "m6",
   "area": "Integrating host, organism, and therapy",
   "level": "integration",
-  "stem": "A neutropenic patient has lung infiltrates and septate hyphae on biopsy. Which pairing is best?",
+  "stem": "A transplant recipient taking tacrolimus starts voriconazole for invasive aspergillosis. What should the pharmacist recommend?",
   "options": [
-   "Aspergillus and voriconazole",
-   "Cryptococcus and fluconazole",
-   "Candida and nystatin",
-   "Histoplasma and terbinafine"
+   "Lower the tacrolimus dose and monitor levels",
+   "Raise the tacrolimus dose and monitor levels",
+   "Keep the tacrolimus dose and monitor kidney function",
+   "Keep the tacrolimus dose and lower the voriconazole dose"
   ],
   "answer": 0,
-  "why": "Septate hyphae with neutropenia point to Aspergillus, and voriconazole is the lecture first-line drug."
+  "why": "Voriconazole inhibits the CYP3A4 metabolism of tacrolimus, so tacrolimus levels rise and can injure the kidneys. The label advises cutting tacrolimus to one-third of the original dose and monitoring levels often."
  },
  {
   "id": "MYC-084",
   "m": "m6",
   "area": "Integrating host, organism, and therapy",
   "level": "integration",
-  "stem": "Which finding explains why an echinocandin is a poor choice for cryptococcal meningitis?",
+  "stem": "A colleague suggests micafungin for meningitis with encapsulated yeast on India ink. What is the best response?",
   "options": [
-   "Echinocandins are metabolized by CYP51",
-   "Echinocandins cannot be given by vein",
-   "Echinocandins are inactive against Cryptococcus",
-   "Echinocandins bind ergosterol"
+   "It is suitable if given by IV infusion",
+   "It is suitable if fluconazole is added",
+   "It is inactive against this organism",
+   "It is active but too toxic to the kidneys"
   ],
   "answer": 2,
-  "why": "The class inhibits β-glucan synthase and is inactive against Cryptococcus."
+  "why": "Encapsulated yeast on India ink is Cryptococcus. Micafungin is an echinocandin, and the class is inactive against Cryptococcus."
  },
  {
   "id": "MYC-085",
@@ -2286,14 +2284,14 @@ var POOL = [
   "m": "m6",
   "area": "Integrating host, organism, and therapy",
   "level": "integration",
-  "stem": "Which pair of facts links a diagnostic result to a treatment choice?",
+  "stem": "Tissue from a nodule on a gardener’s arm shows cigar-shaped yeasts. Which organism and drug fit?",
   "options": [
-   "Septate hyphae point to Mucor, which responds to fluconazole",
-   "A halo on India ink points to Candida, which responds to micafungin",
-   "Cigar-shaped yeasts point to Cryptococcus, which responds to terbinafine",
-   "Septate hyphae on biopsy point to Aspergillus, which responds to voriconazole"
+   "Blastomyces and amphotericin B",
+   "Candida and micafungin",
+   "Cryptococcus and fluconazole",
+   "Sporothrix and itraconazole"
   ],
   "answer": 3,
-  "why": "Linking microscopy to organism to drug is the skill this consult trains."
+  "why": "Cigar-shaped yeasts are the tissue form of Sporothrix, which is treated with itraconazole or terbinafine. Blastomyces shows a broad-based bud, and Cryptococcus shows a capsule."
  }
 ];
