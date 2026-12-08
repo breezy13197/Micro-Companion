@@ -349,7 +349,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--olive)}
   <div class="card">
     <div class="box predict">
 <h3><span class="tag">CAN YOU PREDICT IT?</span></h3>
-<div class="cp-item" data-check="c3a"><p>A patient with prolonged neutropenia develops a new lung infiltrate. Which pair of fungi should be suspected?</p><div class="choices"></div><div class="feedback"></div></div>
+<div class="cp-item" data-check="c3a"><p>A patient has prolonged neutropenia and a persistent fever. Which pair of fungi is the leading concern?</p><div class="choices"></div><div class="feedback"></div></div>
 <div class="cp-item" data-check="c3b"><p>Which metabolic emergency is classically linked to Mucor and Rhizopus infection?</p><div class="choices"></div><div class="feedback"></div></div>
 <div class="cp-item" data-check="c3c"><p>What mainly produces tissue damage in a fungal infection?</p><div class="choices"></div><div class="feedback"></div></div>
 </div>
@@ -895,9 +895,9 @@ input[type=range]::-moz-range-thumb{border-color:var(--olive)}
   <div class="card">
     <div class="box predict">
 <h3><span class="tag">CAN YOU PREDICT IT?</span></h3>
-<div class="cp-item" data-check="c15a"><p>What normally keeps Candida from overgrowing on healthy skin?</p><div class="choices"></div><div class="feedback"></div></div>
+<div class="cp-item" data-check="c15a"><p>Which two defenses normally keep Candida from overgrowing?</p><div class="choices"></div><div class="feedback"></div></div>
 <div class="cp-item" data-check="c15b"><p>Which change marks the shift from colonization to tissue invasion?</p><div class="choices"></div><div class="feedback"></div></div>
-<div class="cp-item" data-check="c15c"><p>Which structure supports biofilm formation by Candida?</p><div class="choices"></div><div class="feedback"></div></div>
+<div class="cp-item" data-check="c15c"><p>Which surface best supports biofilm formation by Candida?</p><div class="choices"></div><div class="feedback"></div></div>
 </div>
     <div class="box clinical"><h3><span class="tag">PHARMACIST&rsquo;S LENS</span></h3><p style="margin:0">Every central line and every course of broad-spectrum antibiotics changes a patient’s risk of invasive candidiasis. When you review the chart of an ICU patient, the line and the antibiotic list are part of the fungal risk assessment.</p></div>
   </div>
@@ -952,7 +952,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--olive)}
 <h3><span class="tag">CAN YOU PREDICT IT?</span></h3>
 <div class="cp-item" data-check="c17a"><p>Which species is intrinsically resistant to fluconazole?</p><div class="choices"></div><div class="feedback"></div></div>
 <div class="cp-item" data-check="c17b"><p>Which species has been reported as multidrug resistant and spreads in healthcare settings?</p><div class="choices"></div><div class="feedback"></div></div>
-<div class="cp-item" data-check="c17c"><p>When is a step-down from an echinocandin to fluconazole appropriate?</p><div class="choices"></div><div class="feedback"></div></div>
+<div class="cp-item" data-check="c17c"><p>Which situation supports a step-down from an echinocandin to fluconazole?</p><div class="choices"></div><div class="feedback"></div></div>
 </div>
     <div class="box clinical"><h3><span class="tag">PHARMACIST&rsquo;S LENS</span></h3><p style="margin:0">A culture report that says Candida is not the end of the story. Ask for the species and the susceptibility result before agreeing to a fluconazole step-down.</p></div>
   </div>
@@ -1081,7 +1081,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--olive)}
   <div class="card">
     <div class="box predict">
 <h3><span class="tag">CAN YOU PREDICT IT?</span></h3>
-<div class="cp-item" data-check="c20a"><p>Which condition raises the risk of Mucor and Rhizopus infection?</p><div class="choices"></div><div class="feedback"></div></div>
+<div class="cp-item" data-check="c20a"><p>Which condition is most strongly linked to Mucor and Rhizopus infection?</p><div class="choices"></div><div class="feedback"></div></div>
 <div class="cp-item" data-check="c20b"><p>Which hyphal feature separates Mucor and Rhizopus from Aspergillus?</p><div class="choices"></div><div class="feedback"></div></div>
 <div class="cp-item" data-check="c20c"><p>A patient with advanced HIV is at greatest risk of which opportunistic fungus?</p><div class="choices"></div><div class="feedback"></div></div>
 </div>
@@ -1552,7 +1552,7 @@ Act.sort('act-harmSort',{name:'harmSort',options:['Mycosis','Mycotoxicosis','All
   }
   var TXT={
    none:'<strong>No drug.</strong> Squalene flows through squalene epoxidase and then on to lanosterol. CYP51 removes the 14α-methyl group from lanosterol, and the cell ends up with plenty of ergosterol.',
-   terb:'<strong>Terbinafine blocks squalene epoxidase.</strong> The first committed step stops, so squalene builds up, and the buildup is toxic to the cell. Less lanosterol and less ergosterol are made.',
+   terb:'<strong>Terbinafine blocks squalene epoxidase.</strong> Squalene can no longer be converted, so it builds up, and the buildup is toxic to the cell. Less lanosterol and less ergosterol are made.',
    fluc:'<strong>Fluconazole blocks CYP51.</strong> The azole nitrogen binds the heme iron, lanosterol cannot lose its 14α-methyl group, and ergosterol falls. The block is later in the pathway, so lanosterol is the intermediate that builds up.'};
   function paint(){
     seg.set(drug);Object.keys(seg.buttons).forEach(function(k){seg.buttons[k].disabled=!unlocked;});
@@ -1798,9 +1798,9 @@ Act.stages('act-candidemiaCase',{name:'candidemiaCase',stages:[
   why:'An echinocandin such as caspofungin or micafungin is the first choice for candidemia.'},
  {prompt:'Which action on the central line belongs in the plan?',options:['Remove or replace it','Flush it with antifungal cream','Leave it in place for convenience','Cover it with dressing only'],answer:0,
   why:'The catheter may carry a biofilm, so it should be removed or replaced.'},
- {lead:'Five days later he is stable and afebrile. The isolate is Candida albicans and is susceptible to fluconazole.',
+ {lead:'Five days later he is stable and afebrile, and repeat blood cultures are negative. The isolate is Candida albicans and is susceptible to fluconazole.',
   prompt:'What is a reasonable next step?',options:['Step down to oral fluconazole','Add a topical cream','Stop all treatment','Switch to griseofulvin'],answer:0,
-  why:'Step-down to fluconazole is for stable patients with a susceptible isolate.'},
+  why:'Step-down to fluconazole is for stable patients with a susceptible isolate and negative repeat blood cultures.'},
  {lead:'In a second patient the isolate is Candida krusei.',
   prompt:'What should be done about fluconazole?',options:['Do not rely on it, because the species is intrinsically resistant','Use it, because all Candida respond','Use it at a lower dose','Use it only for the catheter site'],answer:0,
   why:'C. krusei is intrinsically resistant to fluconazole, so step-down depends on species and susceptibility.',
@@ -1882,7 +1882,7 @@ Act.stages('act-consultA',{name:'consultA',stages:[
  {prompt:'Organism: which fungus is the most likely cause?',options:['Candida', 'Cryptococcus', 'Aspergillus', 'Trichophyton'],answer:0,why:'Candida is normal flora that invades when barriers and defenses are disturbed.'},
  {prompt:'Pathogenesis: which two features let this organism invade and persist?',options:['Yeast-to-hypha switch and biofilm on the catheter', 'A polysaccharide capsule and neurotropism', 'Spherules filled with endospores', 'Keratin digestion in the nails'],answer:0,why:'Invasion involves the yeast-to-hypha switch and biofilm formation on catheters.'},
  {prompt:'Diagnostic evidence: which finding would support C. albicans?',options:['Gram-positive yeast that forms germ tubes', 'Cigar-shaped yeasts in tissue', 'Yeast with a halo on India ink', 'Nonseptate hyphae with sporangia'],answer:0,why:'Candida is Gram-positive and C. albicans forms germ tubes. A PCR assay is also available.'},
- {prompt:'Treatment: which plan fits the lecture?',options:['An echinocandin and removal or replacement of the catheter', 'Oral griseofulvin and a topical cream', 'Voriconazole alone with the line kept', 'Liposomal amphotericin B plus flucytosine'],answer:0,why:'Echinocandin first, with catheter removal or replacement. Step down to fluconazole only for a stable patient with a susceptible isolate.',reveal:'Species matters. C. krusei is intrinsically resistant to fluconazole and C. auris is often multidrug resistant, so an echinocandin is first-line there.'}
+ {prompt:'Treatment: which plan fits the lecture?',options:['An echinocandin and removal or replacement of the catheter', 'Oral griseofulvin and a topical cream', 'Voriconazole alone with the line kept', 'Liposomal amphotericin B plus flucytosine'],answer:0,why:'Echinocandin first, with catheter removal or replacement. Step down to fluconazole only for a stable patient with a susceptible isolate and negative repeat blood cultures.',reveal:'Species matters. C. krusei is intrinsically resistant to fluconazole and C. auris is often multidrug resistant, so an echinocandin is first-line there.'}
 ]});
 Act.stages('act-consultB',{name:'consultB',stages:[
  {lead:'Case B. A man with advanced HIV has had two weeks of headache and fever. CSF India ink shows encapsulated yeast.',prompt:'Host factors: which defect explains his susceptibility?',options:['Compromised cell-mediated immunity from low CD4 T cells', 'Neutropenia', 'A broken skin barrier', 'Complement deficiency'],answer:0,why:'Cryptococcal disease often occurs with compromised cell-mediated immunity.'},
