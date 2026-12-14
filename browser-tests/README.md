@@ -132,6 +132,11 @@ npm run report
 - **Quizzes** show up and refuse to be submitted empty.
 - **Every companion can be finished to exactly 100%** (Chrome only, about a second per companion). The test checks the final exam is locked first, then answers every checkpoint, does every activity and submits every quiz with the right answers, and checks the final exam unlocks, the ring reads 100% (also after a reload), and the hub unlocks that companion's questions for hub exams.
 - **One quiz, start to finish** (`assessment.spec.js`): an unfinished quiz comes back after a reload with the same questions, choice order and selections; pressing Submit twice only counts once; a retake starts fresh. The browser's clock is set to a fixed date so the review list can be followed over several pretend days: a concept that was not asked stays on the list, a fixed concept comes back for its recheck after 2 days and again after 7, then counts as mastered, and missing it again puts it straight back.
+- **A student never silently loses work or credit** (`student-work.spec.js`):
+  - Starting a new hub exam or flagged-question round while an unfinished exam is saved asks first (Resume, Discard and start new, or Cancel). Cancel and Esc leave the saved exam untouched.
+  - Pressing "Try again" or "Start over" on every activity in every companion keeps the section's completion, also after a reload.
+  - Each module quiz, drawn 200 times per module, always includes every concept area (or as many as the quiz has room for), with no repeats.
+  - In BankBridge, removing the correct choice leaves the question with no answer marked, and saving is paused until a correct choice is picked.
 - **Saved progress:** kept separately per companion, shared with the hub, and cleared by "Clear my saved progress".
 - **Private-browsing situation:** if the browser refuses to save anything, the pages still work and show the warning message.
 - **Opening the file straight from a folder** (the address starts with `file://`) as well as from a website.

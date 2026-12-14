@@ -1405,7 +1405,7 @@ document.querySelectorAll('[data-reveal]').forEach(function(b){
     });
     prog.textContent=placed.length+' of '+PARTS.length+' layers placed.'+(placed.length>=PARTS.length?' ✓':'');
   }
-  rs.onclick=function(){placed=[];sel=null;Act.keep(vkey,[]);Act.done(name,null);msg.textContent='Choose a part from the tray, then choose the position where it belongs.';paint();};
+  rs.onclick=function(){placed=[];sel=null;Act.keep(vkey,[]);msg.textContent='Choose a part from the tray, then choose the position where it belongs.';paint();};
   paint();
   Act.register(name,{solve:function(){PARTS.forEach(function(p){sel=p.id;place(p);});}});
 })();
@@ -2081,7 +2081,7 @@ Act.sort('act-platformMatch',{name:'platformMatch',options:['Fertilized chicken 
   var head=el('div','fp-head'),clueBox=el('div','fp-clues'),candBox=el('div','fp-cands'),guessBox=el('div','fp-guess'),msg=el('div','act-cap'),prog=el('p','caption');
   msg.setAttribute('aria-live','polite');
   [head,clueBox,candBox,guessBox,msg,prog,restart].forEach(function(x){host.appendChild(x);});
-  restart.onclick=function(){solved=[];revealed={};round=0;msg.innerHTML='';Act.keep(vkey,[]);Act.done(name,null);paint();};
+  restart.onclick=function(){solved=[];revealed={};round=0;msg.innerHTML='';Act.keep(vkey,[]);paint();};
   function mystery(){return VIR[ROUNDS[round]];}
   function cands(){
     var m=mystery();
