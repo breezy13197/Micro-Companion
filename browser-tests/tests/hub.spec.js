@@ -152,8 +152,14 @@ test.describe('hub (index.html)', () => {
     const row = preview.locator('tr', { hasText: await page.evaluate(() => HUB.byId.bacteria1.title) });
     await expect(row.locator('td').nth(1)).toHaveText('0%');
     await expect(row.locator('td').nth(2)).toHaveText(bacPct + '%');
-    await expect(preview.locator('tr', { hasText: 'Hub exam history' }).locator('td').nth(1)).toHaveText('0 exams');
-    await expect(preview.locator('tr', { hasText: 'Hub exam history' }).locator('td').nth(2)).toHaveText('1 exam');
+    await expect(row.locator('td').nth(3)).toHaveText('Replaced');
+    const hubRow = preview.locator('tr', { hasText: 'Hub record' });
+    await expect(hubRow.locator('td').nth(1)).toHaveText(/^0 exams · /);
+    await expect(hubRow.locator('td').nth(2)).toHaveText(/^1 exam · /);
+    await expect(hubRow.locator('td').nth(3)).toHaveText('Replaced');
+    // A companion that is not in the file is left alone, and says so.
+    const v1 = preview.locator('tr', { hasText: await page.evaluate(() => HUB.byId.viruses1.title) });
+    await expect(v1.locator('td').nth(3)).toHaveText('Kept as it is');
 
     let confirmText = '';
     page.once('dialog', d => { confirmText = d.message(); d.accept(); });
