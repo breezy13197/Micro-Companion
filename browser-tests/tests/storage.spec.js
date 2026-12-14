@@ -173,14 +173,19 @@ test.describe('shared storage code', () => {
     await page.goto('/index.html');
     await page.evaluate(() => {
       H.cards.known['bacteria2::card1'] = 1;
-      H.history.push({ ts: 1, score: 80 });
+      H.history.push({ ts: 1, mode: 'normal', pct: 80, correct: 4, total: 5, topics: ['hub'] });
       H.attempt = { keep: true };
       saveHub();
     });
     // Both the new form (hub: null) and the older form (hub: {}) must leave
     // the hub record alone.
     for (const hub of [null, {}]) {
-      await page.evaluate(b => applyBackup(b), Object.assign({}, backup, { hub }));
+      // The hub reloads itself shortly after a restore; wait for that, so a
+      // slow browser is never read half way through the reload.
+      await Promise.all([
+        page.waitForEvent('load'),
+        page.evaluate(b => applyBackup(b), Object.assign({}, backup, { hub }))
+      ]);
       const saved = await page.evaluate(() => JSON.parse(localStorage.getItem(HUB_KEY)));
       expect(saved.cards.known['bacteria2::card1']).toBe(1);
       expect(saved.history.length).toBe(1);

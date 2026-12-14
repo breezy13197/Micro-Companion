@@ -26,7 +26,11 @@ test.describe('an unfinished hub exam is never silently replaced', () => {
     const problems = watchProblems(page);
     const saved = await leaveUnfinishedExam(page);
 
-    await page.getByRole('button', { name: 'Start exam' }).click();
+    // Opened from the keyboard: that is whose focus must come back. (Safari
+    // does not focus a button that is clicked with the mouse, so a mouse
+    // click leaves nothing to return focus to.)
+    await page.getByRole('button', { name: 'Start exam' }).focus();
+    await page.keyboard.press('Enter');
     const dlg = page.getByRole('dialog', { name: 'You have an unfinished exam' });
     await expect(dlg).toBeVisible();
     await expect(dlg).toContainText('1 of 5 answered');
