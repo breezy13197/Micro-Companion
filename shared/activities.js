@@ -89,6 +89,11 @@ var Act=(function(){
 
   function host(h){return typeof h==='string'?document.getElementById(h):h;}
   function done(name,val){state.activities[name]=val;saveState();if(typeof paintNav==='function')paintNav();}
+  /* "Try again" only clears the screen for more practice. It used to also
+     erase the saved result, which marked the section incomplete (and could
+     re-lock later sections) until the student checked a new attempt, so a
+     student who scored 100% lost credit just for practicing. The saved
+     result now stays until a new attempt is checked and replaces it. */
   function keep(name,val){state.activities[name]=val;saveState();}
   function controls(withCheck){
     var c=el('div','controls');
@@ -205,7 +210,7 @@ var Act=(function(){
       if(L.some(function(x){return x===null;})){ctl.cap.textContent='Place a pill in every row, then check.';return;}
       mark();done(name,{layout:L});
     };
-    ctl.again.onclick=function(){reset();done(name,null);};
+    ctl.again.onclick=function(){reset();};
     function apply(L){
       L.forEach(function(label,i){
         var p=pills.filter(function(x){return x.textContent===label;})[0];
@@ -267,7 +272,7 @@ var Act=(function(){
       locked=false;picks=new Array(N).fill(null);
       rowEls.forEach(function(row){row.querySelectorAll('.opt').forEach(function(b){b.disabled=false;b.classList.remove('sel','reveal','bad');});
         var w=row.querySelector('.act-why');if(w)w.remove();});
-      ctl.check.disabled=false;ctl.cap.textContent='';done(name,null);
+      ctl.check.disabled=false;ctl.cap.textContent='';
     };
     var saved=state.activities[name];
     if(saved&&saved.picks){picks=saved.picks.slice();mark();}
@@ -326,7 +331,7 @@ var Act=(function(){
       ctl.check.disabled=true;ctl.cap.textContent=scoreText(right,N).replace('Every one is right.','Every step is in the right place.');
     }
     ctl.check.onclick=function(){mark();done(name,{seq:seq.slice()});};
-    ctl.again.onclick=function(){locked=false;seq=fresh();ctl.check.disabled=false;ctl.cap.textContent='';paint();done(name,null);};
+    ctl.again.onclick=function(){locked=false;seq=fresh();ctl.check.disabled=false;ctl.cap.textContent='';paint();};
     var saved=state.activities[name];
     if(saved&&saved.seq&&saved.seq.length===N){seq=saved.seq.slice();mark();}else{paint();}
     var api={cfg:cfg,solve:function(){
@@ -368,7 +373,7 @@ var Act=(function(){
       locked=false;
       sels.forEach(function(s){s.disabled=false;s.value='';s.classList.remove('ok','no');});
       p.querySelectorAll('.act-answer').forEach(function(a){a.remove();});
-      ctl.check.disabled=false;ctl.cap.textContent='';done(name,null);
+      ctl.check.disabled=false;ctl.cap.textContent='';
     };
     var saved=state.activities[name];
     if(saved&&saved.v){saved.v.forEach(function(v,i){if(sels[i])sels[i].value=v;});mark();}
@@ -460,7 +465,7 @@ var Act=(function(){
       wrap.appendChild(box);levels[i]={pick:pick};
     }
     var again=el('button','btn ghost','Start this case over');again.type='button';again.style.marginTop='12px';
-    again.onclick=function(){wrap.innerHTML='';levels=[];keep(nkey,0);done(name,null);build(0,false);};
+    again.onclick=function(){wrap.innerHTML='';levels=[];keep(nkey,0);build(0,false);};
     for(var i=0;i<Math.min(n,N);i++){build(i,true);levels[i].pick(cfg.stages[i].answer);}
     if(n<N)build(n,false);
     h.appendChild(again);

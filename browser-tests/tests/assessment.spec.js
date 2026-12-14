@@ -60,21 +60,27 @@ const strip = (page) => page.locator('.section.active .q-status');
 
 /* Presses "Start over" until the new set of questions passes `wanted`
    (a test of the concepts asked, written as a string so it can run inside
-   the page). Each module quiz is 8 questions drawn at random from the
-   module's pool, so a set that asks about one concept and not another turns
-   up quickly. The real button is clicked; the loop runs inside the page so
-   it takes milliseconds. */
+   the page). The real button is clicked; the loop runs inside the page so
+   it takes milliseconds.
+   A module quiz now asks about every concept in the module, so a set that
+   leaves out concept B never turns up by chance. When the test needs one
+   (wantB === false: "B was not reassessed"), the draw is wrapped for this
+   one retake to leave B's questions out, then put back. */
 async function retakeUntil(page, A, B, wantB) {
   const ok = await page.evaluate(({ A, B, wantB }) => {
     const btn = document.querySelector('.section.active .q-retake');
+    const real = window.buildSet;
+    if (wantB === false) window.buildSet = (id) => real(id).filter((q) => q.area !== B);
     const asked = () => [...document.querySelectorAll('.section.active .quiz-body .q')]
       .map((w) => POOL.find((x) => x.stem === w.querySelector('.q-stem').innerHTML).area);
-    for (let tries = 0; tries < 500; tries++) {
-      btn.click();
-      const a = asked();
-      if (a.includes(A) && (wantB === null || a.includes(B) === wantB)) return true;
-    }
-    return false;
+    try {
+      for (let tries = 0; tries < 500; tries++) {
+        btn.click();
+        const a = asked();
+        if (a.includes(A) && (wantB === null || a.includes(B) === wantB)) return true;
+      }
+      return false;
+    } finally { window.buildSet = real; }
   }, { A, B: B || null, wantB: wantB === undefined ? null : wantB });
   expect(ok, 'a retake with the wanted concepts turned up').toBe(true);
   return readQuiz(page);

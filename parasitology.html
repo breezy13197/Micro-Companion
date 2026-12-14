@@ -1732,7 +1732,7 @@ function wireCycle(fig,onPick){
     cap.textContent=right+' of 7 correct.'+(right<7?' Read the corrections, then use Try again.':'');
     Act.done(name,{layout:Object.assign({},place)});paint();
   };
-  again.onclick=function(){checked=false;place={};active=null;cap.textContent='';Act.done(name,null);paint();};
+  again.onclick=function(){checked=false;place={};active=null;cap.textContent='';paint();};
   paint();
   Act.register(name,{solve:function(){checked=false;place={};IDS.forEach(function(id){place[id]=S[id].label;});chk.onclick();}});
 })();
@@ -1924,7 +1924,7 @@ combo('smearLab',['dxMethods','smearCount']);
     v.checked=true;var right=DRUGS.filter(function(d){return v.place[d[0]]===d[2];}).length;
     cap.textContent=right+' of 5 correct. Only primaquine and tafenoquine reach the liver hypnozoite.';save();paint();
   };
-  again.onclick=function(){v={place:{},checked:false,plans:[]};pick=null;plan=null;rel.innerHTML='';cap.textContent='';save();Act.done(name,null);paint();};
+  again.onclick=function(){v={place:{},checked:false,plans:[]};pick=null;plan=null;rel.innerHTML='';cap.textContent='';save();paint();};
   paint();
   Act.register(name,{solve:function(){DRUGS.forEach(function(d){v.place[d[0]]=d[2];});v.checked=false;chk.onclick();rel.seg.buttons.a.onclick();rel.seg.buttons.b.onclick();}});
 })();

@@ -694,7 +694,6 @@ try{buildMyCards();}catch(e){try{console.error('My cards panel failed to build:'
    as before. A companion that does not define it gets the same
    defaults it always had. Nothing else in this file needs to change.
    ------------------------------------------------------------ */
-function sampleFrom(list,n){return shuffle(list).slice(0,n);}
 function buildFinalSet(){
   var mix=(typeof FINAL_EXAM_MIX!=='undefined')?FINAL_EXAM_MIX:{concept:8,application:10,integration:7};
   var levels=Object.keys(mix);
@@ -756,10 +755,44 @@ function buildFinalSet(){
   }
   return shuffle(picked);
 }
+/* A module quiz promises questions "drawn from every concept in this
+   module". A plain random draw only kept that promise about a quarter of
+   the time (a module with six areas of three questions covers all six in
+   only 12,393 of the 43,758 possible eight-question sets). So:
+     1. one question from every concept area first (in random area order);
+        if there are more areas than slots, a random set of areas, one each;
+     2. remaining slots go to the areas with the fewest questions so far,
+        so no area gets a third before every area has a second;
+   and at every step the question this student has seen least is preferred,
+   with ties broken at random. The final order is shuffled. */
+function sampleCovering(list,n){
+  function seen(q){return (state.seenQ&&state.seenQ[q.id])||0;}
+  function leastSeen(qs){return shuffle(qs).sort(function(a,b){return seen(a)-seen(b);});}
+  var byArea={},areas=[];
+  list.forEach(function(q){
+    var a=q.area||'';
+    if(!byArea[a]){byArea[a]=[];areas.push(a);}
+    byArea[a].push(q);
+  });
+  areas=shuffle(areas);
+  areas.forEach(function(a){byArea[a]=leastSeen(byArea[a]);});
+  var picked=[],count={};
+  areas.forEach(function(a){count[a]=0;});
+  while(picked.length<n){
+    var open=areas.filter(function(a){return count[a]<byArea[a].length;});
+    if(!open.length)break;
+    var fewest=Math.min.apply(null,open.map(function(a){return count[a];}));
+    var round=open.filter(function(a){return count[a]===fewest;});
+    for(var i=0;i<round.length&&picked.length<n;i++){
+      var a=round[i];picked.push(byArea[a][count[a]]);count[a]++;
+    }
+  }
+  return shuffle(picked);
+}
 function buildSet(quizId){
   if(quizId==='final')return buildFinalSet();
   var n=(typeof MODULE_QUIZ_SIZE!=='undefined')?MODULE_QUIZ_SIZE:8;
-  return sampleFrom(POOL.filter(function(q){return q.m===quizId;}),n);
+  return sampleCovering(POOL.filter(function(q){return q.m===quizId;}),n);
 }
 
 /* ============================================================

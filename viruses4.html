@@ -1725,7 +1725,7 @@ Act.order('act-fecalOrder',{name:'fecalOrder',items:[
       paint('<b>'+(m.breaks?'Link broken.':'No link broken.')+'</b> '+m.msg);
     };btns.appendChild(b);
   });
-  rs.onclick=function(){prog.broken=[];saveV(name,prog);Act.done(name,null);paint();};
+  rs.onclick=function(){prog.broken=[];saveV(name,prog);paint();};
   paint();
   Act.register(name,{solve:function(){M.forEach(function(m){if(m.breaks)document.getElementById('fo-'+m.id).click();});}});
 })();
