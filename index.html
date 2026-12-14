@@ -625,18 +625,32 @@ function showSaveWarning(show){ MCStore.warn(show, function(){ downloadBackup("u
 function blankHub(){
   return { history:[], seen:{}, cards:{known:{},again:{}}, flags:{}, lastExam:null, attempt:null };
 }
+/* Where a damaged hub record is copied, untouched, before the hub repairs
+   it, so nothing is ever thrown away for good. */
+var HUB_REPAIR_KEY = HUB_KEY + ".before-repair";
+/* Loads the hub's record through the same shape rules a backup restore uses
+   (MCStore.repairHubRecord in shared/storage-core.js). Older records simply
+   lack newer fields and load as they are. If any part is damaged (an exam
+   history that is not a list was enough to break the whole dashboard), the
+   good parts are kept, the damaged ones are set aside, the original is
+   copied to HUB_REPAIR_KEY, and the student is told. */
 function loadHub(){
-  try{
-    var raw = rawGet(HUB_KEY);
-    var h = raw ? Object.assign(blankHub(), JSON.parse(raw)) : blankHub();
-    /* Saved data from before flags existed has no `flags` key, and
-       Object.assign copies the stored value over the blank default when
-       the key IS present, so guard rather than assume shape. */
-    if(!h.flags || typeof h.flags !== "object") h.flags = {};
-    if(!h.cards || typeof h.cards !== "object") h.cards = {known:{}, again:{}};
-    return h;
+  var raw = rawGet(HUB_KEY), parsed;
+  if(!raw) return blankHub();
+  try{ parsed = JSON.parse(raw); }catch(e){ parsed = "unreadable"; }
+  var r = MCStore.repairHubRecord(parsed, blankHub());
+  if(r.dropped.length){
+    /* Save the repaired record straight away (so the message does not
+       repeat on every visit), but only once the untouched original is
+       safely copied: if that copy cannot be stored, the original stays
+       where it is and only this visit's copy in memory is repaired. */
+    if(rawSet(HUB_REPAIR_KEY, raw)) rawSet(HUB_KEY, JSON.stringify(r.record));
+    try{ console.warn("Hub record repaired; set aside: " + r.dropped.join(", ")); }catch(e){}
+    setTimeout(function(){
+      toast("Part of your hub record was damaged and has been set aside (" + r.dropped.join(", ") + "). Everything else is kept.");
+    }, 0);
   }
-  catch(e){ return blankHub(); }
+  return r.record;
 }
 function saveHub(){
   var ok = false;
@@ -807,26 +821,29 @@ var validateCompanionRaw = MCStore.validateCompanionRaw;
 function previewRow(topic, rawJson){
   if(rawJson === undefined) return null;
   var v = validateCompanionRaw(rawJson);
-  if(!v.ok) return { unreadable:true };
+  if(!v.ok) return { unreadable:true, problem:v.problem };
   var blank = {checks:{}, activities:{}, best:{}};
   var st = Object.assign(blank, v.state);
+  var cards = myCardCount(st);
   if(!topic.manifest){
     var keys = Object.keys(st.best);
     var p = keys.length ? Math.round(keys.reduce(function(s,k){return s+st.best[k];},0)/keys.length) : 0;
-    return { pct:p, done:keys.length, total:keys.length, quizOnly:true };
+    return { pct:p, done:keys.length, total:keys.length, quizOnly:true, cards:cards };
   }
   var m = modulesFrom(topic, st);
-  return { pct:m.pct, done:m.done, total:m.total, quizOnly:false };
+  return { pct:m.pct, done:m.done, total:m.total, quizOnly:false, cards:cards };
 }
-function parseBackupFile(text){
-  var payload;
-  try{ payload = JSON.parse(text); }
-  catch(e){ return { ok:false, error:"That file isn't valid JSON — it may be damaged, or not a backup file at all." }; }
-  if(!isPlainObject(payload) || payload.kind !== "micro-hub-backup" || !isPlainObject(payload.companions)){
-    return { ok:false, error:"That file doesn't look like a backup made by this hub." };
-  }
-  return { ok:true, payload:payload };
-}
+/* How many flashcards the student made themselves in a companion. These
+   live only in that companion's saved progress, so a restore replaces them
+   along with everything else there; the preview shows both counts so a
+   student can see before loading if a backup would lose any. */
+function myCardCount(st){ return (st && Array.isArray(st.myCards)) ? st.myCards.length : 0; }
+function cardsText(n){ return n ? " · " + n + " own card" + (n===1?"":"s") : ""; }
+/* The version check, the hub-record check and the "is this a backup at all"
+   check live in shared/storage-core.js (MCStore.parseBackup). A file that
+   fails any of them is refused before the preview, so it can never be
+   written over good progress. */
+function parseBackupFile(text){ return MCStore.parseBackup(text); }
 /* True only when the file really carries the hub's own record. A
    companion's emergency backup has none: newer ones say hub:null, and
    older ones say hub:{} (an empty object). The hub's own backups always
@@ -862,6 +879,13 @@ function applyBackup(payload){
   });
   var newH = null;
   if(backupHasHub(payload)){
+    /* parseBackupFile() already refused a damaged hub record; this is the
+       last line of defense before anything is written. */
+    var hv = MCStore.validateHubRecord(payload.hub);
+    if(!hv.ok){
+      alert("Restore stopped: this backup's hub record is damaged (" + hv.problem + "). Nothing was changed.");
+      return { written:[], skipped:[], failed:"hub history" };
+    }
     newH = Object.assign(blankHub(), payload.hub);
     entries.push({ key:HUB_KEY, value:JSON.stringify(newH), id:"hub history" });
   }
@@ -1616,7 +1640,7 @@ function renderDash(){
       hist.appendChild(el("div",{class:"histrow"},[
         el("span",{class:"chip" + (a.pct>=80?" ok":a.pct>=60?" warn":" bad"), text:a.pct + "%"}),
         el("span",{class:"hd", text:(a.mode === "adaptive" ? "Adaptive review" : a.mode === "flagged" ? "Flagged questions" : "Practice exam") + " · " +
-          a.total + " questions · " + a.topics.map(function(t){ return HUB.byId[t] ? shortName(t) : t; }).join(", ")}),
+          a.total + " questions · " + (a.topics || []).map(function(t){ return HUB.byId[t] ? shortName(t) : t; }).join(", ")}),
         el("span",{class:"hs", text:fmtDate(a.ts)}),
         reviewable ? el("button",{class:"btn small", text:"Review", onclick:function(){ openAttempt(a); }}) : null
       ]));
@@ -2925,35 +2949,53 @@ function renderBackupPreview(host, payload){
   ]));
 
   var tb = el("table",{class:"tbl"});
-  tb.appendChild(el("tr",{},[el("th",{text:"Companion"}),el("th",{class:"num",text:"Currently on this device"}),el("th",{class:"num",text:"In this backup"})]));
+  tb.appendChild(el("tr",{},[el("th",{text:"Companion"}),el("th",{class:"num",text:"Currently on this device"}),
+    el("th",{class:"num",text:"In this backup"}),el("th",{text:"If you load it"})]));
   var knownIds = HUB.topics.map(function(t){ return t.id; });
   var backupIds = Object.keys(payload.companions);
+  var losesCards = [];
 
   HUB.topics.forEach(function(t){
     if(t.id === "hub") return;
     var live = progressFor(t);
-    var liveTxt = live.hasManifest ? live.pct+"%" : (Object.keys(live.state.best).length ? "quiz scores only" : "no progress");
+    var liveCards = myCardCount(live.state);
+    var liveTxt = (live.hasManifest ? live.pct+"%" : (Object.keys(live.state.best).length ? "quiz scores only" : "no progress")) + cardsText(liveCards);
     var row = previewRow(t, payload.companions[t.id]);
     var backTxt = row === null ? "not in this file"
-      : row.unreadable ? "unreadable"
-      : row.quizOnly ? "quiz scores only"
-      : row.pct + "%";
+      : row.unreadable ? "damaged"
+      : (row.quizOnly ? "quiz scores only" : row.pct + "%") + cardsText(row.cards);
+    var what = row === null ? "Kept as it is"
+      : row.unreadable ? "Kept as it is (the copy in this file is damaged: " + row.problem + ")"
+      : "Replaced";
+    if(row && !row.unreadable && liveCards > row.cards) losesCards.push(t.title + " (" + liveCards + " on this device, " + row.cards + " in the file)");
     tb.appendChild(el("tr",{},[
       el("td",{text:t.title}),
       el("td",{class:"num", text:liveTxt}),
-      el("td",{class:"num", text:backTxt, style: row ? "font-weight:650" : ""})
+      el("td",{class:"num", text:backTxt, style: row && !row.unreadable ? "font-weight:650" : ""}),
+      el("td",{text:what, style: what === "Replaced" ? "font-weight:650" : ""})
     ]));
   });
-  var liveExams = H.history.length;
   var hasHub = backupHasHub(payload);
-  var backExams = (hasHub && Array.isArray(payload.hub.history)) ? payload.hub.history.length : 0;
+  function hubText(h){
+    var ex = Array.isArray(h.history) ? h.history.length : 0;
+    var known = (h.cards && isPlainObject(h.cards.known)) ? Object.keys(h.cards.known).length : 0;
+    var fl = isPlainObject(h.flags) ? Object.keys(h.flags).length : 0;
+    return ex + " exam" + (ex===1?"":"s") + " · " + known + " card" + (known===1?"":"s") + " marked known · " + fl + " flagged";
+  }
   tb.appendChild(el("tr",{},[
-    el("td",{text:"Hub exam history"}),
-    el("td",{class:"num", text: liveExams + " exam" + (liveExams===1?"":"s")}),
-    el("td",{class:"num", text: hasHub ? backExams + " exam" + (backExams===1?"":"s") : "not in this file",
-      style: hasHub ? "font-weight:650" : ""})
+    el("td",{text:"Hub record (exam history, flashcard marks, flags, unfinished exam)"}),
+    el("td",{class:"num", text: hubText(H)}),
+    el("td",{class:"num", text: hasHub ? hubText(payload.hub) : "not in this file", style: hasHub ? "font-weight:650" : ""}),
+    el("td",{text: hasHub ? "Replaced" : "Kept as it is", style: hasHub ? "font-weight:650" : ""})
   ]));
-  host.appendChild(tb);
+  var wrapTb = el("div",{style:"overflow-x:auto"},[tb]);
+  host.appendChild(wrapTb);
+
+  if(losesCards.length){
+    host.appendChild(el("div",{class:"note bad", style:"margin-top:14px", text:
+      "Loading this file would remove flashcards you made yourself: " + losesCards.join("; ") +
+      ". Download a backup of this device first (button below) if you might want them back."}));
+  }
 
   var unknown = backupIds.filter(function(id){ return knownIds.indexOf(id) === -1; });
   if(unknown.length){
@@ -2964,8 +3006,9 @@ function renderBackupPreview(host, payload){
 
   host.appendChild(el("div",{class:"note warn", style:"margin-top:14px"},[
     el("div",{style:"font-weight:650;margin-bottom:3px", text:"Before you load this"}),
-    el("div",{text:"Only the companions and hub history shown above will be replaced. Anything else already on this device is left alone. " +
-      "If a row above shows this device with MORE progress than the backup, loading it will move that companion backwards."})
+    el("div",{text:"Only the rows marked \u201cReplaced\u201d will change. Anything else already on this device is left alone. " +
+      "If a row above shows this device with MORE progress than the backup, loading it will move that companion backwards. " +
+      "To be safe, download a backup of this device first: you can always load it again to undo."})
   ]));
 
   if(!hasHub){
@@ -2980,12 +3023,16 @@ function renderBackupPreview(host, payload){
     host.appendChild(actions);
     return;
   }
+  actions.appendChild(el("button",{class:"btn", text:"Download a backup of this device first", onclick:function(){
+    downloadBackup("before restore");
+    toast("Backup of this device downloaded. You can load it later to undo the restore.");
+  }}));
   actions.appendChild(el("button",{class:"btn danger", text:"Replace my progress with this backup", onclick:function(){
     var invalidIds = backupIds.filter(function(id){ return !validateCompanionRaw(payload.companions[id]).ok; });
     var msg = "This will overwrite the progress shown above on this device with what's in the backup file. This can't be undone. Continue?";
     if(invalidIds.length){
       msg = invalidIds.length + " compan" + (invalidIds.length===1?"y":"ies") + " in this file (" + invalidIds.join(", ") +
-        ") could not be read and will be left untouched rather than overwriting what's on this device. " + msg;
+        ") " + (invalidIds.length===1?"is":"are") + " damaged and will be left untouched rather than overwriting what's on this device. " + msg;
     }
     if(!confirm(msg)) return;
     applyBackup(payload);

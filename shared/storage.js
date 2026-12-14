@@ -21,9 +21,10 @@ var KEY='companion.'+(typeof TOPIC_ID!=='undefined'?TOPIC_ID:'default')+'.v1';
    of the completion rules, the quizzes, or any hub exam: they are a
    personal study aid only.
 
-   The hub has its own copy of MYCARD_LIMITS and cleanMyCards() (it
-   does not load this file). If you change a limit or a rule here,
-   change it in index.html too — see §9 and §14.10 of
+   The hub never shows or edits these cards; it only carries them inside
+   backup files. A restore refuses a companion whose myCards is not a list
+   (validateCompanionRaw in storage-core.js), and individual bad cards are
+   dropped here on the next load. See §9 and §14.10 of
    companion-architecture.md.
    ------------------------------------------------------------ */
 var MYCARD_LIMITS={front:120,back:300,count:200};

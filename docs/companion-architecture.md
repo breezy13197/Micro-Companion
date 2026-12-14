@@ -725,7 +725,7 @@ The `v1` suffix exists so a future breaking change to the state shape can bump t
 
 **The student's own flashcards (`state.myCards`).** A list of `{id, t, d, ts}`: a short unique `id`, the front `t`, the back `d` (the same field names as `CARDS`), and the time it was made. The rules, all enforced by `cleanMyCards()` in `storage.js`:
 
-- `id` must be 1–40 characters of letters, digits, `_` or `-`, and unique within the list. This is what lets the hub safely build its `my:<companion>:<id>` mark key from it (§14.10).
+- `id` must be 1–40 characters of letters, digits, `_` or `-`, and unique within the list. This keeps ids safe to use as keys if the hub ever shows own cards (§14.10).
 - Front: at most **120** characters. Back: at most **300**. At most **200** cards per companion. These are `MYCARD_LIMITS`.
 - Both sides must have text after trimming. Anything that doesn't fit (wrong type, bad id, empty side, duplicate id, over the count limit) is silently dropped, and over-long text is cut to the limit.
 
@@ -907,6 +907,16 @@ Because the manifest is now the single source of this structure rather than one 
 
 **Backup files** are tagged `micro-hub-backup`. A file from the biochemistry hub is rejected on purpose so the two courses cannot overwrite each other.
 
+**Checking a backup before it can replace anything.** One set of rules in `shared/storage-core.js` decides whether saved data is sound, and the preview, the restore and the hub's start-up all use it, so what the preview promises is exactly what gets written:
+- `MCStore.parseBackup(text)` reads the file. It refuses, with a message and before any preview, a file that is not a backup, a file whose `version` is newer than `BACKUP_VERSION` (a newer hub made it; this page cannot know what its new fields mean), and a file whose hub record fails `validateHubRecord()`. A file with no `version` is read as version 1. When the format changes, raise `BACKUP_VERSION` and teach `parseBackup` to read the older versions too.
+- `MCStore.validateHubRecord(h)` checks the hub record all or nothing: `history` a list of exams with number `ts` and `pct` (other fields checked only when present), `seen` `{id: {n, ok}}`, `cards` `{known, again}` objects, `flags` `{id: {topic, ts}}`, `attempt` null or an object. Missing fields are fine. A damaged hub record fails the whole file, because there is no partial way to restore it and it must never replace good history.
+- `MCStore.validateCompanionRaw(raw)` checks one companion: known fields must be objects (including `areaStats`), checkpoint answers whole numbers, quiz scores numbers, and `myCards` a list. A companion that fails does **not** fail the file: the preview marks it "damaged", says why, and the restore leaves this device's copy alone.
+- `applyBackup()` re-checks the hub record just before writing, and writes everything all-or-nothing (`MCStore.writeAll`).
+- At start-up the hub cannot refuse its own record, so `loadHub()` uses `MCStore.repairHubRecord()`: good entries are kept, damaged ones are dropped, the untouched original is copied to `hub.v1.before-repair` and then the repaired record is saved (only if that copy was stored), and the student is told once what was set aside. A sound record loads unchanged, with no message.
+- The preview has an "If you load it" column ("Replaced" or "Kept as it is"), shows own-card counts, warns when a restore would remove own cards, and offers **Download a backup of this device first**.
+
+Tests: `unit/backup-rules.test.js` (every rule, no browser) and `tests/backup-restore.spec.js` (the same cases through the real hub page).
+
 **Manifest file names use a dot, not an underscore.** The hub and each companion load `banks/<id>.manifest.js`. If the manifest is missing or misnamed, the hub shows a warning on the dashboard naming the file it expected, and that companion's exam questions stay locked.
 
 ### 14.6 Testing a manifest
@@ -929,7 +939,7 @@ The rule is simple and applied in one place students can't route around:
 - **A companion unlocks at exactly the progress-ring 100%** computed in §14.3 — no partial credit, no separate threshold to tune.
 - **A companion with no manifest is locked, not exempted.** Under the current architecture this case shouldn't arise in a working deployment at all — a companion without its manifest can't render its own page (§14.3) — but the gate still checks for it explicitly rather than assuming it can't happen, the same defensive posture the rest of this rule takes toward a stale or programmatically-set topic id.
 - **The hub's own bank (`hub.js`, §14.5) is never gated.** It belongs to no single companion — there is no companion-specific practice to route around by using it — so it stays available from the moment the hub loads.
-- **Flashcards are not gated.** A flashcard deck is retrieval practice, not a graded round standing in for a companion's own checkpoints, so restricting it would close no real loophole while making review needlessly harder. The same goes for the student's own cards (§14.10).
+- **Flashcards are not gated.** A flashcard deck is retrieval practice, not a graded round standing in for a companion's own checkpoints, so restricting it would close no real loophole while making review needlessly harder. The student's own cards are not gated either; they live only in their companion (§14.10).
 
 The check is enforced in the function that actually assembles a question pool for an exam (`poolFor()`), not only in the picker UI that lets a student choose companions. That's a deliberate second layer: the UI disables the checkbox for a locked companion and explains why, but even if a locked topic id ends up in the exam configuration some other way — a stale selection carried across a view change, a future feature that sets it programmatically — the pool-building step drops it regardless. A UI-only lock is the kind of thing this document's second correction already warned about: it looks like a rule ("the checkbox is disabled") while leaving a path around it un-checked. Anywhere else this project adds a way to configure and start an exam, route the topic list through this same gate rather than trusting the caller to have already filtered it.
 
@@ -970,29 +980,17 @@ If a future change needs the hub to write anything else into companion storage, 
 
 **What still isn't done here, on purpose.** Regression detection currently only looks at a companion's own quiz history (`state.areaStats`), not hub exam history — a student who aced an area on a companion quiz months ago but has since missed it on hub exams isn't caught by this signal, only by the ordinary recency-weighted blend hub history already contributes. Merging both sources' "most recent outcome" into one regression check would need each hub exam history entry to carry more than the `byArea` aggregate it does today — worth doing if regression turns out to matter for hub-exam-only evidence too, but not built speculatively ahead of that need.
 
-### 14.10 The student's own flashcards in the hub: read-only
+### 14.10 The student's own flashcards and the hub: backups only
 
-Students write cards inside a companion (§9, §7). The hub lets them **study** those cards but never creates, edits, or deletes one. §14.8 named flags as the single narrow exception to "the hub never writes to a companion's storage"; own cards are **not** a second exception — the hub only reads them. To change or remove a card, the student goes back to that companion's Flashcards page, and the hub says so on screen.
+Students write cards inside a companion (§9, §7). They are created, edited, studied and deleted **only there**. The hub does not show them, does not put them in its Flashcards deck, and never writes them. (An earlier version of this section described a hub "Your own cards" picker, a second copy of `cleanMyCards()` in `index.html`, and a `pruneOwnCardMarks()` clean-up. None of those were ever built. Showing own cards in the hub deck would be a separate feature decision.)
 
-**Where they appear.** In the hub's Flashcards view, below the course-card picker, a "Your own cards" box lists one row per companion that has at least one card ("Bacteria I — my cards, 2 cards"), each with a checkbox (on by default). Ticked rows are shuffled into the same deck as the course cards. A student's card is marked with a dashed edge and a tag reading "My card · Bacteria I". If there are none, the box explains how to make one. The deck's card count and the "Only cards I marked for review" button include them.
+The one place the hub meets them is **backup and restore**. A student's cards are stored inside each companion's saved data (`companion.<id>.v1`), so they are in the hub's backup file automatically, and a restore replaces them along with the rest of that companion's progress. What protects them (the full backup rules are in §14.5, under "Checking a backup"):
 
-**How the hub keeps them straight.** A student's card is filed under the id `my:<companionId>:<cardId>` in the hub's own `known`/`again` marks (`H.cards`). The `my:` prefix and the companion id mean it can never collide with a course card's id (`BAC1-CARD-01`), or with the same short id in another companion. These cards are **not** in a topic's `cards` list, so `flashMastered()` and the "Flashcards · N% mastered" figures on the dashboard still count course cards only.
+- `validateCompanionRaw()` in `shared/storage-core.js` refuses a companion whose `myCards`, if present, is not a list. A refused companion is shown as "damaged" in the preview, is left as it is on this device, and is named in the confirmation message. Individual bad cards inside a valid list are not refused; `cleanMyCards()` in `storage.js` drops them when the companion next loads.
+- The restore preview shows each companion's own-card count on this device and in the file ("62% · 2 own cards").
+- If loading the file would leave fewer own cards in a companion than this device has now, the preview warns in words before anything is replaced, and offers **Download a backup of this device first**.
 
-**A second copy of the cleaning rule — on purpose.** The hub does not load `storage.js`, so `index.html` carries its own `MYCARD_LIMITS` and `cleanMyCards()`. It has to, because the hub reads card text straight from storage, and that text can come from a backup file as well as from a companion page. If you change a limit or a rule in one place, **change both**. When this feature was built, both copies were run against the same 25 messy inputs (wrong types, bad ids, over-long text, duplicates, 250 cards) and produced identical output; if you ever edit one, repeat that comparison rather than assuming they still match.
-
-**Card text is never HTML.** Card text is written to the page with `textContent` (the hub's `el()` helper with the `text` option), never `innerHTML`. A card whose front is `<img src=x onerror=...>` shows those literal characters and nothing runs. The one place the hub uses `innerHTML` near this feature, `renderHelp()`, only contains fixed text.
-
-**Stale marks are cleaned up.** When a student deletes a card in a companion, any "known" or "review" mark the hub kept for it would be left behind and would inflate the "Marked known" count. `pruneOwnCardMarks()` runs when the Flashcards view opens and removes marks for cards that no longer exist. It deliberately **skips** a companion that isn't loaded in this hub, and one whose saved text can't be read at all, rather than guessing and deleting marks by mistake.
-
-**Backup and restore.** A student's cards are stored inside each companion's saved data, so they are in the backup file automatically and a restore replaces them along with that companion's progress. Three consequences are handled in `index.html`:
-
-- `validateCompanionRaw()` rejects a companion whose `myCards`, if present, is not a list. A rejected companion is skipped on restore and the existing data is left alone, the same rule as every other malformed field. Individual bad cards inside a valid list are not rejected; `cleanMyCards()` drops them on the next read.
-- The backup page and the restore preview each show a "Flashcards you wrote yourself" row.
-- The preview warns, in words, when loading a backup would **remove** cards that are on this device but not in the file ("This device has 2 flashcards you wrote, but this backup only has 1…"). This is the same silent-data-loss risk the rest of the restore preview exists to prevent, and a restore is a whole-companion replacement, so an old backup really would delete newer cards.
-
-**Residual risk, named.** If a companion is open in a second tab while the hub or the other tab changes the same companion's saved data, the tab holding the older in-memory `state` can overwrite the newer data on its next save. This is the same two-tab race §14.8 describes for flags, and no tab-coordination was built for it. It affects a card the student added in one tab and not yet saved from the other, which is rare and cheap to redo.
-
-**Testing it.** Beyond the §12 checklist: (1) in a companion, add cards, then open the hub and confirm they are listed and appear in a deck, tagged as the student's own; (2) delete one in the companion and confirm the hub no longer lists it and its "known" mark is gone; (3) download a backup, delete a card, load the backup, and confirm the card comes back; (4) build a backup with fewer cards than the device and confirm the preview warns before anything is replaced; (5) confirm the hub's own-card area has no edit, delete, or add controls.
+**Residual risk, named.** If a companion is open in a second tab while the hub restores a backup, the tab holding the older in-memory `state` can overwrite the restored data on its next save. This is the same two-tab race §14.8 describes for flags; no tab coordination was built for it.
 
 ### 14.11 Hub exams: saved, resumable, graded once
 

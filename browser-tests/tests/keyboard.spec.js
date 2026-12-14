@@ -220,6 +220,10 @@ test.describe('keyboard and screen-reader behavior', () => {
   }
 
   test('companion quiz: wrong answers, submit, remediation, and return — Tab and Shift+Tab only', async ({ page }) => {
+    // Hundreds of real Tab presses, each followed by a check of where focus
+    // is. A few seconds on a quiet machine, but WebKit on a busy one (all five
+    // browsers running at once) has taken over a minute, so allow 3 minutes.
+    test.slow();
     const problems = watch(page);
     await openCompanion(page, 'bacteria1');
     const quizKey = await page.evaluate(() => Object.keys(QUIZ_KEY_FOR_SECTION)[0]);
