@@ -325,10 +325,10 @@ var CASE = {
   confirm:[
     { id:'DET-01-C1', short:'Why Nocardia is less likely', m:'bacteria4+mycoses',
       sec:[['bacteria4.html','Bacteria IV'],['mycoses.html','Mycoses']],
-      stem:'Nocardia also forms branching filaments under the microscope. Which findings from her case make Nocardia less likely?',
+      stem:'Nocardia also forms branching filaments under the microscope. Which finding in her chart makes Nocardia less likely?',
       options:[
-        { t:'No soil exposure in her history, and no weakly acid-fast filaments on the stain', ok:true,
-          why:'Nocardia is acquired from soil by inhalation and is weakly acid-fast. Her history and stain both point away from it. These lower suspicion but do not exclude it, so tissue showing the organism is what settles the question.' },
+        { t:'No soil exposure in her history, since Nocardia is acquired from soil by inhalation', ok:true,
+          why:'Nocardia is acquired from soil by inhalation, and her chart records no soil exposure. It is also weakly acid-fast, so a negative modified acid-fast stain would lower suspicion further. Neither excludes it: tissue showing the organism is what settles the question.' },
         { t:'Growth in oxygen-rich lung tissue, since Nocardia is anaerobic',
           why:'Nocardia is aerobic. Its anaerobic look-alike is Actinomyces.' },
         { t:'No response to piperacillin-tazobactam, since Nocardia responds to penicillin G',
@@ -409,7 +409,7 @@ var CASE = {
       ] },
     { id:'DET-01-P2', short:'Why CMV stays on the list', m:'viruses3+mycoses',
       sec:[['viruses3.html','Viruses III · CMV and the transplant patient']],
-      stem:'Her CMV PCR was negative this time. Which feature of CMV keeps it on the list for her future fevers?',
+      stem:'Suppose a CMV PCR is negative during this admission. Which feature of CMV keeps it on the list for her future fevers?',
       options:[
         { t:'It stays latent and reactivates when cell-mediated immunity falls', ok:true,
           why:'A negative result today does not remove the latent virus. Further chemotherapy can let it reactivate.' },
@@ -672,7 +672,7 @@ function renderDebrief(){
   html+='<h3 style="font-size:1rem;margin-top:14px">Your trail</h3><p class="sub" style="margin-bottom:6px">&#10003; right first time &middot; &#8635; needed a retry, with a link back to the companion that teaches it.</p>'+
     '<div class="tablewrap"><table class="trail"><caption class="sr-only">Each question, whether it was right first time, and where to review it</caption><thead><tr><th scope="col"><span class="sr-only">Result</span></th><th scope="col">Step</th><th scope="col">Draws on</th><th scope="col">Review</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 
-  html+='<div class="chart" style="border-left-color:var(--ok)"><h3>The case in one line</h3><p>Neutropenia + fever that ignores a beta-lactam + lung nodules &rarr; think mold, and start mold-active treatment while the workup runs. Stains and PCR make bacteria and viruses less likely; tissue is what shows the organism. Septate, tree-branching hyphae invading vessels fit invasive aspergillosis, which is treated with voriconazole and prevented with a mold-active azole.</p></div>';
+  html+='<div class="chart" style="border-left-color:var(--ok)"><h3>The case in one line</h3><p>Neutropenia + fever that ignores a beta-lactam + lung nodules &rarr; think mold, and start mold-active treatment while the workup runs. Stains and PCR can make bacteria and viruses less likely; tissue is what shows the organism. Septate, tree-branching hyphae invading vessels fit invasive aspergillosis, which is treated with voriconazole and prevented with a mold-active azole.</p></div>';
   stage.innerHTML=html;
   var c=h('div',{'class':'controls'}), r=h('button',{type:'button','class':'btn ghost'},'Replay this case');
   r.onclick=function(){ S=freshState(); go(0); };
