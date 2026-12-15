@@ -324,15 +324,15 @@ var POOL = [
     "m": "bacteria2+bacteria3",
     "area": "Anaerobes, oxygen, and drug activity",
     "level": "application",
-    "stem": "A patient has an abdominal abscess containing anaerobic bacteria. Why is an aminoglycoside a poor single agent here?",
+    "stem": "A patient has an abdominal abscess containing anaerobic bacteria. Gentamicin alone would fail, whereas metronidazole would work. Which difference explains this?",
     "options": [
-      "Anaerobes lack the 30S ribosomal subunit",
-      "Anaerobes lack a peptidoglycan wall",
-      "Drug uptake into bacterial cells depends on oxygen",
-      "Anaerobes destroy the drug with beta-lactamases"
+      "Gentamicin targets the 50S subunit, which anaerobes lack, whereas metronidazole targets the 30S subunit",
+      "Gentamicin is destroyed by beta-lactamases, whereas metronidazole resists these enzymes",
+      "Gentamicin uptake depends on oxygen, whereas metronidazole is activated by reduction in anaerobes",
+      "Gentamicin blocks wall synthesis, which anaerobes do not need, whereas metronidazole blocks folate synthesis"
     ],
     "answer": 2,
-    "why": "Aminoglycosides bind the 30S subunit, but they enter bacterial cells by an oxygen-dependent process, so they fail where there is no oxygen. Anaerobes have 30S subunits and walls, and beta-lactamases do not inactivate aminoglycosides."
+    "why": "Gentamicin, an aminoglycoside, binds the 30S subunit, but it enters bacterial cells by an oxygen-dependent process, so it fails where there is no oxygen. Metronidazole is a prodrug that anaerobes activate by reduction, and the product damages their DNA. Anaerobes have both ribosomal subunits, and beta-lactamases do not inactivate aminoglycosides."
   },
   {
     "id": "HUB-011",
@@ -489,15 +489,15 @@ var POOL = [
     "m": "bacteria2+bacteria3",
     "area": "Toxins, toxoids, and antitoxins",
     "level": "concept",
-    "stem": "Diphtheria toxin and Pseudomonas exotoxin A both stop host protein synthesis. Which molecule do both modify?",
+    "stem": "Aminoglycosides, diphtheria toxin, and Pseudomonas exotoxin A all disrupt protein synthesis. Which comparison of the drugs and the toxins is correct?",
     "options": [
-      "The 30S ribosomal subunit",
-      "DNA gyrase",
-      "Elongation factor 2 (EF-2)",
-      "RNA polymerase"
+      "The drugs bind host EF-2, whereas the toxins bind the bacterial 30S subunit",
+      "The drugs bind the bacterial 50S subunit, whereas the toxins bind host RNA polymerase",
+      "The drugs bind the bacterial 30S subunit, whereas the toxins inactivate host EF-2",
+      "The drugs and the toxins both bind the bacterial 30S subunit"
     ],
     "answer": 2,
-    "why": "Both toxins ADP-ribosylate EF-2 in host cells. The 30S subunit and DNA gyrase are bacterial drug targets, and RNA polymerase is the rifampin target."
+    "why": "Aminoglycosides bind the 30S subunit of the bacterial ribosome and cause misreading of mRNA. Both toxins ADP-ribosylate elongation factor 2 (EF-2) in host cells, which stops host protein synthesis. The 50S subunit is the target of other antibacterial drugs, and bacterial RNA polymerase is the rifampin target."
   },
   {
     "id": "HUB-022",
@@ -606,18 +606,18 @@ var POOL = [
   },
   {
     "id": "HUB-029",
-    "m": "bacteria1+bacteria2+bacteria3",
+    "m": "bacteria2+bacteria3",
     "area": "Choosing a drug: targets and organisms",
     "level": "application",
-    "stem": "An adult over 50 has meningitis from a non-encapsulated organism that escapes the phagosome using listeriolysin. Which drug must be added because cephalosporins cannot substitute?",
+    "stem": "An adult over 50 has meningitis from a non-encapsulated organism that escapes the phagosome using listeriolysin. Ceftriaxone does not cover it. Which drug is added, and how does it act?",
     "options": [
-      "Ceftriaxone",
-      "Vancomycin",
-      "Rifampin",
-      "Ampicillin"
+      "Rifampin, which inhibits bacterial RNA polymerase",
+      "Azithromycin, which binds the 50S ribosomal subunit",
+      "Ciprofloxacin, which inhibits bacterial DNA gyrase",
+      "Ampicillin, which binds penicillin-binding proteins"
     ],
     "answer": 3,
-    "why": "This describes Listeria monocytogenes. Ampicillin is added to empiric meningitis therapy for newborns and for adults over 50 or immunocompromised, because cephalosporins do not cover Listeria."
+    "why": "This describes Listeria monocytogenes. Ampicillin is added to empiric meningitis therapy for newborns and for adults over 50 or immunocompromised, because cephalosporins do not cover Listeria. Like other beta-lactams, ampicillin binds penicillin-binding proteins and blocks peptidoglycan cross-linking. The other choices state true mechanisms, but those drugs are not the standard addition for Listeria."
   },
   {
     "id": "HUB-030",
@@ -776,7 +776,7 @@ var POOL = [
     "level": "application",
     "stem": "Influenza virions carry a polymerase that makes viral mRNA, whereas a herpesvirus uses a host enzyme in the nucleus. Which explanation fits?",
     "options": [
-      "Influenza has negative-sense RNA that host cells cannot copy into mRNA, whereas herpesvirus DNA can be transcribed by host RNA polymerase in the nucleus",
+      "Influenza has negative-sense RNA that host cells cannot copy, whereas host enzymes can transcribe herpesvirus DNA",
       "Influenza has double-stranded DNA that must be copied in the cytoplasm, whereas herpesvirus RNA is translated directly",
       "Influenza replicates in the nucleus without an envelope, whereas herpesvirus replicates in the cytoplasm",
       "Influenza carries reverse transcriptase to make DNA, whereas herpesvirus carries integrase"
@@ -794,7 +794,7 @@ var POOL = [
       "Poxvirus: a negative-sense RNA genome. Rotavirus: a single-stranded DNA genome",
       "Poxvirus: a positive-sense RNA genome that needs editing. Rotavirus: an envelope that blocks host enzymes",
       "Poxvirus: replication in the nucleus with host RNA polymerase. Rotavirus: a positive-sense RNA genome",
-      "Poxvirus: replication in the cytoplasm, out of reach of host RNA polymerase. Rotavirus: a double-stranded RNA genome that host enzymes cannot read"
+      "Poxvirus: replication in the cytoplasm. Rotavirus: a double-stranded RNA genome"
     ],
     "answer": 3,
     "why": "Poxviruses replicate in the cytoplasm, where host RNA polymerase is not available, so they carry a DNA-dependent RNA polymerase. Rotavirus carries a polymerase because host cells cannot make mRNA from double-stranded RNA."
@@ -848,16 +848,16 @@ var POOL = [
     "id": "HUB-045",
     "m": "viruses2+viruses3",
     "area": "Antiviral targets across viruses",
-    "level": "integration",
-    "stem": "Which pairing correctly places each influenza drug at its step of the replication cycle?",
+    "level": "application",
+    "stem": "A patient has influenza B. Baloxavir is expected to work, but amantadine is not. Which explanation fits?",
     "options": [
-      "Oseltamivir: uncoating. Baloxavir: release. Amantadine: mRNA synthesis",
-      "Amantadine: uncoating. Baloxavir: mRNA synthesis through cap-snatching. Oseltamivir: release",
-      "Amantadine: release. Baloxavir: uncoating. Oseltamivir: mRNA synthesis",
-      "Baloxavir: attachment. Amantadine: mRNA synthesis. Oseltamivir: uncoating"
+      "Baloxavir blocks neuraminidase on types A and B, whereas amantadine blocks hemagglutinin on type A",
+      "Baloxavir blocks cap-snatching in types A and B, whereas amantadine blocks the M2 channel of type A",
+      "Baloxavir blocks the M2 channel of types A and B, whereas amantadine blocks cap-snatching in type A",
+      "Baloxavir blocks uncoating of types A and B, whereas amantadine blocks release of type A"
     ],
     "answer": 1,
-    "why": "Amantadine blocks the M2 channel and prevents uncoating (stage 2), although it is no longer used for influenza. Baloxavir inhibits the cap-dependent endonuclease during mRNA synthesis (stage 5). Oseltamivir inhibits neuraminidase and blocks release (stage 8)."
+    "why": "Baloxavir inhibits the cap-dependent endonuclease (cap-snatching) and treats influenza A and B. Amantadine prevents uncoating by blocking the M2 channel of influenza A, so it does not cover influenza B, and it is no longer used for influenza. Neuraminidase, which the virus needs for release, is the target of oseltamivir."
   },
   {
     "id": "HUB-046",
@@ -868,7 +868,7 @@ var POOL = [
     "options": [
       "Sofosbuvir: reverse transcriptase. Entecavir: NS5B polymerase. Tenofovir: integrase",
       "Sofosbuvir: NS3/4A protease. Entecavir: HBV integrase. Tenofovir: reverse transcriptase",
-      "Sofosbuvir: HCV NS5B RNA polymerase. Entecavir: HBV polymerase (reverse transcriptase activity). Tenofovir: HIV reverse transcriptase",
+      "Sofosbuvir: NS5B polymerase. Entecavir: HBV polymerase. Tenofovir: reverse transcriptase",
       "Sofosbuvir: NS5A protein. Entecavir: HBV protease. Tenofovir: gp41"
     ],
     "answer": 2,
@@ -878,16 +878,16 @@ var POOL = [
     "id": "HUB-047",
     "m": "viruses2+viruses3+viruses5",
     "area": "Antiviral targets across viruses",
-    "level": "integration",
-    "stem": "Lenacapavir and letermovir are used for prevention. Which pairing of target and use is correct?",
+    "level": "application",
+    "stem": "One patient is a transplant recipient at high risk of CMV disease. Another does not have HIV and wants long-acting protection against it. Which preventive drug fits each patient?",
     "options": [
-      "Lenacapavir: terminase, to prevent CMV disease. Letermovir: capsid protein, as HIV PrEP",
-      "Lenacapavir: integrase, to treat HIV. Letermovir: terminase, to treat CMV",
-      "Lenacapavir: gp41, as passive immunization. Letermovir: protease, to prevent RSV",
-      "Lenacapavir: capsid protein, as HIV PrEP every 6 months. Letermovir: terminase, as CMV prophylaxis in transplant recipients"
+      "CMV prevention: lenacapavir. HIV prevention: letermovir",
+      "CMV prevention: letermovir. HIV prevention: enfuvirtide",
+      "CMV prevention: baloxavir. HIV prevention: lenacapavir",
+      "CMV prevention: letermovir. HIV prevention: lenacapavir"
     ],
     "answer": 3,
-    "why": "Lenacapavir binds the HIV capsid protein and is given every 6 months as PrEP. Letermovir inhibits the CMV terminase complex and prevents CMV disease in high-risk transplant recipients."
+    "why": "Letermovir inhibits the CMV terminase complex and prevents CMV disease in high-risk transplant recipients. Lenacapavir binds the HIV capsid protein and is injected every 6 months as PrEP. Enfuvirtide is a fusion inhibitor used to treat HIV, not to prevent it, and baloxavir treats influenza."
   },
   {
     "id": "HUB-048",
@@ -926,10 +926,10 @@ var POOL = [
     "level": "integration",
     "stem": "Abrysvo is given at 32 to 36 weeks of pregnancy, whereas MMR is not given during pregnancy. Which explanation fits?",
     "options": [
-      "Abrysvo is a live attenuated vaccine, whereas MMR is a killed vaccine",
-      "Abrysvo is given only after delivery, whereas MMR is given in the third trimester",
-      "Abrysvo is an mRNA vaccine that cannot reach the fetus, whereas MMR can",
-      "Abrysvo is a recombinant protein vaccine with no live virus, whereas MMR contains live attenuated viruses"
+      "Abrysvo contains live attenuated virus, whereas MMR contains killed viruses",
+      "Abrysvo contains killed whole virus, whereas MMR contains recombinant proteins",
+      "Abrysvo contains mRNA that cannot reach the fetus, whereas MMR contains viral proteins",
+      "Abrysvo contains recombinant protein, whereas MMR contains live attenuated viruses"
     ],
     "answer": 3,
     "why": "Abrysvo is a recombinant subunit vaccine, so there is no virus that can replicate. Maternal vaccination passes antibody to the infant. MMR contains live attenuated viruses, so a non-immune woman is vaccinated before pregnancy or after delivery."
@@ -957,12 +957,12 @@ var POOL = [
     "stem": "A community has 90% measles vaccine coverage, and a child with fever, rash, and Koplik spots attends a crowded clinic. Which statement is supported?",
     "options": [
       "Coverage exceeds the measles threshold, so outbreaks fade and infants are protected indirectly",
-      "Coverage is below the threshold of about 95%, so sustained spread is possible and infants too young for MMR remain at risk",
+      "Coverage is below the threshold of about 95%, so sustained spread is possible and infants are at risk",
       "Coverage is adequate, because the polio threshold of about 80% applies to measles",
       "Coverage has no bearing, because measles does not spread through the air"
     ],
     "answer": 1,
-    "why": "About 95% immunity is needed to stop sustained measles spread. Below that, each case can infect more than one person. Measles can remain infectious in the air for up to 2 hours, and infants and immunocompromised people are protected only when community immunity is high."
+    "why": "About 95% immunity is needed to stop sustained measles spread. Below that, each case can infect more than one person. Measles can remain infectious in the air for up to 2 hours. Infants too young for MMR and immunocompromised people are protected only when community immunity is high."
   },
   {
     "id": "HUB-053",
@@ -971,7 +971,7 @@ var POOL = [
     "level": "integration",
     "stem": "Why can oral poliovirus vaccine interrupt gut transmission better than inactivated vaccine, and what is its trade-off?",
     "options": [
-      "It is live and given by mouth, so it builds gut IgA as well as serum antibody, with a rare risk of vaccine-associated paralysis",
+      "It is live and given by mouth, so it builds gut IgA, with a rare risk of vaccine-associated paralysis",
       "It is killed and injected, so it builds serum IgG, with a risk of vaccine-associated paralysis",
       "It is a subunit vaccine that supplies pre-formed IgA, with a short duration of protection",
       "It is injected and builds serum antibody and gut IgA, with local pain as its trade-off"
@@ -986,13 +986,13 @@ var POOL = [
     "level": "concept",
     "stem": "An infant with severe combined immunodeficiency should not receive rotavirus vaccine, and MMR is avoided in severe immunocompromise. Which principle covers both?",
     "options": [
-      "Live-attenuated vaccines can cause disease when the immune system is impaired",
+      "Live vaccines can cause disease when immunity is impaired",
       "Killed vaccines can revert to virulence in infants",
       "Subunit vaccines replicate in immunocompromised patients",
       "Live vaccines give weaker protection than killed vaccines"
     ],
     "answer": 0,
-    "why": "The weakened virus in a live vaccine still replicates, so it can cause disease in a patient who cannot control it. Killed and subunit vaccines contain no replicating virus."
+    "why": "The weakened (attenuated) virus in a live vaccine still replicates, so it can cause disease in a patient who cannot control it. Killed and subunit vaccines contain no replicating virus."
   },
   {
     "id": "HUB-055",
@@ -1002,7 +1002,7 @@ var POOL = [
     "stem": "A bacterial prophage and a latent herpes simplex virus both persist without making progeny. Which comparison is correct?",
     "options": [
       "Both persist as circular DNA separate from the host chromosome",
-      "The prophage is integrated into the bacterial chromosome, whereas latent HSV DNA is circular and unintegrated in neurons",
+      "The prophage is integrated, whereas latent HSV DNA is circular and unintegrated",
       "The prophage is a circular episome, whereas latent HSV DNA is integrated into a chromosome",
       "Both persist as RNA copies in the cytoplasm"
     ],
@@ -1019,7 +1019,7 @@ var POOL = [
       "HSV: DNA integrated into the host genome. HBV: circular unintegrated DNA in neurons. HIV: cccDNA",
       "HSV: RNA in the cytoplasm. HBV: integrated DNA. HIV: cccDNA",
       "HSV: cccDNA in the hepatocyte nucleus. HBV: integrated DNA. HIV: circular DNA in neurons",
-      "HSV: circular unintegrated DNA in neurons. HBV: cccDNA in the hepatocyte nucleus. HIV: DNA integrated into the host genome"
+      "HSV: circular DNA in neurons. HBV: cccDNA in hepatocytes. HIV: DNA integrated into the host genome"
     ],
     "answer": 3,
     "why": "HSV latency is a circular episome in neurons, HBV persists as cccDNA in the hepatocyte nucleus, and HIV persists as integrated DNA. Current drugs do not remove any of these, so none of the three infections is cured by antivirals."
@@ -1031,10 +1031,10 @@ var POOL = [
     "level": "application",
     "stem": "CMV and HHV-6 both cause serious disease in transplant recipients receiving immunosuppression. Which explanation fits both?",
     "options": [
-      "Both are herpesviruses that remain latent and reactivate when cell-mediated immunity is impaired",
+      "Both are latent herpesviruses that reactivate when cell-mediated immunity falls",
       "Both are nonenveloped DNA viruses that integrate into host DNA",
       "Both lack a latent state, so replication continues at a low level",
-      "Both cause disease only when acquired as a new primary infection"
+      "Both are cleared after the first infection, so disease means a new exposure"
     ],
     "answer": 0,
     "why": "CMV and HHV-6 are herpesviruses. They persist after the first infection and reactivate when immunity falls, as with immunosuppressive drugs or corticosteroids."
@@ -1198,7 +1198,7 @@ var POOL = [
     "options": [
       "Rabies: bloodstream viremia. Poliovirus: peripheral nerves from the gut. Dengue: the local bite site",
       "Rabies: lymph, then liver. Poliovirus: skin. Dengue: along nerves",
-      "Rabies: along peripheral nerves. Poliovirus: lymphatic tissue and blood, then the nervous system in a small fraction. Dengue: viremia through the bloodstream",
+      "Rabies: along peripheral nerves. Poliovirus: lymphatic tissue and blood, then nervous system. Dengue: viremia",
       "Rabies: along peripheral nerves. Poliovirus: confined to the gut epithelium. Dengue: viremia through the bloodstream"
     ],
     "answer": 2,
@@ -1212,9 +1212,9 @@ var POOL = [
     "stem": "Which pairing of virus and pregnancy-related concern is correct?",
     "options": [
       "Rubella: fetal anemia and hydrops. Parvovirus B19: congenital malformations. HEV: infant skin lesions",
-      "Rubella: malformations in the first trimester. Parvovirus B19: maternal rash only. HEV: mild illness in pregnancy",
-      "Rubella: fetal anemia and hydrops. Parvovirus B19: malformations. HEV: high maternal mortality in the third trimester",
-      "Rubella: malformations, greatest in the first trimester. Parvovirus B19: fetal anemia and hydrops. HEV: high maternal mortality in the third trimester"
+      "Rubella: congenital malformations. Parvovirus B19: maternal rash without fetal effects. HEV: mild maternal illness",
+      "Rubella: fetal anemia and hydrops. Parvovirus B19: congenital malformations. HEV: high maternal mortality",
+      "Rubella: congenital malformations. Parvovirus B19: fetal anemia and hydrops. HEV: high maternal mortality"
     ],
     "answer": 3,
     "why": "Rubella causes congenital rubella syndrome, with the worst damage in the first trimester. B19 infects fetal erythroid precursors, causing anemia that can progress to hydrops. HEV reaches up to about 20 to 25% mortality in third-trimester pregnancy."
@@ -1226,10 +1226,10 @@ var POOL = [
     "level": "integration",
     "stem": "Which pairing of perinatal infection and prevention or management is correct?",
     "options": [
-      "HBV: antiretroviral therapy. HIV: vaccine within 24 hours. Neonatal HSV: oral valacyclovir at home",
-      "HBV: vaccine within 24 hours, or vaccine and HBIG within 12 hours if the mother is HBsAg-positive. HIV: antiretroviral therapy, plus scheduled cesarean at 38 weeks if HIV RNA is above 1,000 copies/mL or unknown. Neonatal HSV: IV acyclovir started immediately",
-      "HBV: scheduled cesarean at 38 weeks. HIV: HBIG. Neonatal HSV: observation until lesions appear",
-      "HBV: vaccine at 6 months. HIV: no therapy because the mother is treated. Neonatal HSV: IV acyclovir after culture results"
+      "HBV: antiretroviral therapy. HIV: birth-dose vaccine, plus HBIG if the mother has a high viral load. Neonatal HSV: oral valacyclovir at home",
+      "HBV: birth-dose vaccine, plus HBIG if the mother is HBsAg-positive. HIV: antiretroviral therapy. Neonatal HSV: immediate IV acyclovir",
+      "HBV: scheduled cesarean at 38 weeks. HIV: HBIG within 12 hours of birth. Neonatal HSV: observation until skin lesions appear",
+      "HBV: first vaccine dose at 6 months. HIV: no infant therapy if the mother is treated. Neonatal HSV: IV acyclovir after culture results"
     ],
     "answer": 1,
     "why": "HBV is prevented with a birth-dose vaccine within 24 hours. When the mother is HBsAg-positive, CDC recommends the vaccine and HBIG within 12 hours. HIV prevention uses antiretroviral therapy, and a scheduled cesarean at 38 weeks is recommended when HIV RNA is above 1,000 copies/mL or unknown. Neonatal herpes is an emergency, and IV acyclovir starts immediately."
@@ -1241,7 +1241,7 @@ var POOL = [
     "level": "application",
     "stem": "Which statement correctly describes adenovirus, both as a wild-type virus and as a gene-therapy vector?",
     "options": [
-      "Wild-type adenovirus is nonenveloped dsDNA with a fiber at each vertex. As a vector it carries large genes, but its strong immune response limits repeat dosing",
+      "Wild-type adenovirus is nonenveloped dsDNA. As a vector it carries large genes but provokes a strong immune response",
       "Wild-type adenovirus is an enveloped RNA virus. As a vector it integrates into host DNA for long-lasting expression",
       "Wild-type adenovirus is nonenveloped ssDNA. As a vector it is not known to cause disease and has low immunogenicity",
       "Wild-type adenovirus is enveloped dsDNA with a tegument. As a vector it is used mainly outside the body"
@@ -1273,7 +1273,7 @@ var POOL = [
     "options": [
       "It is an mRNA vaccine that protects against Zaire and Sudan viruses",
       "It is a recombinant subunit vaccine with an adjuvant that protects against Sudan and Bundibugyo viruses",
-      "It is a live, attenuated viral vector vaccine carrying an Ebola glycoprotein gene, approved for Zaire ebolavirus and not for Sudan or Bundibugyo virus",
+      "It is a live viral vector vaccine carrying an Ebola glycoprotein gene, approved for Zaire ebolavirus",
       "It is a killed whole-virus vaccine approved for Zaire ebolavirus and Bundibugyo virus"
     ],
     "answer": 2,
@@ -1301,13 +1301,13 @@ var POOL = [
     "level": "application",
     "stem": "Inmazeb and Ebanga neutralize Zaire ebolavirus. Which mechanism from the immunity lecture do they use?",
     "options": [
-      "Binding the outer surface glycoprotein, which can block receptor binding and mark virions for clearance",
+      "Binding the surface glycoprotein, which can block receptor binding",
       "Entering infected cells to degrade the viral genome inside the capsid",
       "Cutting viral precursor proteins to leave immature particles",
       "Blocking viral DNA from joining the host chromosome"
     ],
     "answer": 0,
-    "why": "Both products are monoclonal antibodies that target the Ebola glycoprotein. Antibodies neutralize infectivity by binding outer surface proteins, and they do not act on the genome or enzymes inside the cell."
+    "why": "Both products are monoclonal antibodies that target the Ebola glycoprotein. Antibodies neutralize infectivity by binding outer surface proteins, which can block receptor binding and mark virions for clearance. They do not act on the genome or enzymes inside the cell."
   },
   {
     "id": "HUB-076",
@@ -1317,12 +1317,12 @@ var POOL = [
     "stem": "Which pairing of virus and pattern of spread is correct?",
     "options": [
       "RSV: viremia to the liver. Measles: confined to the airway. Zoster: spread through blood to many dermatomes",
-      "RSV: replication in the skin. Measles: local replication at the entry site. Zoster: viremia",
+      "RSV: replication in the skin after viremia. Measles: local replication at the entry site. Zoster: viremia after a new infection",
       "RSV: systemic spread through viremia. Measles: local infection. Zoster: a systemic primary infection",
-      "RSV: local infection of respiratory epithelium without viremia. Measles: respiratory tract, then blood and reticuloendothelial cells, then skin. Zoster: local reactivation in one dermatome"
+      "RSV: airway infection without viremia. Measles: airway, then blood, then skin. Zoster: reactivation in one dermatome"
     ],
     "answer": 3,
-    "why": "RSV can be severe in infants but stays in the airway, with no viremia. Measles spreads systemically and replicates a second time in reticuloendothelial cells. Zoster is reactivation of latent VZV in one dermatome."
+    "why": "RSV can be severe in infants but stays in the airway, with no viremia. Measles starts in the respiratory tract, spreads through blood, replicates a second time in reticuloendothelial cells, and then reaches the skin. Zoster is reactivation of latent VZV in one dermatome."
   },
   {
     "id": "HUB-077",
@@ -1346,10 +1346,10 @@ var POOL = [
     "level": "integration",
     "stem": "Why do missed doses of an antiretroviral regimen risk resistance, and why do drug combinations help?",
     "options": [
-      "HIV copies its genome with a proofreading polymerase, so resistance arises when the patient stops therapy",
-      "HIV copies its genome with an error-prone polymerase, so missed doses let resistant mutants multiply, and drugs from different classes make it harder for one mutant to escape",
-      "HIV integrates into host DNA, so resistance is inherited from the host cell",
-      "HIV mutates in the presence of a drug, so combination therapy prevents mutation"
+      "HIV copies its genome with a proofreading polymerase, so resistance comes from host genes, and combinations restore host defenses",
+      "HIV copies its genome with many errors, so resistant mutants multiply when drug levels fall, and one mutant rarely escapes several classes",
+      "HIV integrates into host DNA, so resistance is inherited from the host cell, and combinations remove the integrated DNA",
+      "HIV mutates in direct response to each drug, so resistance needs full drug levels, and combinations stop mutation"
     ],
     "answer": 1,
     "why": "HIV is one of the viruses with an error-prone polymerase, so mutants arise often. Incomplete drug exposure lets resistant mutants multiply. Drugs from different classes block different steps, so a single mutation is unlikely to defeat the whole regimen."
@@ -1793,16 +1793,16 @@ var POOL = [
     "id": "HUB-108",
     "m": "bacteria3+parasitology",
     "area": "Enteric infections and their control",
-    "level": "concept",
-    "stem": "Bloody diarrhea can come from bacteria or protozoa. Which organism invades the colon and can travel through portal blood to form a liver abscess?",
+    "level": "application",
+    "stem": "A patient has bloody diarrhea and later develops a liver abscess. Stool culture grows no Shigella, Salmonella, Campylobacter, or enterohemorrhagic E. coli. Which organism and route to the liver explain both findings?",
     "options": [
-      "Entamoeba histolytica",
-      "Shigella",
-      "Enterohemorrhagic E. coli (EHEC)",
-      "Giardia lamblia"
+      "Entamoeba histolytica, through portal blood after invading the colon",
+      "Entamoeba histolytica, through the bile duct after attaching to the duodenum",
+      "Giardia lamblia, through the bile duct after attaching to the duodenum",
+      "Cryptosporidium hominis, through portal blood after invading the colon"
     ],
     "answer": 0,
-    "why": "Entamoeba trophozoites invade the colon, forming flask-shaped ulcers, and reach the liver through portal blood. Shigella and EHEC cause bloody diarrhea through colonic invasion or Shiga toxin, not amebic liver abscess. Giardia attaches to the duodenum without invading and causes nonbloody diarrhea."
+    "why": "The negative culture makes the common bacterial causes of bloody diarrhea less likely. Entamoeba trophozoites invade the colon, forming flask-shaped ulcers, and reach the liver through portal blood. Giardia attaches to the duodenum without invading and causes nonbloody diarrhea. Cryptosporidium also does not invade deeper tissue, and it causes watery diarrhea."
   },
   {
     "id": "HUB-109",
