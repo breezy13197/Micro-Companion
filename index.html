@@ -965,6 +965,48 @@ function lockLine(status){
    ======================================================================== */
 function areaKey(topicId, area){ return topicId + "::" + area; }
 
+/* ---------------------------------------------- ANSWERED, MISSED, SKIPPED --
+   A question left blank (skipped, or not reached before the timer ran out)
+   still scores zero, exactly as before. But it is not evidence that the
+   student misunderstands that concept, so everything that reads an exam to
+   find WEAK areas counts only questions that were actually answered:
+   got = answered right, wrong = answered wrong, skipped = left blank.
+   `total` (got + wrong + skipped) is kept for the score.
+
+   tallyAttempt() is the one place this is counted, used by a just-graded
+   exam and by a past attempt reopened from History. `list` entries are
+   {q, topic, pick}; q may be null when a question has left the bank. */
+function tallyAttempt(list){
+  var out = { byArea:{}, byTopic:{}, correct:0, wrong:0, skipped:0 };
+  list.forEach(function(x){
+    if(!x.q) return;
+    var blank = (x.pick === null || x.pick === undefined);
+    var right = !blank && x.pick === x.q.answer;
+    var ak = areaKey(x.topic, x.q.area || "General");
+    var a = out.byArea[ak] || (out.byArea[ak] = {got:0, wrong:0, skipped:0, total:0, area:x.q.area || "General", topic:x.topic});
+    var t = out.byTopic[x.topic] || (out.byTopic[x.topic] = {got:0, wrong:0, skipped:0, total:0});
+    [a, t].forEach(function(b){ b.total++; if(blank) b.skipped++; else if(right) b.got++; else b.wrong++; });
+    if(blank) out.skipped++; else if(right) out.correct++; else out.wrong++;
+  });
+  return out;
+}
+/* How many questions in one stored area were left blank. Newer history
+   entries store it (byArea[k].skipped). Entries saved before that still
+   kept every question and pick, so the blanks are counted from those;
+   an entry with neither has nothing to go on and counts none. */
+function storedSkipped(a, k){
+  var b = a.byArea[k];
+  if(typeof b.skipped === "number") return b.skipped;
+  if(!Array.isArray(a.items)) return 0;
+  var n = 0;
+  a.items.forEach(function(rec){
+    if(rec.pick !== null && rec.pick !== undefined) return;
+    var q = findQuestion(rec.topic, rec.id);
+    if(q && areaKey(rec.topic, q.area || "General") === k) n++;
+  });
+  return n;
+}
+
 function weaknessMap(){
   var W = {};   /* key -> {topic, area, score, why[], asked, right, practiced, status} */
   function ensure(tid, area){
@@ -985,10 +1027,13 @@ function weaknessMap(){
     Object.keys(a.byArea || {}).forEach(function(k){
       var b = a.byArea[k];
       var e = W[k]; if(!e) return;
-      e.asked += b.total; e.right += b.got;
-      var miss = 1 - (b.got / Math.max(1,b.total));
-      e.parts.push({ w: 1.6 * recency * Math.min(1, b.total/3 + .4), v: miss });
-      if(miss > 0) e.why.push("missed " + (b.total-b.got) + " of " + b.total + " here in a hub exam");
+      /* Only answered questions are evidence; a blank is not a miss. */
+      var answered = b.total - storedSkipped(a, k);
+      if(answered <= 0) return;
+      e.asked += answered; e.right += b.got;
+      var miss = 1 - (b.got / answered);
+      e.parts.push({ w: 1.6 * recency * Math.min(1, answered/3 + .4), v: miss });
+      if(miss > 0) e.why.push("answered " + (answered-b.got) + " of " + answered + " incorrectly here in a hub exam");
     });
   });
 
@@ -1639,7 +1684,7 @@ function renderDash(){
       var reviewable = !!(a.items && a.items.length);
       hist.appendChild(el("div",{class:"histrow"},[
         el("span",{class:"chip" + (a.pct>=80?" ok":a.pct>=60?" warn":" bad"), text:a.pct + "%"}),
-        el("span",{class:"hd", text:(a.mode === "adaptive" ? "Adaptive review" : a.mode === "flagged" ? "Flagged questions" : "Practice exam") + " · " +
+        el("span",{class:"hd", text:attemptLabel(a) + " · " +
           a.total + " questions · " + (a.topics || []).map(function(t){ return HUB.byId[t] ? shortName(t) : t; }).join(", ")}),
         el("span",{class:"hs", text:fmtDate(a.ts)}),
         reviewable ? el("button",{class:"btn small", text:"Review", onclick:function(){ openAttempt(a); }}) : null
@@ -2089,7 +2134,7 @@ function isPerm(a, n){
 function loadSavedExam(){
   var a = H.attempt;
   if(!a || typeof a !== "object" || !Array.isArray(a.items) || !a.items.length) return null;
-  if(["normal","adaptive","flagged"].indexOf(a.mode) === -1) return null;
+  if(["normal","adaptive","flagged","unanswered"].indexOf(a.mode) === -1) return null;
   if(!Array.isArray(a.picks) || a.picks.length !== a.items.length) return null;
   if(!Array.isArray(a.orders) || a.orders.length !== a.items.length) return null;
   if(!Array.isArray(a.flags) || a.flags.length !== a.items.length) return null;
@@ -2215,7 +2260,7 @@ function renderExam(focusKey){
 
   var top = el("div",{class:"examtop"});
   top.appendChild(el("div",{},[
-    el("div",{class:"et", text: EXAM.mode === "adaptive" ? "Adaptive review" : EXAM.mode === "flagged" ? "Flagged questions" : "Practice exam"}),
+    el("div",{class:"et", text: attemptLabel({mode:EXAM.mode})}),
     el("div",{class:"en", text:"Question " + (EXAM.i+1) + " of " + EXAM.items.length})
   ]));
   var answered = EXAM.picks.filter(function(p){ return p !== null; }).length;
@@ -2301,19 +2346,18 @@ function gradeExam(auto){
   EXAM.stop();
   H.attempt = null;
 
-  var byArea = {}, byTopic = {}, correct = 0, rows = [];
+  var tally = tallyAttempt(EXAM.items.map(function(it, i){ return { q:it.q, topic:it.topic, pick:EXAM.picks[i] }; }));
+  var byArea = tally.byArea, byTopic = tally.byTopic, correct = tally.correct, rows = [];
   EXAM.items.forEach(function(it, i){
-    var q = it.q, right = (EXAM.picks[i] === q.answer);
-    if(right) correct++;
-    var ak = areaKey(it.topic, q.area || "General");
-    if(!byArea[ak]) byArea[ak] = {got:0, total:0, area:q.area || "General", topic:it.topic};
-    byArea[ak].total++; if(right) byArea[ak].got++;
-    if(!byTopic[it.topic]) byTopic[it.topic] = {got:0, total:0};
-    byTopic[it.topic].total++; if(right) byTopic[it.topic].got++;
-    rows.push({item:it, right:right, pick:EXAM.picks[i], flag:EXAM.flags[i]});
-    var s = H.seen[q.id] || {n:0, ok:0};
-    s.n++; if(right) s.ok++;
-    H.seen[q.id] = s;
+    var q = it.q, pick = EXAM.picks[i], right = (pick === q.answer);
+    rows.push({item:it, right:right, pick:pick, flag:EXAM.flags[i]});
+    /* A blank question is not counted as seen, so "prefer questions I have
+       seen least" keeps offering it: the student never actually tried it. */
+    if(pick !== null){
+      var s = H.seen[q.id] || {n:0, ok:0};
+      s.n++; if(right) s.ok++;
+      H.seen[q.id] = s;
+    }
     /* A flag raised during the exam becomes a lasting one, so it turns up
        in the Flagged questions list alongside anything flagged inside a
        companion — not just in this one attempt's review. */
@@ -2329,7 +2373,10 @@ function gradeExam(auto){
        EXAMSETUP. Reading it here breaks the moment a round doesn't come
        from that one screen; reading it from EXAM.items itself can't. */
     total:EXAM.items.length, topics:Object.keys(byTopic),
-    byArea: Object.keys(byArea).reduce(function(o,k){ o[k] = {got:byArea[k].got, total:byArea[k].total}; return o; }, {}),
+    byArea: Object.keys(byArea).reduce(function(o,k){ o[k] = {got:byArea[k].got, total:byArea[k].total, skipped:byArea[k].skipped}; return o; }, {}),
+    /* Kept separately so History can say "2 skipped" or "2 not answered
+       before time ran out" instead of folding them into the misses. */
+    unanswered:tally.skipped, timedOut:!!auto,
     /* The questions themselves, so this attempt stays re-readable in the
        History tab. Only ids and the student's picks are stored — never the
        question text, which is looked up from the banks at read time so an
@@ -2341,16 +2388,18 @@ function gradeExam(auto){
     }) });
   if(H.history.length > 60) H.history = H.history.slice(-60);
   saveHub();
-  renderResults(score, correct, byArea, byTopic, rows, auto);
+  renderResults(score, tally, rows, auto);
 }
 
-function renderResults(score, correct, byArea, byTopic, rows, auto){
+function renderResults(score, tally, rows, auto){
+  var correct = tally.correct, byArea = tally.byArea, byTopic = tally.byTopic;
   var M = $("main"); M.innerHTML = "";
   setTimeout(function(){ MCA11y.focusHeading(M); }, 0);
   var hero = el("div",{class:"scorehero"});
   hero.appendChild(el("div",{},[ el("div",{class:"big", text:score + "%"}) ]));
   hero.appendChild(el("div",{style:"flex:1 1 280px"},[
     el("h2",{text: correct + " of " + rows.length + " correct" + (auto ? " — time ran out" : "")}),
+    el("p",{class:"outcome", text: outcomeLine(tally.wrong, tally.skipped, auto) + "."}),
     el("p",{text:
       score >= 88 ? "Strong across the board. Push into the areas you have met least."
       : score >= 63 ? "A solid base with clear gaps. The breakdown below shows where."
@@ -2370,15 +2419,15 @@ function renderResults(score, correct, byArea, byTopic, rows, auto){
 
   /* by area */
   M.appendChild(el("div",{class:"secthead"},[el("h2",{text:"By content area"}),
-    el("span",{class:"hint", text:"This is what the adaptive round reads next time."})]));
+    el("span",{class:"hint", text:"This is what the adaptive round reads next time. Questions left blank are not counted as misses."})]));
   var c2 = el("div",{class:"card pad"});
   var bd2 = el("div",{class:"bd"});
   var weakAreas = [];
   Object.keys(byArea).forEach(function(k){
-    var b = byArea[k], p = pct(b.got, b.total);
-    if(p < 100) weakAreas.push(b);
-    bd2.appendChild(bdRow(b.area + "  ·  " + (HUB.byId[b.topic] ? HUB.byId[b.topic].title.split(":")[0] : b.topic),
-      p, b.got, b.total, null));
+    var b = byArea[k];
+    /* Only an area with a wrong ANSWER is sent back for review. */
+    if(b.wrong > 0) weakAreas.push(b);
+    bd2.appendChild(areaRow(b, auto));
   });
   c2.appendChild(bd2);
   if(weakAreas.length){
@@ -2424,7 +2473,7 @@ function renderResults(score, correct, byArea, byTopic, rows, auto){
   /* review */
   M.appendChild(el("div",{class:"secthead"},[el("h2",{text:"Every question, with the reasoning"})]));
   var c3 = el("div",{class:"card pad"});
-  c3.appendChild(reviewListEl(rows)); M.appendChild(c3);
+  c3.appendChild(reviewListEl(rows, auto)); M.appendChild(c3);
 
   var act = el("div",{class:"actions", style:"margin-top:20px"});
   if(weakAreas.length){
@@ -2433,6 +2482,12 @@ function renderResults(score, correct, byArea, byTopic, rows, auto){
         EXAMSETUP.count = Math.max(8, Math.min(20, weakAreas.length * 4));
         setView("adaptive");
       }}));
+  }
+  var blanks = rows.filter(function(r){ return r.pick === null || r.pick === undefined; });
+  if(blanks.length){
+    act.appendChild(el("button",{class:"btn" + (weakAreas.length ? "" : " primary"),
+      text:"Try the " + blanks.length + " question" + (blanks.length===1?"":"s") + " you didn't answer",
+      onclick:function(){ startUnansweredPractice(blanks.map(function(r){ return { id:r.item.q.id, topic:r.item.topic }; })); }}));
   }
   act.appendChild(el("button",{class:"btn", text:"Build another exam", onclick:function(){ setView("exam"); }}));
   act.appendChild(el("button",{class:"btn", text:"Back to dashboard", onclick:function(){ setView("dash"); }}));
@@ -2446,7 +2501,7 @@ function renderResults(score, correct, byArea, byTopic, rows, auto){
    placeholder rather than crashing — that happens when a past attempt
    references a question later edited out of a bank, or a companion that
    is not currently loaded on this page. */
-function reviewListEl(rows){
+function reviewListEl(rows, timedOut){
   var rev = el("div",{class:"review"});
   rows.forEach(function(r, i){
     var q = r.item.q;
@@ -2461,9 +2516,11 @@ function reviewListEl(rows){
       rev.appendChild(gone);
       return;
     }
-    var box = el("div",{class:"rev", style:"border-left:4px solid " + (r.right ? "var(--moss)" : "var(--rose)")});
+    var blank = (r.pick === null || r.pick === undefined);
+    var box = el("div",{class:"rev", style:"border-left:4px solid " + (r.right ? "var(--moss)" : blank ? "var(--amber)" : "var(--rose)")});
     var meta = [
-      el("span",{class:"chip" + (r.right?" ok":" bad"), text: r.right ? "Correct" : "Missed"}),
+      el("span",{class:"chip" + (r.right ? " ok" : blank ? " warn" : " bad"),
+        text: r.right ? "Correct" : blank ? (timedOut ? "Not answered (time ran out)" : "Skipped") : "Missed"}),
       el("span",{class:"chip", text:"Q" + (i+1)}),
       el("span",{class:"chip", text: q.area || "General"}),
       el("span",{class:"chip", text: q.id})
@@ -2479,9 +2536,10 @@ function reviewListEl(rows){
     };
     box.appendChild(fbtn);
     box.appendChild(el("div",{class:"rstem", text:q.stem}));
-    if(!r.right){
-      box.appendChild(el("div",{class:"ra no", text:"You chose: " +
-        (r.pick === null || r.pick === undefined ? "nothing" : q.options[r.pick])}));
+    if(blank){
+      box.appendChild(el("div",{class:"ra no", text:"You did not answer this one."}));
+    }else if(!r.right){
+      box.appendChild(el("div",{class:"ra no", text:"You chose: " + q.options[r.pick]}));
     }
     box.appendChild(el("div",{class:"ra yes", text:"Correct answer: " + q.options[q.answer]}));
     box.appendChild(el("div",{class:"why", text:q.why}));
@@ -2489,14 +2547,38 @@ function reviewListEl(rows){
   });
   return rev;
 }
-function bdRow(name, p, got, total, color){
+function bdRow(name, p, got, total, color, note){
   var col = color || (p === 100 ? "var(--moss)" : p >= 50 ? "var(--amber)" : "var(--rose)");
   var state = p === 100 ? "Strong" : p >= 50 ? "Developing" : "Needs review";
   return el("div",{class:"bdrow"},[
     el("span",{class:"bdname", text:name}),
     el("span",{class:"bdbar"},[ el("i",{style:"width:" + p + "%;background:" + col}) ]),
-    el("span",{class:"bdstate", text: state + " · " + got + "/" + total})
+    el("span",{class:"bdstate", text: state + " · " + got + "/" + total + (note ? " · " + note : "")})
   ]);
+}
+/* One content-area row. The bar and the Strong/Developing/Needs review
+   label come from the questions ANSWERED in that area; blanks are listed
+   beside it ("1 skipped") instead of being shown as misses. An area where
+   nothing was answered says so rather than claiming "Needs review". */
+function areaRow(b, timedOut){
+  var name = b.area + "  ·  " + (HUB.byId[b.topic] ? HUB.byId[b.topic].title.split(":")[0] : b.topic);
+  var answered = b.total - (b.skipped || 0);
+  var blankWord = timedOut ? "not answered" : "skipped";
+  if(answered <= 0){
+    return el("div",{class:"bdrow"},[
+      el("span",{class:"bdname", text:name}),
+      el("span",{class:"bdbar"},[ el("i",{style:"width:0%"}) ]),
+      el("span",{class:"bdstate", text:"Not answered · " + b.skipped + " " + blankWord})
+    ]);
+  }
+  return bdRow(name, pct(b.got, answered), b.got, answered, null,
+    b.skipped ? b.skipped + " " + blankWord : "");
+}
+/* "3 answered incorrectly · 2 skipped", for the score headings. */
+function outcomeLine(wrong, blank, timedOut){
+  var parts = [wrong + " answered incorrectly"];
+  if(blank) parts.push(blank + (timedOut ? " not answered before time ran out" : " skipped"));
+  return parts.join(" · ");
 }
 
 /* ------------------------------------------------------------ FLASHCARDS - */
@@ -2695,9 +2777,15 @@ function renderFlagged(){
    student has already answered it in a graded quiz, so re-practicing it
    gives away nothing they have not already seen and completed. */
 function startFlaggedPractice(flags){
-  guardedStart(function(){ beginFlaggedPractice(flags); });
+  guardedStart(function(){ beginPracticeRound(flags, "flagged"); });
 }
-function beginFlaggedPractice(flags){
+/* The questions a student left blank in an exam they just finished, as a
+   short untimed round of their own (offered on the results page). They
+   were never answered, so they are practice, not a re-test of a miss. */
+function startUnansweredPractice(list){
+  guardedStart(function(){ beginPracticeRound(list, "unanswered"); });
+}
+function beginPracticeRound(flags, mode){
   var items = [];
   flags.forEach(function(f){
     var q = findQuestion(f.topic, f.id);
@@ -2710,7 +2798,7 @@ function beginFlaggedPractice(flags){
   EXAM.flags = EXAM.items.map(function(){ return false; });
   EXAM.orders = EXAM.items.map(function(x){ return shuffle(x.q.options.map(function(_,i){ return i; })); });
   EXAM.i = 0;
-  EXAM.mode = "flagged";
+  EXAM.mode = mode;
   EXAM.live = true;
   EXAM.endsAt = null;
   if(EXAM.tick){ clearInterval(EXAM.tick); EXAM.tick = null; }
@@ -2719,7 +2807,8 @@ function beginFlaggedPractice(flags){
 
 /* ---------------------------------------------------------------- HISTORY - */
 function attemptLabel(a){
-  return (a.mode === "adaptive" ? "Adaptive review" : a.mode === "flagged" ? "Flagged questions" : "Practice exam");
+  return (a.mode === "adaptive" ? "Adaptive review" : a.mode === "flagged" ? "Flagged questions"
+    : a.mode === "unanswered" ? "Unanswered questions" : "Practice exam");
 }
 function renderHistory(){
   var M = shell(TITLES.history[0], TITLES.history[1]);
@@ -2786,27 +2875,22 @@ function renderHistory(){
    rationales come from the banks as they are NOW, so a corrected
    explanation shows its current wording. */
 function openAttempt(a){
-  var byArea = {}, byTopic = {}, correct = 0, rows = [], missing = 0;
-  a.items.forEach(function(rec){
+  var rows = [], missing = 0;
+  var list = a.items.map(function(rec){
     var q = findQuestion(rec.topic, rec.id);
     if(!q){
       missing++;
       rows.push({ item:{ q:null, id:rec.id, topic:rec.topic }, right:false, pick:rec.pick, flag:rec.flag });
-      return;
+    }else{
+      rows.push({ item:{ q:q, topic:rec.topic }, right:(rec.pick === q.answer), pick:rec.pick, flag:rec.flag });
     }
-    var right = (rec.pick === q.answer);
-    if(right) correct++;
-    var ak = areaKey(rec.topic, q.area || "General");
-    if(!byArea[ak]) byArea[ak] = {got:0, total:0, area:q.area || "General", topic:rec.topic};
-    byArea[ak].total++; if(right) byArea[ak].got++;
-    if(!byTopic[rec.topic]) byTopic[rec.topic] = {got:0, total:0};
-    byTopic[rec.topic].total++; if(right) byTopic[rec.topic].got++;
-    rows.push({ item:{ q:q, topic:rec.topic }, right:right, pick:rec.pick, flag:rec.flag });
+    return { q:q, topic:rec.topic, pick:rec.pick };
   });
-  renderPastAttempt(a, correct, byArea, byTopic, rows, missing);
+  renderPastAttempt(a, tallyAttempt(list), rows, missing);
 }
 
-function renderPastAttempt(a, correct, byArea, byTopic, rows, missing){
+function renderPastAttempt(a, tally, rows, missing){
+  var byArea = tally.byArea, byTopic = tally.byTopic;
   var M = $("main"); M.innerHTML = "";
   M.appendChild(el("div",{class:"actions", style:"margin-bottom:16px"},[
     el("button",{class:"btn", text:"← Back to history", onclick:function(){ setView("history"); }})
@@ -2816,6 +2900,7 @@ function renderPastAttempt(a, correct, byArea, byTopic, rows, missing){
   hero.appendChild(el("div",{},[ el("div",{class:"big", text:a.pct + "%"}) ]));
   hero.appendChild(el("div",{style:"flex:1 1 280px"},[
     el("h2",{text: attemptLabel(a) + " · " + a.correct + " of " + a.total + " correct"}),
+    el("p",{class:"outcome", text: outcomeLine(tally.wrong, tally.skipped, !!a.timedOut) + "."}),
     el("p",{text:"Taken " + fmtDate(a.ts) + ". The explanations below are the current ones from each question bank."})
   ]));
   M.appendChild(hero);
@@ -2843,17 +2928,16 @@ function renderPastAttempt(a, correct, byArea, byTopic, rows, missing){
     var c2 = el("div",{class:"card pad"});
     var bd2 = el("div",{class:"bd"});
     Object.keys(byArea).forEach(function(k){
-      var b = byArea[k], p = pct(b.got, b.total);
-      if(p < 100) weakAreas.push(b);
-      bd2.appendChild(bdRow(b.area + "  ·  " + (HUB.byId[b.topic] ? HUB.byId[b.topic].title.split(":")[0] : b.topic),
-        p, b.got, b.total, null));
+      var b = byArea[k];
+      if(b.wrong > 0) weakAreas.push(b);
+      bd2.appendChild(areaRow(b, !!a.timedOut));
     });
     c2.appendChild(bd2); M.appendChild(c2);
   }
 
   M.appendChild(el("div",{class:"secthead"},[el("h2",{text:"Every question, with the reasoning"})]));
   var c3 = el("div",{class:"card pad"});
-  c3.appendChild(reviewListEl(rows));
+  c3.appendChild(reviewListEl(rows, !!a.timedOut));
   M.appendChild(c3);
 
   var act = el("div",{class:"actions", style:"margin-top:20px"});
@@ -3055,6 +3139,7 @@ function renderHelp(){
   + '<h3 style="margin-top:22px">Building an exam</h3>'
   + '<p class="lead">Pick which companions to draw from, how many questions, and whether to run a clock. A timed paper submits itself when time runs out. Questions and their answer choices are reshuffled every time, so the same settings never produce the same paper twice.</p>'
   + '<p class="lead">The draw is random, but it is not a pure lottery: every concept area in the companions you picked gets one question before any area gets a second, so no topic is skipped by chance. If you ask for fewer questions than there are concept areas, the hub takes areas from each companion in turn, so every companion is represented before any one of them gets a second area. The setup screen tells you how many areas your exam covers. The remaining questions are filled in at random, favoring the areas with the fewest questions so far.</p>'
+  + '<p class="lead">A question you leave blank, or do not reach before a timed exam runs out, scores zero like a wrong answer. It is not treated as a sign that you misunderstand that topic, though: the results list it as skipped (or not answered), the adaptive review ignores it, and it is not counted as seen, so it comes up again. The results page also offers a short round of just the questions you did not answer.</p>'
   + '<h3 style="margin-top:22px">The adaptive review</h3>'
   + '<p class="lead">This builds a set aimed at your weak spots rather than a random one. It looks at how you answered each concept area: your answers in hub exams, and your answers to every quiz question inside the companions (module quizzes, mastery exams, and practice rounds). Areas with the largest gap get the most questions, and it prefers questions you have not met before. A section you simply have not studied yet is not counted as a weakness.</p>'
   + '<h3 style="margin-top:22px">The hub question bank</h3>'
