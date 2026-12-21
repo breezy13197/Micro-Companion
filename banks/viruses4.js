@@ -82,9 +82,9 @@ var CHECKPOINTS={
  },
  "k3b": {
   "options": [
-   "A cytotoxic T-cell response against virus-infected skin cells",
+   "A cytotoxic T-cell attack on infected skin cells",
    "A toxin released by the virus",
-   "Direct virus-induced lysis of skin cells alone",
+   "Direct lysis of skin cells by the virus acting alone",
    "Antibody that blocks blood flow to the skin"
   ],
   "answer": 0,
@@ -92,7 +92,7 @@ var CHECKPOINTS={
  },
  "k3c": {
   "options": [
-   "On the lining of the cheek inside the mouth",
+   "Inside the cheeks",
    "Behind the ears",
    "Under the nails",
    "On the palms and soles"
@@ -132,9 +132,9 @@ var CHECKPOINTS={
  },
  "k5a": {
   "options": [
-   "Nasopharynx and local nodes, then viremia, then skin and organs",
-   "Parotid glands, then testes, then meninges",
-   "Skin, then viremia, then nasopharynx",
+   "Nasopharynx, then blood, then skin and organs",
+   "Parotid glands, then blood, then testes and meninges",
+   "Skin, then blood, then nasopharynx",
    "Gut, then lymph nodes, then brain"
   ],
   "answer": 0,
@@ -162,17 +162,17 @@ var CHECKPOINTS={
  },
  "k6a": {
   "options": [
-   "Two doses, at 12–15 months and at 4–6 years",
-   "Two doses, at birth and at 6 months",
-   "Three doses, at 2, 4, and 6 months",
-   "One dose at 12 months"
+   "At 12–15 months and at 4–6 years",
+   "At birth and again at 6 months",
+   "At 2 months, 4 months, and 6 months",
+   "At 12 months, with no second dose"
   ],
   "answer": 0,
   "why": "MMR is given as two doses, at 12–15 months and again at 4–6 years."
  },
  "k6b": {
   "options": [
-   "During the second trimester",
+   "During pregnancy, if she is exposed to rubella",
    "During the first trimester",
    "Before pregnancy, or after delivery",
    "During the third trimester"
@@ -192,10 +192,10 @@ var CHECKPOINTS={
  },
  "k7a": {
   "options": [
-   "Erythroid precursors (erythroblasts) in the bone marrow",
-   "Mature red blood cells in the blood",
-   "Platelets",
-   "Hepatocytes"
+   "Erythroid precursors in the bone marrow",
+   "Mature red blood cells in the circulation",
+   "Platelets in the circulation",
+   "Hepatocytes in the liver"
   ],
   "answer": 0,
   "why": "B19 infects erythroblasts and halts red cell production. The anemia follows from that."
@@ -255,7 +255,7 @@ var CHECKPOINTS={
    "Cataracts and heart defects",
    "Fetal skin blisters",
    "Fetal parotitis",
-   "Fetal anemia that can progress to hydrops"
+   "Fetal anemia and hydrops"
   ],
   "answer": 3,
   "why": "B19 infects fetal erythroid precursors. The anemia can cause heart failure and edema (hydrops). Rubella, in contrast, causes malformations."
@@ -313,7 +313,7 @@ var CHECKPOINTS={
  "k11a": {
   "options": [
    "Its DNA genome is copied in the nucleus",
-   "Its RNA genome is translated directly as mRNA",
+   "Its RNA genome acts directly as mRNA",
    "A host RNA polymerase copies its genome",
    "A second virus supplies the polymerase"
   ],
@@ -332,13 +332,13 @@ var CHECKPOINTS={
  },
  "k11c": {
   "options": [
-   "Norovirus and rotavirus",
+   "Norovirus, rotavirus, and hepatitis A virus",
    "Poliovirus, coxsackievirus, and echovirus",
-   "HHV-6 and parvovirus B19",
+   "HHV-6, parvovirus B19, and rubella virus",
    "Measles, mumps, and rubella"
   ],
   "answer": 1,
-  "why": "The genus Enterovirus (family Picornaviridae) includes poliovirus, coxsackieviruses, and echoviruses. Norovirus and rotavirus are gastroenteritis viruses in other families."
+  "why": "The genus Enterovirus (family Picornaviridae) includes poliovirus, coxsackieviruses, and echoviruses. Hepatitis A virus is a picornavirus in a different genus. Norovirus and rotavirus are gastroenteritis viruses in other families."
  },
  "k12a": {
   "options": [
@@ -385,7 +385,7 @@ var CHECKPOINTS={
    "It became less common than rotavirus in children under 5",
    "It disappeared from children under 5",
    "It became limited to adults",
-   "It overtook rotavirus as a cause of gastroenteritis in children under 5"
+   "It overtook rotavirus in children under 5"
   ],
   "answer": 3,
   "why": "As rotavirus fell with vaccination, norovirus overtook it in U.S. children under 5."
@@ -404,7 +404,7 @@ var CHECKPOINTS={
   "options": [
    "Stomach lining cells",
    "Small-intestine lining cells",
-   "Colon lining cells",
+   "Large-intestine lining cells",
    "Intestinal nerve cells"
   ],
   "answer": 1,
@@ -425,7 +425,7 @@ var CHECKPOINTS={
    "Antibiotics",
    "An antiviral drug",
    "Oral rehydration solution",
-   "Anti-diarrheal drugs"
+   "Anti-motility drugs such as loperamide"
   ],
   "answer": 2,
   "why": "Oral rehydration solution is first-line. IV fluids are for severe dehydration, and antibiotics do not help a viral infection."
@@ -442,7 +442,7 @@ var CHECKPOINTS={
  },
  "k15b": {
   "options": [
-   "6 months",
+   "8 months 0 days",
    "6 weeks",
    "16 weeks",
    "14 weeks 6 days"
@@ -453,7 +453,7 @@ var CHECKPOINTS={
  "k15c": {
   "options": [
    "Breastfeeding",
-   "Mild cold",
+   "Mild upper respiratory infection",
    "Prematurity",
    "Prior intussusception"
   ],
@@ -545,7 +545,7 @@ var CHECKPOINTS={
    "It is released from the gut as a toxin that reaches nerves",
    "It crosses directly from the stomach into the brain",
    "It needs a second, airborne route of entry",
-   "It spreads through lymphatic tissue and blood to the nervous system"
+   "It spreads through lymphatic tissue and blood to neurons"
   ],
   "answer": 3,
   "why": "Gut entry does not guarantee gut-only disease. Poliovirus spreads through lymphatic tissue and blood, and in a small fraction reaches motor neurons."
@@ -990,12 +990,12 @@ var POOL=[
   "stem": "Which measles complication can appear years after the acute illness?",
   "options": [
    "Otitis media",
-   "Pneumonia",
-   "Subacute sclerosing panencephalitis (SSPE)",
+   "Acute disseminated encephalomyelitis",
+   "Subacute sclerosing panencephalitis",
    "Diarrhea"
   ],
   "answer": 2,
-  "why": "SSPE is a late, progressive brain disease that appears years after measles. Otitis media, diarrhea, and pneumonia occur during or soon after the illness."
+  "why": "Subacute sclerosing panencephalitis (SSPE) is a late, progressive brain disease that appears years after measles. Acute disseminated encephalomyelitis appears within weeks. Otitis media and diarrhea occur during or soon after the illness."
  },
  {
   "id": "V4-010",
@@ -1022,7 +1022,7 @@ var POOL=[
    "Give the child MMR",
    "Move the child to airborne isolation",
    "Give the pregnant woman MMR",
-   "Wait for measles test results"
+   "Wait for measles test results to return"
   ],
   "answer": 1,
   "why": "White spots inside the cheeks are Koplik spots, which point to measles. Airborne isolation comes first because it limits spread while testing is arranged. Exposed people are then reviewed for immunity and the timing of post-exposure options. MMR is not given in pregnancy."
@@ -1034,10 +1034,10 @@ var POOL=[
   "level": "concept",
   "stem": "Which set of sites can mumps involve in addition to the parotid glands?",
   "options": [
-   "Heart valves and thyroid",
+   "Heart valves, bone marrow, thyroid, and skin",
    "Skin, eyes, and inner ear",
    "Testes, ovaries, pancreas, and meninges",
-   "Liver, kidneys, and spleen"
+   "Liver, kidneys, lungs, and spleen"
   ],
   "answer": 2,
   "why": "After respiratory entry, mumps can reach the parotid glands, testes, ovaries, pancreas, and meninges."
@@ -1095,9 +1095,9 @@ var POOL=[
   "stem": "Which sequence describes the spread of rubella virus?",
   "options": [
    "Gut, then lymph nodes, then brain",
-   "Nasopharynx and local nodes, then viremia, then skin and organs",
-   "Parotid glands, then testes, then meninges",
-   "Skin, then viremia, then nasopharynx"
+   "Nasopharynx, then blood, then skin and organs",
+   "Parotid glands, then blood, then testes and meninges",
+   "Skin, then blood, then nasopharynx"
   ],
   "answer": 1,
   "why": "Rubella replicates in the nasopharynx and local lymph nodes, spreads in the blood, and then reaches the skin and other organs."
@@ -1109,7 +1109,7 @@ var POOL=[
   "level": "application",
   "stem": "A woman is infected with rubella in the first trimester. Which statement about the fetus is best supported?",
   "options": [
-   "The risk of harm is greatest, with profound damage",
+   "The risk of harm is greatest at this stage",
    "The risk of harm is the same at each stage",
    "Harm is limited to a temporary rash",
    "The placenta blocks the virus"
@@ -1137,12 +1137,12 @@ var POOL=[
   "m": "m2",
   "area": "MMR vaccination",
   "level": "concept",
-  "stem": "What is the standard MMR schedule in the lecture?",
+  "stem": "What is the standard MMR schedule?",
   "options": [
-   "Two doses, at birth and 1 month",
-   "One dose, at 12 months",
-   "Three doses, at 2, 4, and 6 months",
-   "Two doses, at 12–15 months and 4–6 years"
+   "At birth and again at 1 month",
+   "At 12 months, with no second dose",
+   "At 2 months, 4 months, and 6 months",
+   "At 12–15 months and at 4–6 years"
   ],
   "answer": 3,
   "why": "MMR is given as two doses, at 12–15 months and again at 4–6 years."
@@ -1199,13 +1199,13 @@ var POOL=[
   "level": "concept",
   "stem": "Which cell does parvovirus B19 infect to cause anemia?",
   "options": [
-   "Mature neutrophils",
-   "Platelets",
+   "Mature red blood cells in the circulation",
+   "Platelets in the circulation",
    "Erythroid precursors in the bone marrow",
-   "Hepatocytes"
+   "Hepatocytes in the liver"
   ],
   "answer": 2,
-  "why": "B19 infects erythroblasts, which stops red cell production."
+  "why": "B19 infects erythroblasts, the precursors of red blood cells, which stops red cell production. It does not infect mature red blood cells."
  },
  {
   "id": "V4-024",
@@ -1230,9 +1230,9 @@ var POOL=[
   "stem": "Which fetal sequence follows B19 infection of fetal erythroid precursors?",
   "options": [
    "Heart failure, then anemia, then edema",
-   "Fetal anemia, then heart failure, then edema (hydrops)",
+   "Anemia, then heart failure, then edema",
    "Cataracts, then deafness, then heart defects",
-   "Fetal edema, then anemia, then heart failure"
+   "Edema, then anemia, then heart failure"
   ],
   "answer": 1,
   "why": "B19 infects fetal erythroid precursors, causing anemia. The heart works harder, fails, and edema develops (hydrops)."
@@ -1274,8 +1274,8 @@ var POOL=[
   "level": "concept",
   "stem": "Which description matches roseola?",
   "options": [
-   "High fever for days, then a rash after the fever ends",
-   "Slapped-cheek rash with joint pain",
+   "High fever, then a rash after it ends",
+   "Slapped-cheek rash with later joint pain",
    "Rash first, then fever days later",
    "Parotid swelling with fever"
   ],
@@ -1395,7 +1395,7 @@ var POOL=[
   "stem": "For how long can norovirus be shed in stool?",
   "options": [
    "During vomiting",
-   "Until diarrhea stops",
+   "From the start to the end of diarrhea",
    "From before symptoms to weeks after",
    "From recovery to 2 days later"
   ],
@@ -1439,7 +1439,7 @@ var POOL=[
   "level": "concept",
   "stem": "Why does norovirus not need to carry a polymerase in its virion?",
   "options": [
-   "Its positive-sense RNA genome can act as mRNA",
+   "Its RNA genome can act as mRNA",
    "It uses the host cell’s RNA polymerase",
    "Its genome is DNA",
    "Its genome is double stranded"
@@ -1455,9 +1455,9 @@ var POOL=[
   "stem": "Why must rotavirus bring its own polymerase into the cell?",
   "options": [
    "Host ribosomes edit positive-sense RNA",
-   "Host enzymes cannot copy its DNA genome",
+   "Host enzymes cannot copy its single-stranded DNA",
    "Its envelope keeps out host enzymes",
-   "Host enzymes cannot transcribe double-stranded RNA"
+   "Host enzymes cannot read double-stranded RNA"
   ],
   "answer": 3,
   "why": "Host cells have no enzyme that makes mRNA from double-stranded RNA, so rotavirus brings its own polymerase to transcribe its 11 segments."
@@ -1497,11 +1497,11 @@ var POOL=[
   "m": "m4",
   "area": "Norovirus outbreaks",
   "level": "application",
-  "stem": "Several residents of a care home develop vomiting and diarrhea over 2 days. Which management step is supported by the lecture?",
+  "stem": "Several residents of a care home develop vomiting and diarrhea over 2 days, and norovirus is confirmed. Which management step is best?",
   "options": [
-   "Give supportive fluids and wash hands with soap and water",
+   "Give fluids and promote soap-and-water handwashing",
    "Give zinc for 10–14 days to the residents",
-   "Give antibiotics to the residents",
+   "Give antibiotics to the residents who have symptoms",
    "Give a norovirus vaccine to the residents"
   ],
   "answer": 0,
@@ -1531,8 +1531,8 @@ var POOL=[
   "options": [
    "Rotavirus has a positive-sense RNA genome",
    "Rotavirus has a DNA genome",
-   "Rotavirus has an envelope",
-   "Rotavirus has a double-stranded RNA genome in 11 segments"
+   "Rotavirus has a lipid envelope around its capsid",
+   "Rotavirus has a double-stranded RNA genome"
   ],
   "answer": 3,
   "why": "Rotavirus is a double-stranded RNA virus with 11 segments. Norovirus is positive-sense single-stranded RNA."
@@ -1619,9 +1619,9 @@ var POOL=[
   "level": "application",
   "stem": "A child with rotavirus has mild dehydration and is drinking. Which treatment fits first?",
   "options": [
-   "Antibiotics",
+   "Broad-spectrum antibiotics",
    "Oral rehydration solution",
-   "IV fluids",
+   "Intravenous isotonic fluids",
    "Zinc alone"
   ],
   "answer": 1,
@@ -1696,8 +1696,8 @@ var POOL=[
   "options": [
    "Give an injected form",
    "Give the first dose today",
-   "Give the 2-dose product",
-   "Withhold it, because it is a live vaccine"
+   "Give the 2-dose product instead",
+   "Withhold this live vaccine"
   ],
   "answer": 3,
   "why": "The infant is within the age limit, but both rotavirus vaccines contain live virus. Severe combined immunodeficiency (SCID) is a contraindication, because the vaccine virus can cause prolonged infection."
@@ -1859,7 +1859,7 @@ var POOL=[
   "level": "integration",
   "stem": "Which pairing matches a virus with its route to a distant organ?",
   "options": [
-   "Rotavirus: gut, blood, brain",
+   "Rotavirus: gastrointestinal tract, blood, brain",
    "Measles: respiratory tract, blood, skin",
    "Mumps: gut, blood, skin",
    "Norovirus: gut, blood, heart"
