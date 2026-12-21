@@ -462,7 +462,48 @@ function fcDeck(){
   if(fcMode==='review')return reviewCards().map(function(x){return x.card;});
   return fcMode==='mine'?(state.myCards||[]):CARDS;
 }
-function paintCard(){
+/* ------------------------------------------------------------
+   Flashcards for screen-reader and keyboard users
+   The card is one button. Its name always says which side is showing
+   (only that side: the answer is not in the accessibility tree until
+   the student reveals it), and a hidden live region announces each
+   flip and each move to a new card exactly once. Focus never moves:
+   after Next or Previous the keyboard stays on that button.
+   ------------------------------------------------------------ */
+var fcFrontFace=fcCard.querySelector('.fc-front'),fcBackFace=fcCard.querySelector('.fc-back');
+fcCard.removeAttribute('aria-label');
+var fcLive=document.createElement('div');
+fcLive.className='sr-only';fcLive.id='fcLive';
+fcLive.setAttribute('role','status');fcLive.setAttribute('aria-live','polite');fcLive.setAttribute('aria-atomic','true');
+(fcCard.closest('.fc-stage')||fcCard).insertAdjacentElement('afterend',fcLive);
+function fcAnnounce(text){
+  /* clear first, then set on the next tick, so the same words said twice
+     in a row (e.g. flipping back and forth) are still spoken */
+  fcLive.textContent='';
+  setTimeout(function(){fcLive.textContent=text;},60);
+}
+function fcCurrent(){var deck=fcDeck();return deck.length?deck[Math.min(fcIdx,deck.length-1)]:null;}
+function fcLabel(){
+  var d=fcCurrent();if(!d)return;
+  var up=fcCard.classList.contains('flipped');
+  fcCard.setAttribute('aria-label',up
+    ?'Answer: '+d.d+'. Press Enter to show the term again.'
+    :d.t+'. Press Enter to show the answer.');
+  if(fcFrontFace)fcFrontFace.setAttribute('aria-hidden',up?'true':'false');
+  if(fcBackFace)fcBackFace.setAttribute('aria-hidden',up?'false':'true');
+}
+function fcFlip(){
+  if(!fcCurrent())return;
+  fcCard.classList.toggle('flipped');
+  fcLabel();
+  var d=fcCurrent();
+  fcAnnounce(fcCard.classList.contains('flipped')?'Answer: '+d.d:'Term: '+d.t);
+}
+function fcPosition(){
+  var n=fcDeck().length;
+  return (fcMode==='mine'?'Your card ':(fcMode==='review'?'Review card ':'Card '))+(fcIdx+1)+' of '+n;
+}
+function paintCard(announce){
   if(fcMode==='review'&&!reviewCards().length)fcMode='course';   /* nothing left to review: back to the full deck */
   var deck=fcDeck();
   var stageEl=fcCard.closest('.fc-stage'),barEl=document.getElementById('fcPrev').parentElement;
@@ -478,10 +519,11 @@ function paintCard(){
       fcTagEl.textContent='Related to: '+rc0.area+' · '+rc0.label;
     }
   }
-  if(empty){document.getElementById('fcCount').textContent='';return;}
+  if(empty){document.getElementById('fcCount').textContent='';fcCard.removeAttribute('aria-label');if(announce)fcAnnounce('No cards in this deck yet.');return;}
   if(fcIdx>=deck.length)fcIdx=0;
   var wasFlipped=fcCard.classList.contains('flipped');
   fcCard.classList.remove('flipped');
+  fcLabel();
   var shown=fcIdx;
   setTimeout(function(){
     /* re-read the deck inside the timer: the card may have been edited or
@@ -495,13 +537,21 @@ function paintCard(){
     /* a student can press Enter in the Back box; keep those line breaks on
        their own cards, without changing how course cards are laid out */
     backEl.style.whiteSpace=(fcMode==='mine')?'pre-line':'';
+    if(shown===fcIdx)fcLabel();
   },wasFlipped?250:0);
-  document.getElementById('fcCount').textContent=(fcMode==='mine'?'Your card ':(fcMode==='review'?'Review card ':'Card '))+(fcIdx+1)+' of '+deck.length;
+  document.getElementById('fcCount').textContent=fcPosition();
+  if(announce)fcAnnounce(fcPosition()+': '+deck[fcIdx].t);
 }
-fcCard.onclick=function(){fcCard.classList.toggle('flipped');};
-fcCard.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fcCard.classList.toggle('flipped');}};
-document.getElementById('fcNext').onclick=function(){var n=fcDeck().length;if(!n)return;fcIdx=(fcIdx+1)%n;paintCard();};
-document.getElementById('fcPrev').onclick=function(){var n=fcDeck().length;if(!n)return;fcIdx=(fcIdx-1+n)%n;paintCard();};
+fcCard.onclick=fcFlip;
+fcCard.onkeydown=function(e){
+  if(e.key==='Enter'||e.key===' '){
+    e.preventDefault();
+    if(e.repeat)return;   /* holding the key down flips once, not over and over */
+    fcFlip();
+  }
+};
+document.getElementById('fcNext').onclick=function(){var n=fcDeck().length;if(!n)return;fcIdx=(fcIdx+1)%n;paintCard(true);};
+document.getElementById('fcPrev').onclick=function(){var n=fcDeck().length;if(!n)return;fcIdx=(fcIdx-1+n)%n;paintCard(true);};
 paintCard();
 
 /* ------------------------------------------------------------
@@ -550,9 +600,9 @@ function buildMyCards(){
     bMine.classList.toggle('on',fcMode==='mine');
     bReview.classList.toggle('on',fcMode==='review');
   }
-  bCourse.onclick=function(){fcMode='course';fcIdx=0;paintSwitch();paintCard();};
-  bMine.onclick=function(){fcMode='mine';fcIdx=0;paintSwitch();paintCard();};
-  bReview.onclick=function(){fcMode='review';fcIdx=0;paintSwitch();paintCard();};
+  bCourse.onclick=function(){fcMode='course';fcIdx=0;paintSwitch();paintCard(true);};
+  bMine.onclick=function(){fcMode='mine';fcIdx=0;paintSwitch();paintCard(true);};
+  bReview.onclick=function(){fcMode='review';fcIdx=0;paintSwitch();paintCard(true);};
   QSP.push(paintSwitch);
 
   /* ---- the panel below the viewer ---- */

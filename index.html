@@ -2654,47 +2654,87 @@ function startDeck(onlyAgain){
   });
   if(!all.length){ toast("No cards match that."); return; }
   DECK.cards = shuffle(all); DECK.i = 0; DECK.flipped = false; DECK.running = true;
-  renderDeck();
+  renderDeck("card");
 }
-function renderDeck(){
+/* The deck is redrawn for every card. So that keyboard and screen-reader
+   users are not dropped back at the top of the page each time, the
+   button that was pressed is focused again after the redraw, and a live
+   region that is never redrawn announces the new card once. The card
+   itself is one button whose name says only the side that is showing:
+   the answer is not in the accessibility tree until it is revealed. */
+function deckLive(){
+  var r = $("deckLive");
+  if(!r){
+    r = el("div",{id:"deckLive", class:"sr-only", role:"status", "aria-live":"polite", "aria-atomic":"true"});
+    document.body.appendChild(r);
+  }
+  return r;
+}
+function deckSay(text){
+  var r = deckLive(); r.textContent = "";
+  setTimeout(function(){ r.textContent = text; }, 60);
+}
+function deckMove(step, focusKey){
+  var n = DECK.cards.length;
+  DECK.i = (DECK.i + step + n) % n; DECK.flipped = false;
+  renderDeck(focusKey);
+  var d = DECK.cards[DECK.i];
+  deckSay("Card " + (DECK.i+1) + " of " + n + ": " + d.card.t);
+}
+function renderDeck(focusKey){
   var M = shell("Flashcards", DECK.cards.length + " cards, shuffled", [
     el("button",{class:"btn", text:"Change deck", onclick:function(){ DECK.running = false; renderCards(); }})
   ]);
   var d = DECK.cards[DECK.i], t = HUB.byId[d.topic];
   var stage = el("div",{class:"fcstage"});
-  var fc = el("div",{class:"fc" + (DECK.flipped?" flipped":""), tabindex:"0", role:"button",
-    "aria-label":"Flashcard. Press Enter to flip."});
-  fc.appendChild(el("div",{class:"fcface fcfront", style:"border-color:" + t.accent},[
+  var fc = el("div",{class:"fc" + (DECK.flipped?" flipped":""), tabindex:"0", role:"button", "data-fckey":"card"});
+  var front = el("div",{class:"fcface fcfront", style:"border-color:" + t.accent},[
     el("div",{},[
       el("div",{class:"fctag", text: t.id==="hub" ? "Integration" : t.title.split(":")[0]}),
       el("div",{class:"fcterm", text:d.card.t}),
       el("div",{class:"fchint", text:"click, tap, or press Enter to flip"})
     ])
-  ]));
-  fc.appendChild(el("div",{class:"fcface fcback"},[ el("div",{class:"fcdef", text:d.card.d}) ]));
-  var flip = function(){ DECK.flipped = !DECK.flipped; fc.classList.toggle("flipped", DECK.flipped); };
+  ]);
+  var back = el("div",{class:"fcface fcback"},[ el("div",{class:"fcdef", text:d.card.d}) ]);
+  fc.appendChild(front); fc.appendChild(back);
+  var label = function(){
+    fc.setAttribute("aria-label", DECK.flipped
+      ? "Answer: " + d.card.d + ". Press Enter to show the term again."
+      : d.card.t + ". Press Enter to show the answer.");
+    front.setAttribute("aria-hidden", DECK.flipped ? "true" : "false");
+    back.setAttribute("aria-hidden", DECK.flipped ? "false" : "true");
+  };
+  label();
+  var flip = function(){
+    DECK.flipped = !DECK.flipped; fc.classList.toggle("flipped", DECK.flipped); label();
+    deckSay(DECK.flipped ? "Answer: " + d.card.d : "Term: " + d.card.t);
+  };
   fc.onclick = flip;
-  fc.onkeydown = function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); flip(); } };
+  fc.onkeydown = function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); if(!e.repeat) flip(); }
+  };
   stage.appendChild(fc);
   M.appendChild(stage);
 
   var bar = el("div",{class:"fcbar"});
-  bar.appendChild(el("button",{class:"btn", text:"← Previous", onclick:function(){
-    DECK.i = (DECK.i - 1 + DECK.cards.length) % DECK.cards.length; DECK.flipped = false; renderDeck(); }}));
+  bar.appendChild(el("button",{class:"btn", text:"← Previous", "data-fckey":"prev", onclick:function(){ deckMove(-1, "prev"); }}));
   bar.appendChild(el("span",{class:"fccount", text:"Card " + (DECK.i+1) + " of " + DECK.cards.length}));
-  bar.appendChild(el("button",{class:"btn", text:"Next →", onclick:function(){
-    DECK.i = (DECK.i + 1) % DECK.cards.length; DECK.flipped = false; renderDeck(); }}));
+  bar.appendChild(el("button",{class:"btn", text:"Next →", "data-fckey":"next", onclick:function(){ deckMove(1, "next"); }}));
   M.appendChild(bar);
 
   var marks = el("div",{class:"actions", style:"justify-content:center;margin-top:18px"});
-  marks.appendChild(el("button",{class:"btn", text:"Mark for review", onclick:function(){
+  marks.appendChild(el("button",{class:"btn", text:"Mark for review", "data-fckey":"again", onclick:function(){
     H.cards.again[d.card.id] = 1; delete H.cards.known[d.card.id]; saveHub();
-    DECK.i = (DECK.i + 1) % DECK.cards.length; DECK.flipped = false; renderDeck(); toast("Kept for review."); }}));
-  marks.appendChild(el("button",{class:"btn primary", text:"I know this one", onclick:function(){
+    toast("Kept for review."); deckMove(1, "again"); }}));
+  marks.appendChild(el("button",{class:"btn primary", text:"I know this one", "data-fckey":"known", onclick:function(){
     H.cards.known[d.card.id] = 1; delete H.cards.again[d.card.id]; saveHub();
-    DECK.i = (DECK.i + 1) % DECK.cards.length; DECK.flipped = false; renderDeck(); }}));
+    deckMove(1, "known"); }}));
   M.appendChild(marks);
   paintRail();
+  if(focusKey){
+    var f = M.querySelector('[data-fckey="' + focusKey + '"]');
+    if(f) f.focus();
+  }
 }
 
 /* ---------------------------------------------------------------- FLAGGED - */
